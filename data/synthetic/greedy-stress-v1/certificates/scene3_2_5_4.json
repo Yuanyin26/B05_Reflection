@@ -1,0 +1,24 @@
+{
+  "file": "scene3_2_5_4.json",
+  "family": "policy_sensitive",
+  "copies": 1,
+  "prototype_assignments_checked": 1024,
+  "input_sha256": "9e0ac7f18a99935810f2910b5f4aff7af8e276306e29a19416b695a766b97cc7",
+  "exact_optimum": "325.6",
+  "exact_optimum_fraction": [
+    1628,
+    5
+  ],
+  "attainable_witness": {
+    "results": [
+      4,
+      2,
+      3,
+      2,
+      1
+    ]
+  },
+  "proof": "Exhaustive exact rational enumeration of prototype. Cross-block probabilities are zero; every row has a positive within-block probability below one and values are positive. An optimal assignment need not send resources to a zero-probability outside target. Blocks optimize independently, so optimum is copies times the prototype optimum.",
+  "greedy_value": "234.928",
+  "greedy_fraction_of_optimum": 0.7215233415233415
+}

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "file": "scene3_0_3_3.json",
+      "input_sha256": "7e2c0b3b17c6803c68a92e9e9c917b846a67906846921ef64b881d8d6aaf1dfb",
+      "certified_upper": "291",
+      "type": "attainable_exact_optimum_by_enumeration_and_block_decomposition"
+    },
+    {
+      "file": "scene3_1_48_48.json",
+      "input_sha256": "f88fd1e73d7d812ba054598cbbe31e3e91fc304f397d617c4ed06dd0df5ab692",
+      "certified_upper": "4656",
+      "type": "attainable_exact_optimum_by_enumeration_and_block_decomposition"
+    },
+    {
+      "file": "scene3_2_5_4.json",
+      "input_sha256": "9e0ac7f18a99935810f2910b5f4aff7af8e276306e29a19416b695a766b97cc7",
+      "certified_upper": "325.6",
+      "type": "attainable_exact_optimum_by_enumeration_and_block_decomposition"
+    },
+    {
+      "file": "scene3_3_50_40.json",
+      "input_sha256": "f5e0c2e480f854d44d5992b60bb5b2312052740f71a67e799ca65182c1085e91",
+      "certified_upper": "3256",
+      "type": "attainable_exact_optimum_by_enumeration_and_block_decomposition"
+    },
+    {
+      "file": "scene3_4_5_4.json",
+      "input_sha256": "76ac9ca71652383de823e46901b780def0b51eb83119af13715589f10571e3a6",
+      "certified_upper": "176",
+      "type": "attainable_exact_optimum_by_enumeration_and_block_decomposition"
+    },
+    {
+      "file": "scene3_5_50_40.json",
+      "input_sha256": "ed55c0573a5f2e9b61902ddfbb52daa2d249b0e4a0748cbdbc033118806afea0",
+      "certified_upper": "1760",
+      "type": "attainable_exact_optimum_by_enumeration_and_block_decomposition"
+    }
+  ]
+}

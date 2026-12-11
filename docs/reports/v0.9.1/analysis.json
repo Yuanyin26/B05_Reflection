@@ -1,0 +1,364 @@
+{
+  "summary": {
+    "cases": 6,
+    "succeeded": 6,
+    "partial": 0,
+    "failed": 0,
+    "improved_cases": 2,
+    "optimal_cases": 6,
+    "baseline_mean_fraction_upper": 0.9644408024413293,
+    "final_mean_fraction_upper": 0.9927241358381107,
+    "selected_model_calls": 41,
+    "selected_mean_seconds": 101.97623203333205,
+    "selected_max_seconds": 137.9928157999966,
+    "all_experiments_api_calls": 67,
+    "all_experiments_known_tokens": 1859997,
+    "all_experiments_unknown_usage_calls": 4,
+    "missing_tool_requests": 0
+  },
+  "cases": [
+    {
+      "file": "scene3_0_3_3.json",
+      "status": "succeeded",
+      "baseline": 291.0,
+      "previous": 291.0,
+      "final": 291.0,
+      "optimum": 291.0,
+      "fraction_optimum": 1.0,
+      "baseline_fraction_optimum": 1.0,
+      "local_lambda": 1.0,
+      "runtime_upper": 291.7861944286991,
+      "baseline_fraction_upper": 0.9973055804431104,
+      "final_fraction_upper": 0.9973055804431104,
+      "score_gain_from_baseline": 0.0,
+      "value_gain_from_baseline": 0.0,
+      "missing_tool_requests": [],
+      "local_effect_points": 3.88,
+      "tools": {
+        "evaluate_candidate": 5,
+        "measure_marginals": 1
+      },
+      "operations": {},
+      "action_replays": [],
+      "tool_failures": [],
+      "matrix_cells_read": 0,
+      "matrix_cells_total": 9,
+      "complete_matrix_supplied_from_first_analysis": true,
+      "rounds": 3,
+      "termination": "no_progress",
+      "seconds": 74.1127856000021,
+      "llm_calls": 7,
+      "tokens": {
+        "prompt_tokens": 116773,
+        "completion_tokens": 5598,
+        "total_tokens": 122371
+      },
+      "protocol_errors": 0,
+      "known_total_tokens": 122371,
+      "unknown_usage_calls": 0,
+      "errors": [],
+      "source_experiment": "primary"
+    },
+    {
+      "file": "scene3_1_48_48.json",
+      "status": "succeeded",
+      "baseline": 4656.0,
+      "previous": 3182.08,
+      "final": 4656.0,
+      "optimum": 4656.0,
+      "fraction_optimum": 1.0,
+      "baseline_fraction_optimum": 1.0,
+      "local_lambda": 1.0,
+      "runtime_upper": 4668.586225035283,
+      "baseline_fraction_upper": 0.9973040607094736,
+      "final_fraction_upper": 0.9973040607094736,
+      "score_gain_from_baseline": 0.0,
+      "value_gain_from_baseline": 0.0,
+      "missing_tool_requests": [],
+      "local_effect_points": 3.88,
+      "tools": {
+        "read_data": 1,
+        "measure_marginals": 4,
+        "evaluate_actions": 1
+      },
+      "operations": {
+        "withdraw": 2,
+        "assign": 2
+      },
+      "action_replays": [
+        {
+          "tool": "tool:3:2",
+          "before": 4656.0,
+          "after": 4656.0,
+          "actions": [
+            {
+              "op": "withdraw",
+              "resource_id": 1
+            },
+            {
+              "op": "assign",
+              "resource_id": 1,
+              "target_id": 2
+            },
+            {
+              "op": "withdraw",
+              "resource_id": 3
+            },
+            {
+              "op": "assign",
+              "resource_id": 3,
+              "target_id": 1
+            }
+          ]
+        }
+      ],
+      "tool_failures": [
+        {
+          "name": "measure_marginals",
+          "error": "Measure at most 256 explicitly selected resource/target pairs per request; split the query without truncating data"
+        }
+      ],
+      "matrix_cells_read": 0,
+      "matrix_cells_total": 2304,
+      "complete_matrix_supplied_from_first_analysis": true,
+      "rounds": 3,
+      "termination": "no_progress",
+      "seconds": 137.9928157999966,
+      "llm_calls": 7,
+      "tokens": {
+        "prompt_tokens": 453398,
+        "completion_tokens": 6663,
+        "total_tokens": 460061
+      },
+      "protocol_errors": 0,
+      "known_total_tokens": 460061,
+      "unknown_usage_calls": 0,
+      "errors": [],
+      "source_experiment": "primary"
+    },
+    {
+      "file": "scene3_2_5_4.json",
+      "status": "succeeded",
+      "baseline": 325.6,
+      "previous": 234.928,
+      "final": 325.6,
+      "optimum": 325.6,
+      "fraction_optimum": 1.0,
+      "baseline_fraction_optimum": 1.0,
+      "local_lambda": 1.0,
+      "runtime_upper": 330.4597978979598,
+      "baseline_fraction_upper": 0.9852938302060561,
+      "final_fraction_upper": 0.9852938302060561,
+      "score_gain_from_baseline": 0.0,
+      "value_gain_from_baseline": 0.0,
+      "missing_tool_requests": [],
+      "local_effect_points": 3.830588235294118,
+      "tools": {
+        "measure_marginals": 1,
+        "evaluate_candidate": 3
+      },
+      "operations": {},
+      "action_replays": [],
+      "tool_failures": [],
+      "matrix_cells_read": 0,
+      "matrix_cells_total": 20,
+      "complete_matrix_supplied_from_first_analysis": true,
+      "rounds": 3,
+      "termination": "no_progress",
+      "seconds": 94.08020169999509,
+      "llm_calls": 6,
+      "tokens": {
+        "prompt_tokens": 94532,
+        "completion_tokens": 4782,
+        "total_tokens": 99314
+      },
+      "protocol_errors": 0,
+      "known_total_tokens": 99314,
+      "unknown_usage_calls": 0,
+      "errors": [],
+      "source_experiment": "primary"
+    },
+    {
+      "file": "scene3_3_50_40.json",
+      "status": "succeeded",
+      "baseline": 3256.0,
+      "previous": 3256.0,
+      "final": 3256.0,
+      "optimum": 3256.0,
+      "fraction_optimum": 1.0,
+      "baseline_fraction_optimum": 1.0,
+      "local_lambda": 1.0,
+      "runtime_upper": 3304.595153871581,
+      "baseline_fraction_upper": 0.9852946725366198,
+      "final_fraction_upper": 0.9852946725366198,
+      "score_gain_from_baseline": 0.0,
+      "value_gain_from_baseline": 0.0,
+      "missing_tool_requests": [],
+      "local_effect_points": 3.8305882352941176,
+      "tools": {
+        "read_data": 1,
+        "measure_marginals": 3,
+        "evaluate_actions": 2
+      },
+      "operations": {
+        "withdraw": 4,
+        "assign": 4
+      },
+      "action_replays": [
+        {
+          "tool": "tool:1:4",
+          "before": 3256.0,
+          "after": 3168.528,
+          "actions": [
+            {
+              "op": "withdraw",
+              "resource_id": 2
+            },
+            {
+              "op": "assign",
+              "resource_id": 2,
+              "target_id": 1
+            },
+            {
+              "op": "withdraw",
+              "resource_id": 4
+            },
+            {
+              "op": "assign",
+              "resource_id": 4,
+              "target_id": 1
+            }
+          ]
+        },
+        {
+          "tool": "tool:2:2",
+          "before": 3256.0,
+          "after": 3138.4,
+          "actions": [
+            {
+              "op": "withdraw",
+              "resource_id": 5
+            },
+            {
+              "op": "assign",
+              "resource_id": 5,
+              "target_id": 3
+            },
+            {
+              "op": "withdraw",
+              "resource_id": 10
+            },
+            {
+              "op": "assign",
+              "resource_id": 10,
+              "target_id": 7
+            }
+          ]
+        }
+      ],
+      "tool_failures": [],
+      "matrix_cells_read": 100,
+      "matrix_cells_total": 2000,
+      "complete_matrix_supplied_from_first_analysis": true,
+      "rounds": 3,
+      "termination": "model_stop",
+      "seconds": 101.28817710000294,
+      "llm_calls": 7,
+      "tokens": {
+        "prompt_tokens": 223098,
+        "completion_tokens": 5256,
+        "total_tokens": 228354
+      },
+      "protocol_errors": 0,
+      "known_total_tokens": 228354,
+      "unknown_usage_calls": 0,
+      "errors": [],
+      "source_experiment": "context_recheck"
+    },
+    {
+      "file": "scene3_4_5_4.json",
+      "status": "succeeded",
+      "baseline": 161.0,
+      "previous": 161.0,
+      "final": 176.0,
+      "optimum": 176.0,
+      "fraction_optimum": 1.0,
+      "baseline_fraction_optimum": 0.9147727272727273,
+      "local_lambda": 1.0,
+      "runtime_upper": 176.7825570577895,
+      "baseline_fraction_upper": 0.9107233353761806,
+      "final_fraction_upper": 0.995573335566508,
+      "score_gain_from_baseline": 0.0848500001903274,
+      "value_gain_from_baseline": 15.0,
+      "missing_tool_requests": [],
+      "local_effect_points": 3.52,
+      "tools": {
+        "measure_marginals": 1,
+        "evaluate_candidate": 2
+      },
+      "operations": {},
+      "action_replays": [],
+      "tool_failures": [],
+      "matrix_cells_read": 0,
+      "matrix_cells_total": 20,
+      "complete_matrix_supplied_from_first_analysis": true,
+      "rounds": 3,
+      "termination": "model_stop",
+      "seconds": 113.03466679999838,
+      "llm_calls": 7,
+      "tokens": {
+        "prompt_tokens": 108661,
+        "completion_tokens": 6288,
+        "total_tokens": 114949
+      },
+      "protocol_errors": 0,
+      "known_total_tokens": 114949,
+      "unknown_usage_calls": 0,
+      "errors": [],
+      "source_experiment": "primary"
+    },
+    {
+      "file": "scene3_5_50_40.json",
+      "status": "succeeded",
+      "baseline": 1610.0,
+      "previous": 1610.0,
+      "final": 1760.0,
+      "optimum": 1760.0,
+      "fraction_optimum": 1.0,
+      "baseline_fraction_optimum": 0.9147727272727273,
+      "local_lambda": 1.0,
+      "runtime_upper": 1767.825570577205,
+      "baseline_fraction_upper": 0.9107233353765359,
+      "final_fraction_upper": 0.9955733355668964,
+      "score_gain_from_baseline": 0.08485000019036049,
+      "value_gain_from_baseline": 150.0,
+      "missing_tool_requests": [],
+      "local_effect_points": 3.52,
+      "tools": {
+        "measure_marginals": 2,
+        "read_data": 1,
+        "evaluate_candidate": 3
+      },
+      "operations": {},
+      "action_replays": [],
+      "tool_failures": [],
+      "matrix_cells_read": 20,
+      "matrix_cells_total": 2000,
+      "complete_matrix_supplied_from_first_analysis": true,
+      "rounds": 3,
+      "termination": "model_stop",
+      "seconds": 91.34874519999721,
+      "llm_calls": 7,
+      "tokens": {
+        "prompt_tokens": 182738,
+        "completion_tokens": 5171,
+        "total_tokens": 187909
+      },
+      "protocol_errors": 0,
+      "known_total_tokens": 187909,
+      "unknown_usage_calls": 0,
+      "errors": [],
+      "source_experiment": "context_recheck"
+    }
+  ]
+}

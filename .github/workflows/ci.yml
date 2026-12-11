@@ -1,4 +1,4 @@
-name: Scaffold checks
+name: Research checks
 
 on:
   push:
@@ -38,6 +38,14 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Verify portable upper-bound reference data
+        run: python -B -X utf8 scripts/verify_optimality_bounds.py
+      - name: Preview baseline without model credentials
+        run: python src/main.py --config configs/config.example.toml --dry-run --out-dir outputs/baseline-preview
+      - name: Preview reflection without model credentials
+        run: python src/main.py --mode reflection --config configs/config.example.toml --dry-run --out-dir outputs/reflection-preview
+      - name: Preview transferable reflection without model credentials
+        run: python src/main.py --task adaptive --config configs/adaptive.example.toml --dry-run --out-dir outputs/adaptive-preview
       - name: Run Windows example
         if: runner.os == 'Windows'
         shell: pwsh
@@ -70,4 +78,13 @@ jobs:
           # Otherwise the daemon can create a root-owned directory on Linux.
           mkdir -p outputs/docker
           docker compose run --rm --user "$(id -u):$(id -g)" research --help
-          docker compose run --rm --user "$(id -u):$(id -g)" research
+          docker compose run --rm --user "$(id -u):$(id -g)" research --check-only --config /app/config/research.toml
+          docker compose run --rm --user "$(id -u):$(id -g)" research --dry-run --config /app/config/research.toml
+          docker compose run --rm --user "$(id -u):$(id -g)" research --mode reflection --dry-run --config /app/config/research.toml
+      - name: Check bundled submission profile without research config mounts
+        shell: bash
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --mount type=bind,source="${PWD}/data/examples",target=/input,readonly \
+            --mount type=bind,source="${PWD}/outputs/docker",target=/output \
+            b05-reflection:local --task all --test --dry-run --out-dir /output

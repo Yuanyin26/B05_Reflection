@@ -1,0 +1,265 @@
+"""Independently score saved allocations/expressions and evaluate held-out tests."""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import hashlib
+import json
+import math
+import sys
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
+from fractions import Fraction
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from b05_reflection.adaptive_runner import render_report
+
+
+def independent_upper(document, certificate):
+    """Different precision/log decomposition; exact rational fallback bounds."""
+    problem = document.get("problem", document)
+    rows, values = problem["P"], problem["v"]
+    certain = {j for j, v in enumerate(values) if v > 0 and any(row[j] == 1 for row in rows)}
+    if certificate["certain_targets"] != [j + 1 for j in sorted(certain)]:
+        raise ValueError("Incorrect bound partition")
+    rational_values = [Fraction(str(v)) for v in values]
+    union = sum((max(v * Fraction(str(p)) for v, p in zip(rational_values, row)) for row in rows), Fraction(0))
+    target_cap = sum((v * (1 - math.prod((1 - Fraction(str(row[j])) for row in rows), start=Fraction(1)))
+                      for j, v in enumerate(rational_values)), Fraction(0))
+    with localcontext() as ctx:
+        ctx.prec, ctx.rounding = 105, ROUND_CEILING
+        down = ctx.copy()
+        down.rounding = ROUND_FLOOR
+        zero, one = Decimal(0), Decimal(1)
+        decimal_values = [Decimal(str(v)) for v in values]
+        weights = [Decimal(w) for w in certificate["weights"]]
+        if len(weights) != len(values):
+            raise ValueError("Invalid bound witness size")
+        constant = zero
+        for j, v in enumerate(decimal_values):
+            if j in certain:
+                constant = ctx.add(constant, v)
+            elif v > 0:
+                w = weights[j]
+                if not w.is_finite() or w <= 0:
+                    raise ValueError("Invalid positive bound witness")
+                log_ratio_upper = ctx.next_plus(ctx.ln(ctx.divide(w, v)))
+                constant = ctx.add(constant, ctx.add(ctx.subtract(v, w), ctx.multiply(w, log_ratio_upper)))
+        linear, cache = zero, {zero: zero}
+        for row in rows:
+            best = zero
+            for j, literal in enumerate(row):
+                if j in certain or decimal_values[j] == 0:
+                    continue
+                p = Decimal(str(literal))
+                if p not in cache:
+                    cache[p] = ctx.minus(ctx.next_minus(ctx.ln(down.subtract(one, p))))
+                best = max(best, ctx.multiply(weights[j], cache[p]))
+            linear = ctx.add(linear, best)
+        upper_fraction = Fraction.from_float(certificate["upper_bound"])
+        bound = min(sum(rational_values), union, target_cap, Fraction(ctx.add(constant, linear)))
+        if upper_fraction < bound:
+            raise ValueError("Saved upper bound is below independently recomputed witness")
+    return float(upper_fraction)
+
+
+def independent_score(document, solution, *, holdout=False):
+    if "P" in document or document.get("task_type") == "scheduling":
+        problem = document.get("problem", document)
+        matrix, values = problem["P"], problem["v"]
+        results = solution["results"]
+        if set(solution) != {"results"} or len(results) != len(matrix) or any(type(j) is not int or not 1 <= j <= len(values) for j in results):
+            raise ValueError("Invalid allocation")
+        return math.fsum(value * (1 - math.prod(1 - matrix[i][j] for i, target in enumerate(results) if target == j + 1)) for j, value in enumerate(values))
+    if set(solution) != {"expression"}:
+        raise ValueError("Invalid expression solution")
+    expression = solution["expression"]
+    if not isinstance(expression, str) or not 0 < len(expression) <= 2000:
+        raise ValueError("Invalid expression length")
+    tree = ast.parse(expression, mode="eval")
+    allowed = (ast.Expression, ast.Constant, ast.Name, ast.Load, ast.BinOp, ast.UnaryOp, ast.BoolOp,
+               ast.Compare, ast.IfExp, ast.Call, ast.And, ast.Or, ast.Not, ast.USub, ast.UAdd,
+               ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Lt, ast.LtE, ast.Gt,
+               ast.GtE, ast.Eq, ast.NotEq)
+    nodes = list(ast.walk(tree))
+    if len(nodes) > 100 or any(not isinstance(node, allowed) for node in nodes):
+        raise ValueError("Unsupported expression syntax")
+    functions = {"abs": abs, "min": min, "max": max}
+    for node in nodes:
+        if isinstance(node, ast.Name) and node.id not in document["variables"] and node.id not in functions:
+            raise ValueError("Unknown expression name")
+        if isinstance(node, ast.Constant) and (type(node.value) not in (int, float, bool) or abs(node.value) > 1e9):
+            raise ValueError("Unsupported constant")
+        if isinstance(node, ast.Call) and (not isinstance(node.func, ast.Name) or node.func.id not in functions or node.keywords or not 1 <= len(node.args) <= 8):
+            raise ValueError("Unsupported call")
+    # Independent from the production AST interpreter; only the audited expression is compiled.
+    code = compile(tree, "<verified-expression>", "eval")
+    tests = document.get("holdout_tests", []) if holdout else document["tests"]
+    if not tests:
+        return None
+    passed = 0
+    for test in tests:
+        try:
+            actual = eval(code, {"__builtins__": {}, **functions}, dict(test["inputs"]))
+            expected = test["expected"]
+            finite = type(actual) in (int, float, bool) and math.isfinite(actual)
+            matched = (type(actual) is bool and actual == expected) if type(expected) is bool else type(actual) is not bool and math.isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-9)
+            passed += bool(finite and matched)
+        except (ArithmeticError, ValueError, TypeError, KeyError):
+            pass
+    return passed / len(tests)
+
+
+def verify_agent_commits(result):
+    registry = {item["id"]: item for item in result["candidate_registry"]}
+    events = result["decision_history"]
+    calls = result["model_calls"]
+    evaluations = {item["id"]: item for item in result["evaluation_history"]}
+    executed_tools = {tool["id"]: tool for event in events for step in event["steps"] for tool in step["tools"]}
+    for item in registry.values():
+        value = evaluations.get(item["evaluation"]["id"])
+        if value is None or value["solution"] != item["solution"]:
+            raise ValueError("Candidate registry differs from actual evaluation history")
+        if item["origin"].startswith("tool:"):
+            tool = executed_tools.get(item["origin"])
+            if tool is None or item["id"] not in tool["candidate_ids"] or item["solution"] not in tool.get("result", {}).get("candidates", []):
+                raise ValueError("Candidate registry is not grounded in its declared tool result")
+    for event in events:
+        for step in event["steps"]:
+            raw = json.loads(calls[step["model_call_index"]]["response_text"])
+            if raw != step["plan"]:
+                if not calls[step["model_call_index"]].get("format_normalized"):
+                    raise ValueError("Executed decision differs from raw model response")
+                for request in raw.get("verification_requests", []):
+                    for field in ("purpose", "base_candidate_id"):
+                        if field not in request and field in request.get("arguments", {}):
+                            request[field] = request["arguments"].pop(field)
+                if raw != step["plan"]:
+                    raise ValueError("Normalization changed a decision or action")
+        if event["committed"]:
+            if event["selected_by"] != "llm" or not event["steps"]:
+                raise ValueError("Commit lacks model decision provenance")
+            plan = event["steps"][-1]["plan"]
+            if plan["decision"] != "commit":
+                raise ValueError("A non-commit response was applied")
+            selection = plan["selection"]
+            if event["selected_candidate_id"] != selection["candidate_id"]:
+                raise ValueError("Recorded candidate ID differs from the model selection")
+            if selection["candidate_id"] is not None:
+                if selection["candidate_id"] not in registry:
+                    raise ValueError("Committed candidate ID is absent from registry")
+                selected = registry[selection["candidate_id"]]["solution"]
+            else:
+                selected = selection["solution"]
+            if event["solution"] != selected:
+                raise ValueError("Runtime substituted a solution the model did not choose")
+    if result["initial_source"] == "agent_commit":
+        first = result["initial_decision"]
+        if not first["committed"] or first["solution"] != result["initial_solution"]:
+            raise ValueError("Initial solution has no matching model commitment")
+    elif result["initial_source"] != "provided_initial":
+        raise ValueError("Unknown initial solution provenance")
+    for round_ in result["reflection_history"]:
+        for candidate in round_["candidates"]:
+            if candidate["selected_by"] != "llm" or candidate["solution"] != round_["decision_event"]["solution"]:
+                raise ValueError("Unselected candidate entered reflection acceptance")
+
+
+
+
+def verify(root: Path, source: Path | None = None):
+    report = json.loads((root / "adaptive_report.json").read_text(encoding="utf-8"))
+    records, errors = [], []
+    for case in report["cases"]:
+        row = {"file": case["file"], "passed": False}
+        try:
+            result = case["result"]
+            if report.get("decision_agent") == "observe_query_commit.v1":
+                verify_agent_commits(result)
+            raw = (root / "inputs" / case["file"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != case["input_sha256"]:
+                raise ValueError("Input snapshot hash mismatch")
+            if source is not None and raw != (source / case["file"]).read_bytes():
+                raise ValueError("Input differs from original source")
+            document = json.loads(raw.decode("utf-8-sig"))
+            certificate = result.get("upper_bound_certificate")
+            upper = independent_upper(document, certificate) if certificate else None
+            scores = []
+            final_directory = "reflection" if report.get("reflection_enabled", True) else "baseline"
+            if not report.get("reflection_enabled", True) and result["reflection_history"]:
+                raise ValueError("Reflection ran despite being disabled")
+            for directory, key, expected in (("baseline", "initial_solution", result.get("initial_value", result["initial_score"])), (final_directory, "final_solution", result.get("final_value", result["final_score"]))):
+                solution = json.loads((root / directory / case["file"]).read_text(encoding="utf-8"))
+                if solution != result[key]:
+                    raise ValueError("Saved solution differs from report")
+                actual = independent_score(document, solution)
+                if not math.isclose(actual, expected, rel_tol=1e-12, abs_tol=1e-7):
+                    raise ValueError("Independent score differs from report")
+                scores.append(actual)
+            if scores[1] < scores[0] - 1e-7:
+                raise ValueError("Final solution degraded")
+            for item in result["evaluation_history"]:
+                actual = independent_score(document, item["solution"])
+                recorded_value = item["metrics"].get("objective_value", item["score"])
+                if not math.isclose(actual, recorded_value, rel_tol=1e-12, abs_tol=1e-7):
+                    raise ValueError("Recorded environment evaluation is incorrect")
+                if upper is not None:
+                    ratio = actual / upper if upper else 1.0
+                    if item["metrics"]["upper_bound"] != upper or not math.isclose(item["score"], ratio, abs_tol=1e-12):
+                        raise ValueError("Candidate normalization changed the fixed upper bound")
+                    if not math.isclose(item["metrics"]["gap_upper"], upper - actual, abs_tol=1e-7):
+                        raise ValueError("Incorrect upper-bound gap")
+            for round_ in result["reflection_history"]:
+                before = independent_score(document, round_["before_solution"])
+                for candidate in round_["candidates"]:
+                    if candidate.get("accepted"):
+                        after = independent_score(document, candidate["solution"])
+                        if after <= before + 1e-9 or not candidate["assessment"]["verified"]:
+                            raise ValueError("Accepted candidate lacks verified improvement")
+                        before = after
+            stats = result["execution_statistics"]
+            trace = json.loads((root / "traces" / case["file"]).read_text(encoding="utf-8"))
+            if trace["calls"] != result["model_calls"] or len(trace["calls"]) != stats["llm_calls"]:
+                raise ValueError("Model call trace mismatch")
+            if len(result["verification_history"]) != stats["tool_calls"]:
+                raise ValueError("Tool count mismatch")
+            for kind, used in stats["budget"]["used"].items():
+                if used > stats["budget"]["limits"][kind]:
+                    raise ValueError("Task budget exceeded")
+            for memory in result["memory_written"]:
+                if memory["proof_status"] != "unproven_generalization":
+                    raise ValueError("Unproven memory was promoted to a theorem")
+            row.update({"passed": True, "initial_value": scores[0], "final_value": scores[1],
+                        "initial_score": result["initial_score"], "final_score": result["final_score"], "upper_bound": upper})
+            if document.get("holdout_tests"):
+                row["holdout_initial"] = independent_score(document, result["initial_solution"], holdout=True)
+                row["holdout_final"] = independent_score(document, result["final_solution"], holdout=True)
+                row["holdout_scope"] = "Offline tests excluded from adapter task, prompts and candidate selection; finite examples, not a universal proof."
+            if "numeric_control" in case:
+                actual = independent_score(document, case["numeric_control"]["solution"])
+                if not math.isclose(actual, case["numeric_control"]["score"], rel_tol=1e-12, abs_tol=1e-7):
+                    raise ValueError("Numeric control score mismatch")
+                row["numeric_control"] = actual
+        except (ValueError, KeyError, TypeError, OSError, SyntaxError) as exc:
+            row["error"] = str(exc)
+            errors.append({"file": case["file"], "error": str(exc)})
+        records.append(row)
+    verification = {"passed": not errors, "checked_cases": len(records), "records": records, "errors": errors,
+                    "scope": "Recomputed task metrics, candidate acceptance, snapshots, call budgets and offline holdouts; does not certify causal explanations or generalization."}
+    (root / "verification.json").write_text(json.dumps(verification, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report["verification"] = verification
+    (root / "adaptive_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    render_report(report, root / "report.html")
+    return verification
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--data-root", type=Path)
+    args = parser.parse_args()
+    result = verify(args.root, args.data_root)
+    print(json.dumps({key: result[key] for key in ("passed", "checked_cases", "errors")}, ensure_ascii=False))
+    raise SystemExit(not result["passed"])

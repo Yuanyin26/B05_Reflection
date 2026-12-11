@@ -1,0 +1,17 @@
+{
+  "task_type": "expression_repair",
+  "instruction": "将数值x限制在闭区间[low, high]内。输入保证low<=high。区间内保留x，低于下界返回low，高于上界返回high。",
+  "variables": ["x", "low", "high"],
+  "initial_solution": {"expression": "min(max(x, high), low)"},
+  "tests": [
+    {"inputs": {"x": -5, "low": 0, "high": 10}, "expected": 0},
+    {"inputs": {"x": 5, "low": 0, "high": 10}, "expected": 5},
+    {"inputs": {"x": 15, "low": 0, "high": 10}, "expected": 10}
+  ],
+  "holdout_tests": [
+    {"inputs": {"x": -7, "low": -6, "high": -2}, "expected": -6},
+    {"inputs": {"x": 1.5, "low": 1, "high": 2}, "expected": 1.5},
+    {"inputs": {"x": 8, "low": 3, "high": 3}, "expected": 3},
+    {"inputs": {"x": 10, "low": 0, "high": 10}, "expected": 10}
+  ]
+}

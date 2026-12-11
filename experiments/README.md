@@ -1,5 +1,16 @@
-# 实验记录
+# 实验
 
-研究方法确定后，每次实验至少记录：代码版本、数据来源及版本、配置、运行条件、评价口径、结果位置和人工复核结论。
+```bash
+python -B -X utf8 experiments/run_actions_stress.py --out-dir outputs/new-run
+python -B -X utf8 scripts/analyze_actions_stress.py outputs/new-run
+```
 
-当前只提供工程自检，诊断输出位于 `outputs/diagnostics/`。自检记录不能用于声明研究方法的效果或官方评测成绩。
+第一条调用真实模型；必须通过环境变量或本地.env配置访问。使用新输出目录，每例只运行一次。默认使用当前强基线，最多3轮，案例之间隔离记忆。`--cases scene3_4_5_4.json`可只跑指定例，`--baseline-source frozen`显式使用历史纯贪心作机制诊断。
+
+历史对照可选，干净克隆不需要旧outputs。如需与保留的最佳记录比较，加`--compare-to docs/reports/v0.9.1`；该记录为完成性汇总，来源分列，不是同版本单次全量运行。输入、基线、生成和预算一致性分别报告，反思提升始终对照本次初始解。
+
+模型看到完整P/v、三种贪心规则/完整方案、最终基线及输入独立生成的标量U。评分为F/U，另存原始F；U不保证可达。既有最优见证、证书权重和旧成绩不输入模型。
+
+工具只核算明确请求的数据和方案，不做自动搜索或执行任意代码。分析脚本独立检查上界、F、F/U、边际、合并、历史引用、显式提交及原语重放；公开核验数据位于data/reference，源码随新运行冻结。
+
+[已保留的实验报告与完整记录](../docs/reports/v0.9.1/README.md)。

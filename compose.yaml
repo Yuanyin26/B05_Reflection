@@ -2,7 +2,7 @@ services:
   research:
     build: .
     image: b05-reflection:local
-    command: ["--task", "all", "--test", "--check-only", "--config", "/app/config/research.toml", "--out-dir", "/output"]
+    command: ["--task", "all", "--config", "/app/config/research.toml", "--out-dir", "/output"]
     environment:
       B05_LOG_LEVEL: ${B05_LOG_LEVEL:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-}
@@ -10,6 +10,8 @@ services:
       LLM_MODEL: ${LLM_MODEL:-}
       LLM_USE_JSON_SCHEMA: ${LLM_USE_JSON_SCHEMA:-}
       LLM_ENABLE_THINKING: ${LLM_ENABLE_THINKING:-}
+      LLM_JSON_MODE: ${LLM_JSON_MODE:-}
+      LLM_THINKING_MODE: ${LLM_THINKING_MODE:-}
     volumes:
       - type: bind
         source: ${B05_INPUT_DIR:-./data/examples}

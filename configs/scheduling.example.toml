@@ -1,0 +1,27 @@
+# Model parameters are supplied through LLM_* variables or an explicit --env-file.
+[runtime]
+data_root = "../data/local/official"
+out_dir = "../outputs/b05-experiment"
+log_level = "INFO"
+
+[baseline]
+temperature = 0.0
+max_tokens = 3072
+timeout_seconds = 45.0
+
+[reflection]
+max_rounds = 3
+max_decision_steps = 3
+max_llm_calls = 7
+time_budget_seconds = 180.0
+max_no_progress = 2
+history_window = 2
+candidates_per_round = 1
+max_verifications_per_round = 2
+max_tool_calls = 6
+max_environment_calls = 24
+replan_after_failures = 2
+active_verification = true
+global_replanning = true
+# Optional absolute objective threshold; omit it when no justified target exists.
+# target_score = 1000.0

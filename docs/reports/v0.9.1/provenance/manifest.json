@@ -1,0 +1,58 @@
+{
+  "kind": "mixed_source_completion_reference",
+  "version": "0.9.1",
+  "generation": {
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "timeout_seconds": 90.0
+  },
+  "reflection": {
+    "max_rounds": 3,
+    "max_decision_steps": 3,
+    "max_llm_calls": 10,
+    "time_budget_seconds": 180.0,
+    "max_no_progress": 3,
+    "history_window": 2,
+    "candidates_per_round": 1,
+    "max_verifications_per_round": 2,
+    "max_tool_calls": 9,
+    "max_environment_calls": 36,
+    "replan_after_failures": 2,
+    "active_verification": true,
+    "global_replanning": true,
+    "target_score": null
+  },
+  "planned_cases": [
+    {
+      "file": "scene3_0_3_3.json",
+      "input_sha256": "7e2c0b3b17c6803c68a92e9e9c917b846a67906846921ef64b881d8d6aaf1dfb",
+      "baseline_sha256": "12a129f9023750a4e392200f6c04b5411fb63b081dbf0aa9e63091ff8267ff79"
+    },
+    {
+      "file": "scene3_1_48_48.json",
+      "input_sha256": "f88fd1e73d7d812ba054598cbbe31e3e91fc304f397d617c4ed06dd0df5ab692",
+      "baseline_sha256": "bc2b080a7e8b6c49009db4b8b4b24bec37a334bb00c4a3ae61959fe12f293206"
+    },
+    {
+      "file": "scene3_2_5_4.json",
+      "input_sha256": "9e0ac7f18a99935810f2910b5f4aff7af8e276306e29a19416b695a766b97cc7",
+      "baseline_sha256": "c5dd06517b9fe6b4d638dfbe046bef0d4bdcdec4c10a0844705a991b3328cfe4"
+    },
+    {
+      "file": "scene3_3_50_40.json",
+      "input_sha256": "f5e0c2e480f854d44d5992b60bb5b2312052740f71a67e799ca65182c1085e91",
+      "baseline_sha256": "26cb12d7ee3c6cce54766fa8aa3f3fe95db6218a9294eb1550149a82ab00fd41"
+    },
+    {
+      "file": "scene3_4_5_4.json",
+      "input_sha256": "76ac9ca71652383de823e46901b780def0b51eb83119af13715589f10571e3a6",
+      "baseline_sha256": "135cf1b165b9ac07449ce221ce12d9a677867a4bd5d14f1e6cd8b6a1b5698c8f"
+    },
+    {
+      "file": "scene3_5_50_40.json",
+      "input_sha256": "ed55c0573a5f2e9b61902ddfbb52daa2d249b0e4a0748cbdbc033118806afea0",
+      "baseline_sha256": "680b1830d9ee54a5673916f894d6717259e719fddf519bf0cfd92b431bd1b67e"
+    }
+  ],
+  "scope": "Keep the four primary completed cases; replace exactly the two originally unfinished cases with the final context-recheck results regardless of score. Preserve every earlier attempt. This is a mixed-source completion rollup, not one fresh six-case v0.9.1 run."
+}

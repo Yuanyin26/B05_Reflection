@@ -1,0 +1,307 @@
+[
+  {
+    "id": "coverage_collision",
+    "P": [
+      [
+        0.99,
+        0.98,
+        0
+      ],
+      [
+        0.98,
+        0.97,
+        0.96
+      ],
+      [
+        0.97,
+        0.96,
+        0
+      ]
+    ],
+    "v": [
+      100,
+      100,
+      100
+    ],
+    "copies": 16,
+    "construction": "Three nearly tied top-two preferences hide a useful third choice; static regret ordering overcovers a shared target.",
+    "optimum": {
+      "value": "291",
+      "fraction": [
+        291,
+        1
+      ],
+      "witness": [
+        1,
+        3,
+        2
+      ],
+      "assignments_checked": 27
+    },
+    "greedy": [
+      1,
+      2,
+      2
+    ],
+    "greedy_value": "198.88",
+    "greedy_fraction_of_optimum": 0.6834364261168385,
+    "local_diagnostics": {
+      "max_relocation_gain": "92.12",
+      "max_swap_gain": "0",
+      "positive_relocations": 1,
+      "positive_swaps": 0
+    },
+    "fixed_reference": {
+      "results": [
+        1,
+        3,
+        2
+      ],
+      "value": 291.0
+    },
+    "alternative_reference": null,
+    "optimum_changes": [
+      {
+        "resource_id": 2,
+        "from_target": 2,
+        "target_id": 3
+      }
+    ],
+    "individual_change_gains": [
+      "92.12"
+    ],
+    "joint_change_gain": "92.12"
+  },
+  {
+    "id": "policy_sensitive",
+    "P": [
+      [
+        0,
+        0.05,
+        0.95,
+        0.99
+      ],
+      [
+        0.4,
+        0.4,
+        0.2,
+        0
+      ],
+      [
+        0.8,
+        0.95,
+        0.99,
+        0
+      ],
+      [
+        0.8,
+        0.8,
+        0,
+        0.05
+      ],
+      [
+        0.99,
+        0.05,
+        0.6,
+        0
+      ]
+    ],
+    "v": [
+      60,
+      100,
+      100,
+      80
+    ],
+    "copies": 10,
+    "construction": "A wrong improving trajectory reaches a poor local optimum; a different resource priority reaches the exact optimum with the same tool budget.",
+    "alternative_priority": [
+      3,
+      1,
+      5,
+      2,
+      4
+    ],
+    "numeric_discovery": {
+      "seed": 20261210,
+      "first_qualifying_trial": 1581
+    },
+    "optimum": {
+      "value": "325.6",
+      "fraction": [
+        1628,
+        5
+      ],
+      "witness": [
+        4,
+        2,
+        3,
+        2,
+        1
+      ],
+      "assignments_checked": 1024
+    },
+    "greedy": [
+      3,
+      1,
+      1,
+      2,
+      1
+    ],
+    "greedy_value": "234.928",
+    "greedy_fraction_of_optimum": 0.7215233415233415,
+    "local_diagnostics": {
+      "max_relocation_gain": "18.712",
+      "max_swap_gain": "15",
+      "positive_relocations": 4,
+      "positive_swaps": 2
+    },
+    "fixed_reference": {
+      "results": [
+        3,
+        2,
+        2,
+        4,
+        1
+      ],
+      "value": 255.4
+    },
+    "alternative_reference": {
+      "results": [
+        4,
+        2,
+        3,
+        2,
+        1
+      ],
+      "value": 325.6
+    },
+    "optimum_changes": [
+      {
+        "resource_id": 1,
+        "from_target": 3,
+        "target_id": 4
+      },
+      {
+        "resource_id": 2,
+        "from_target": 1,
+        "target_id": 2
+      },
+      {
+        "resource_id": 3,
+        "from_target": 1,
+        "target_id": 3
+      }
+    ],
+    "individual_change_gains": [
+      "-15.8",
+      "7.952",
+      "4.662"
+    ],
+    "joint_change_gain": "90.672"
+  },
+  {
+    "id": "joint_retarget_barrier",
+    "P": [
+      [
+        0,
+        0.2,
+        0.4,
+        0
+      ],
+      [
+        0.05,
+        0.8,
+        0.99,
+        0.8
+      ],
+      [
+        0.8,
+        0.8,
+        0.2,
+        0.99
+      ],
+      [
+        0.4,
+        0,
+        0.99,
+        0.2
+      ],
+      [
+        0.05,
+        0.05,
+        0.95,
+        0.95
+      ]
+    ],
+    "v": [
+      80,
+      40,
+      60,
+      20
+    ],
+    "copies": 10,
+    "construction": "No positive single relocation or pair swap exists at greedy, but two simultaneous retargetings have positive joint gain.",
+    "numeric_discovery": {
+      "seed": 20261210,
+      "first_qualifying_trial": 251
+    },
+    "optimum": {
+      "value": "176",
+      "fraction": [
+        176,
+        1
+      ],
+      "witness": [
+        2,
+        2,
+        1,
+        3,
+        4
+      ],
+      "assignments_checked": 1024
+    },
+    "greedy": [
+      2,
+      2,
+      1,
+      1,
+      3
+    ],
+    "greedy_value": "161",
+    "greedy_fraction_of_optimum": 0.9147727272727273,
+    "local_diagnostics": {
+      "max_relocation_gain": "-0.4",
+      "max_swap_gain": "0",
+      "positive_relocations": 0,
+      "positive_swaps": 0
+    },
+    "fixed_reference": {
+      "results": [
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "value": 161.0
+    },
+    "alternative_reference": null,
+    "optimum_changes": [
+      {
+        "resource_id": 4,
+        "from_target": 1,
+        "target_id": 3
+      },
+      {
+        "resource_id": 5,
+        "from_target": 3,
+        "target_id": 4
+      }
+    ],
+    "individual_change_gains": [
+      "-3.43",
+      "-38"
+    ],
+    "joint_change_gain": "15"
+  }
+]

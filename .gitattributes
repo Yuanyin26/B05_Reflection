@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.ps1 text eol=crlf
+*.zip binary
+# Fixture certificates hash the original bytes, including line endings.
+data/synthetic/greedy-stress-v1/**/*.json -text whitespace=cr-at-eol

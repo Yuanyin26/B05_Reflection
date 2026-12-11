@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checked_cases": 6,
+  "records": [
+    {
+      "file": "scene3_0_3_3.json",
+      "passed": true,
+      "initial_value": 291.0,
+      "final_value": 291.0,
+      "initial_score": 0.9973055804431104,
+      "final_score": 0.9973055804431104,
+      "upper_bound": 291.7861944286991
+    },
+    {
+      "file": "scene3_1_48_48.json",
+      "passed": true,
+      "initial_value": 4656.0,
+      "final_value": 4656.0,
+      "initial_score": 0.9973040607094736,
+      "final_score": 0.9973040607094736,
+      "upper_bound": 4668.586225035283
+    },
+    {
+      "file": "scene3_2_5_4.json",
+      "passed": true,
+      "initial_value": 325.6,
+      "final_value": 325.6,
+      "initial_score": 0.9852938302060561,
+      "final_score": 0.9852938302060561,
+      "upper_bound": 330.4597978979598
+    },
+    {
+      "file": "scene3_3_50_40.json",
+      "passed": true,
+      "initial_value": 3256.0,
+      "final_value": 3256.0,
+      "initial_score": 0.9852946725366198,
+      "final_score": 0.9852946725366198,
+      "upper_bound": 3304.595153871581
+    },
+    {
+      "file": "scene3_4_5_4.json",
+      "passed": true,
+      "initial_value": 161.0,
+      "final_value": 176.0,
+      "initial_score": 0.9107233353761806,
+      "final_score": 0.995573335566508,
+      "upper_bound": 176.7825570577895
+    },
+    {
+      "file": "scene3_5_50_40.json",
+      "passed": true,
+      "initial_value": 1610.0,
+      "final_value": 1760.0,
+      "initial_score": 0.9107233353765359,
+      "final_score": 0.9955733355668964,
+      "upper_bound": 1767.825570577205
+    }
+  ],
+  "errors": [],
+  "scope": "Recomputed task metrics, candidate acceptance, snapshots, call budgets and offline holdouts; does not certify causal explanations or generalization."
+}

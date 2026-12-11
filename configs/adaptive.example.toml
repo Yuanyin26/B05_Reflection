@@ -1,0 +1,22 @@
+[runtime]
+data_root = "../data/adaptive_examples"
+out_dir = "../outputs/adaptive-experiment"
+log_level = "INFO"
+
+[baseline]
+temperature = 0.0
+max_tokens = 4096
+timeout_seconds = 60.0
+
+[reflection]
+max_rounds = 3
+max_decision_steps = 3
+max_llm_calls = 8
+time_budget_seconds = 240.0
+max_no_progress = 2
+history_window = 2
+candidates_per_round = 2
+max_verifications_per_round = 2
+max_tool_calls = 6
+max_environment_calls = 24
+active_verification = true

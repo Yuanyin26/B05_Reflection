@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "file": "scene3_0_3_3.json",
+      "passed": true,
+      "exact_optimum_fraction": [
+        291,
+        1
+      ],
+      "greedy_fraction_of_optimum": 0.6834364261168385
+    },
+    {
+      "file": "scene3_1_48_48.json",
+      "passed": true,
+      "exact_optimum_fraction": [
+        4656,
+        1
+      ],
+      "greedy_fraction_of_optimum": 0.6834364261168385
+    },
+    {
+      "file": "scene3_2_5_4.json",
+      "passed": true,
+      "exact_optimum_fraction": [
+        1628,
+        5
+      ],
+      "greedy_fraction_of_optimum": 0.7215233415233415
+    },
+    {
+      "file": "scene3_3_50_40.json",
+      "passed": true,
+      "exact_optimum_fraction": [
+        3256,
+        1
+      ],
+      "greedy_fraction_of_optimum": 0.7215233415233415
+    },
+    {
+      "file": "scene3_4_5_4.json",
+      "passed": true,
+      "exact_optimum_fraction": [
+        176,
+        1
+      ],
+      "greedy_fraction_of_optimum": 0.9147727272727273
+    },
+    {
+      "file": "scene3_5_50_40.json",
+      "passed": true,
+      "exact_optimum_fraction": [
+        1760,
+        1
+      ],
+      "greedy_fraction_of_optimum": 0.9147727272727273
+    }
+  ],
+  "method": "Independent exact subset-partition dynamic programming on each prototype, witness scoring by target-product formula, and explicit block-separability checks. No LLM or heuristic upper bound.",
+  "script_sha256": "e80b1ee0950506073b02b5dc34669145bd4a9d76264b5e27c2d928f3daf99c9a"
+}
