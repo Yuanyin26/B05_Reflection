@@ -1,1 +1,5 @@
-"""Reserved for research memory methods; representation and persistence remain undecided."""
+"""Conditional experience records with explicit evidence and transfer boundaries."""
+
+from .experience import ExperienceMemory
+
+__all__ = ["ExperienceMemory"]

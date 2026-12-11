@@ -6,6 +6,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 COPY src/ ./src/
+COPY configs/submission.toml ./configs/submission.toml
 COPY run.sh ./run.sh
 RUN chmod +x /app/program/solution/run.sh
 

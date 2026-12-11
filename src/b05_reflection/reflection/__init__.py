@@ -1,1 +1,1 @@
-"""Reserved for reflection research methods; no method is selected or implemented yet."""
+"""Shared reflection lifecycle with task-owned validation and evaluation."""

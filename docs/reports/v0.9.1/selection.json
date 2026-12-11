@@ -1,0 +1,53 @@
+{
+  "rule": "Keep the four primary completed cases; replace exactly the two originally unfinished cases with the final context-recheck results regardless of score. Preserve every earlier attempt. This is a mixed-source completion rollup, not one fresh six-case v0.9.1 run.",
+  "selections": [
+    {
+      "file": "scene3_0_3_3.json",
+      "source_experiment": "primary",
+      "source_manifest_sha256": "7b9d1f8067bce199e950ba0c00620b6aef1e19a7f14973efeacb2ec0c4df82ca",
+      "source_version": "0.9.0",
+      "source_case_sha256": "68d3400311863a8c19e10a41e0b990142fd0a319c850a82f85269967fdd7af9b"
+    },
+    {
+      "file": "scene3_1_48_48.json",
+      "source_experiment": "primary",
+      "source_manifest_sha256": "7b9d1f8067bce199e950ba0c00620b6aef1e19a7f14973efeacb2ec0c4df82ca",
+      "source_version": "0.9.0",
+      "source_case_sha256": "ef9592f850e0518e8dabc7d8a6b7b9b17b0a241c14fbe664deadd87cb1956488"
+    },
+    {
+      "file": "scene3_2_5_4.json",
+      "source_experiment": "primary",
+      "source_manifest_sha256": "7b9d1f8067bce199e950ba0c00620b6aef1e19a7f14973efeacb2ec0c4df82ca",
+      "source_version": "0.9.0",
+      "source_case_sha256": "64e5156dd80a664ddeffc79255c4713d85fb56d71401c3cf3262eb8360382074"
+    },
+    {
+      "file": "scene3_3_50_40.json",
+      "source_experiment": "context_recheck",
+      "source_manifest_sha256": "b863618b5ae5183afb3f643276bde41830bf72dc3dde7850e56c9d8d2cffa7c8",
+      "source_version": "0.9.1",
+      "source_case_sha256": "9657957a9e801ddb36ffedc07d1aadab77c04caba3581ef365ba35c3a0a95a98"
+    },
+    {
+      "file": "scene3_4_5_4.json",
+      "source_experiment": "primary",
+      "source_manifest_sha256": "7b9d1f8067bce199e950ba0c00620b6aef1e19a7f14973efeacb2ec0c4df82ca",
+      "source_version": "0.9.0",
+      "source_case_sha256": "6fcab8f1de0e3191a6d4a9d24b5347c133103d0586ad327827ddf3cc2d1c0201"
+    },
+    {
+      "file": "scene3_5_50_40.json",
+      "source_experiment": "context_recheck",
+      "source_manifest_sha256": "b863618b5ae5183afb3f643276bde41830bf72dc3dde7850e56c9d8d2cffa7c8",
+      "source_version": "0.9.1",
+      "source_case_sha256": "45c351f17bb8fc76dbe1d88b5fed4e5c0598cfe0186486f77404a68d40b9b01b"
+    }
+  ],
+  "assembler_sha256": "7449c53bf0b7fde2cc1d20b88175c0b4c450cff2447691239c0f2ad5c1f63c7c",
+  "source_manifests": {
+    "primary": "records.zip:sources/primary/manifest.json",
+    "budget-recheck": "records.zip:sources/budget-recheck/manifest.json",
+    "context-recheck": "records.zip:sources/context-recheck/manifest.json"
+  }
+}

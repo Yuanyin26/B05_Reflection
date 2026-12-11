@@ -1,57 +1,51 @@
 # B05 Reflection
 
-反思与记忆研究工程。当前提供配置读取、JSON 输入自检和诊断记录，研究算法与模型调用尚未实现。
+当前版本 **v0.9.1**：三份贪心参考与固定强基线、输入独立的数学上界F/U、双向边际分析、显式候选试验/合并/提交、完整跨轮记忆。底层仍是退回与指派，开放9个确定性接口；模型不能运行任意代码，缺失能力只登记。
 
-## Docker 运行
+[实验报告与完整记录](docs/reports/v0.9.1/README.md) · [阶段报告](阶段报告.md)
 
-启动 Docker 的 Linux 容器服务后，在项目根目录执行：
+当前六份完成记录相对强基线：小联合陷阱161→176，大联合陷阱1610→1760，另四例保持已达最优的基线。平均F/U为96.4441%→99.2724%，增加2.8283个百分点；离线核验六例最终均达精确最优。F/U是本地质量下界，U不保证可达。
 
-```bash
-docker compose --env-file .env.example run --rm --build research
-```
+该汇总保留主实验完成的四例，仅原未完成的两例采用最终工程复测；不是一次同版本全量重跑。所有失败和两次工程复测均保留，不按最高分挑选。63项测试与独立计分/上界/参数/历史核验通过。构造数据上的收益不等于跨任务稳定优势，真实模型最大仅测到48×48。
 
-诊断结果写入 `outputs/docker/diagnostics/`。修改源码或依赖后重新构建；仅修改挂载的配置文件时直接重跑即可。
+## 流程
 
-## Conda 开发环境
+三份贪心与最终强基线、固定上界 → 模型解构任务 → 比较加入增量/撤出减量并提出假设 → 显式工具试验 → 合并候选并重评 → 模型提交已验证最高分 → 对比最初基线与上界 → 必要时进入下一轮，最多3轮。
 
-在 Anaconda Prompt 或已初始化 Conda 的终端中执行：
+首次分析即提供完整P/v、三种排序规则/实际顺序/完整方案及最终基线。完整计划、工具结果、候选和任务模型版本跨轮保留，轮次用引用避免重复复制。评分只返回F/U及差距，具体边际数据由模型指定参数查询。冲突、错误数值前提与非法参数整批拒绝，未提交候选不会自动接管。
 
-```bash
-conda env create --file environment.yml --no-default-packages
-conda activate b05-reflection
-python -m pip install -r requirements.txt
-python src/main.py --check-only --config configs/config.example.toml
-```
+默认基线取三种固定贪心排序中的最好起点，再运行两遍单移动/交换改善。它不依赖模型，不根据已知最优或隐藏答案调参；90%资格须用匹配上界另行核验。显式`--initial-solution-root`可固定同一基线做对照。
 
-开发环境由 `environment.yml` 定义，Python 版本为 3.11。Docker 使用独立的 Linux 运行时，不依赖主机解释器。
-
-## 配置
-
-- [`.env.example`](.env.example)：环境变量和 Docker 挂载路径示例。
-- [`configs/config.example.toml`](configs/config.example.toml)：非敏感运行参数。
-- [配置说明](configs/README.md)：参数含义与读取方式。
-
-优先级为：命令行 > 非空环境变量 > TOML > 默认值。模型参数只读取环境变量，程序不自动加载 dotenv 文件。
-
-## 检查
-
-激活开发环境后运行：
+## 运行
 
 ```bash
-python -m unittest discover -s tests -v
+python -B -X utf8 src/main.py --config configs/config.example.toml --dry-run
+python -B -X utf8 src/main.py --task scheduling --config configs/submission.toml --env-file .env --data-root data/local/official --out-dir outputs/current
+python -B -X utf8 src/main.py --mode baseline --config configs/submission.toml --data-root data/examples --out-dir outputs/baseline
+python -B -X utf8 scripts/verify_adaptive_run.py outputs/current --data-root data/local/official
+python -B -X utf8 -m unittest discover -s tests -v
 ```
 
-CI 检查 Python 测试、运行入口和容器自检。
+`.env`中的认证信息不进入报告或镜像。`run.sh --task all --test`为比赛入口。默认最多3轮、10次模型、9次工具、36次环境评价、每例180秒；输出上限8192 Token、单请求90秒；一次反思可包含多次模型调用。
 
-## 结构
+按近期响应耗时预留查询后的明确提交；首次模型失败也保留两个比赛目录的有效基线。B05运行记录的initial_score/final_score为F/U，initial_value/final_value为原始F。输出JSON格式仍只含results。
 
-```text
-src/b05_reflection/   配置、入口及研究模块
-configs/             配置说明与模板
-data/examples/       自检样例
-experiments/         实验说明
-tests/               测试
-docs/                运行与交付约定
-```
+## 输入输出与边界
 
-固定入口为 `run.sh`。当前需添加 `--check-only` 才执行工程自检；研究执行器未实现时返回退出码 2。运行与交付约定见 [docs/requirements.md](docs/requirements.md)。
+输入仅需`P`矩阵和`v`向量。每个资源恰好指派一个目标，目标ID从1开始。输出`norethink/`和`rethink/`中的同名JSON，只含`results`。
+
+同一内核还支持受限表达式修复，证明生命周期可复用；新的任务仍需自行提供候选格式、动作、约束及可靠评价器。知识图谱尚未接入。
+
+官方基线门槛为有限时间参考最优的90%。低于门槛会通过λ折减效果分；价值比例、相对上界比例及本地λ不能冒充官方成绩。大模型反思实际作用仍需独立验证，工程跑通不等于官方验收。
+
+## 文件
+
+- `src/`：当前运行代码。
+- `tests/`：当前功能测试。
+- `experiments/run_actions_stress.py`：固定六例真实模型实验。
+- `scripts/`：独立计分、上下文/动作审计及基线证明检查。
+- `data/`：示例、冻结六例和自包含的公开核验数据。
+- `docs/reports/v0.9.1/`：阶段结果、来源说明与完整压缩实验记录。
+- `outputs/`：运行时生成，不进入Git。
+
+[运行细节](docs/agent-runtime.md) · [赛题边界](docs/requirements.md) · [迁移接口](docs/adaptive-reflection.md)

@@ -75,6 +75,62 @@ class ConfigurationChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.load()
 
+    def test_output_cannot_be_an_ancestor_of_inputs(self):
+        with self.assertRaises(ValueError):
+            self.load(data_root=str(self.root / "inputs"), out_dir=str(self.root))
+
+    def test_explicit_env_file_is_literal_and_process_environment_wins(self):
+        env_file = self.root / "local.env"
+        env_file.write_text(
+            'LLM_API_KEY="file-key#=sentinel"\nLLM_MODEL=file-model\nLLM_BASE_URL=https://example.invalid/v1\n',
+            encoding="utf-8",
+        )
+        result = self.load(env_file=str(env_file), env={"LLM_MODEL": "process-model", "LLM_API_KEY": ""})
+        self.assertEqual(result.model.api_key, "file-key#=sentinel")
+        self.assertEqual(result.model.model, "process-model")
+        self.assertNotIn("file-key", repr(result))
+        self.assertFalse(any(self.load().model.presence().values()))
+
+    def test_bad_env_file_does_not_echo_sensitive_values(self):
+        env_file = self.root / "bad.env"
+        env_file.write_text('LLM_API_KEY="private-sentinel\n', encoding="utf-8")
+        with self.assertRaises(ValueError) as error:
+            self.load(env_file=str(env_file))
+        self.assertNotIn("private-sentinel", str(error.exception))
+
+    def test_baseline_generation_settings_are_checked(self):
+        for settings in [
+            'temperature=true', 'temperature=3.0', 'temperature=nan',
+            'max_tokens=0', 'max_tokens=1.5', 'max_tokens=true',
+            'timeout_seconds=0', 'timeout_seconds=inf', 'api_key="sentinel"',
+        ]:
+            with self.subTest(settings=settings):
+                self.config.write_text('[baseline]\n' + settings + '\n', encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    self.load()
+
+    def test_reflection_budgets_are_checked(self):
+        for setting in [
+            'max_rounds=-1', 'max_rounds=true', 'max_llm_calls=0', 'max_llm_calls=1.5',
+            'time_budget_seconds=0', 'time_budget_seconds=nan', 'max_no_progress=0',
+            'history_window=-1', 'api_key="sentinel"',
+        ]:
+            with self.subTest(setting=setting):
+                self.config.write_text('[reflection]\n' + setting + '\n', encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    self.load()
+
+    def test_provider_options_reject_ambiguous_or_invalid_settings(self):
+        for environment in [
+            {"LLM_JSON_MODE": "yes"},
+            {"LLM_THINKING_MODE": "unknown"},
+            {"LLM_JSON_MODE": "1", "LLM_USE_JSON_SCHEMA": "1"},
+            {"LLM_THINKING_MODE": "disabled", "LLM_ENABLE_THINKING": "0"},
+        ]:
+            with self.subTest(environment=environment):
+                with self.assertRaises(ValueError):
+                    self.load(env=environment)
+
 
 if __name__ == "__main__":
     unittest.main()

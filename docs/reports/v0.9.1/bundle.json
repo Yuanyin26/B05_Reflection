@@ -1,0 +1,5 @@
+{
+  "records_sha256": "530dfa107e7dba5882fce6acc7672652e6f5eb18e9fda74ff94606e36f10756a",
+  "source_report_sha256": "be3df224a72f8aa32b57f14ef19d7e7aafd4b569d8681202fbb0e4dbd938dcda",
+  "contains": "All selected six-case inputs/LLM outputs, all three attempts, independent checks and frozen runtime sources; redundant HTML is regenerated after extraction."
+}

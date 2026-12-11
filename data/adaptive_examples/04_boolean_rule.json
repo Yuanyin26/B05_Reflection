@@ -1,0 +1,18 @@
+{
+  "task_type": "expression_repair",
+  "instruction": "管理员总是允许访问。非管理员只有在账户active且verified时才允许访问，返回布尔值。",
+  "variables": ["admin", "active", "verified"],
+  "initial_solution": {"expression": "admin or active or verified"},
+  "tests": [
+    {"inputs": {"admin": false, "active": true, "verified": false}, "expected": false},
+    {"inputs": {"admin": false, "active": true, "verified": true}, "expected": true},
+    {"inputs": {"admin": true, "active": false, "verified": false}, "expected": true},
+    {"inputs": {"admin": false, "active": false, "verified": false}, "expected": false}
+  ],
+  "holdout_tests": [
+    {"inputs": {"admin": false, "active": false, "verified": true}, "expected": false},
+    {"inputs": {"admin": true, "active": false, "verified": true}, "expected": true},
+    {"inputs": {"admin": true, "active": true, "verified": false}, "expected": true},
+    {"inputs": {"admin": true, "active": true, "verified": true}, "expected": true}
+  ]
+}

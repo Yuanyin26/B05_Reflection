@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "b05-reflection"
-version = "0.1.0"
-description = "Generic reflection and memory research workspace"
+version = "0.9.1"
+description = "Transferable reflection with task adapters, evidence and conditional experience memory"
 requires-python = ">=3.11"
 dependencies = []
 

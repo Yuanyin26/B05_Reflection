@@ -1,0 +1,17 @@
+{
+  "task_type": "expression_repair",
+  "instruction": "计算商品总价。小计为 unit_price * quantity。只有会员且小计大于等于100时才打九折，其余情况返回小计。",
+  "variables": ["unit_price", "quantity", "member"],
+  "initial_solution": {"expression": "unit_price * quantity * 0.9 if member else unit_price * quantity"},
+  "tests": [
+    {"inputs": {"unit_price": 20, "quantity": 2, "member": true}, "expected": 40},
+    {"inputs": {"unit_price": 50, "quantity": 2, "member": true}, "expected": 90},
+    {"inputs": {"unit_price": 40, "quantity": 3, "member": false}, "expected": 120}
+  ],
+  "holdout_tests": [
+    {"inputs": {"unit_price": 49, "quantity": 2, "member": true}, "expected": 98},
+    {"inputs": {"unit_price": 25, "quantity": 4, "member": true}, "expected": 90},
+    {"inputs": {"unit_price": 120, "quantity": 1, "member": false}, "expected": 120},
+    {"inputs": {"unit_price": 0, "quantity": 3, "member": true}, "expected": 0}
+  ]
+}

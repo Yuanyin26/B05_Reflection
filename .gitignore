@@ -21,5 +21,8 @@ Thumbs.db
 configs/*.local.toml
 outputs/*
 !outputs/.gitkeep
+/.local-artifacts/
+/.release-check/
+*.log
 data/local/*
 !data/local/.gitkeep

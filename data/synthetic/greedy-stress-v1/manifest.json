@@ -1,0 +1,127 @@
+{
+  "kind": "targeted_greedy_stress_v1",
+  "cases": [
+    {
+      "file": "scene3_0_3_3.json",
+      "family": "coverage_collision",
+      "copies": 1,
+      "input_sha256": "7e2c0b3b17c6803c68a92e9e9c917b846a67906846921ef64b881d8d6aaf1dfb",
+      "greedy_value": "198.88",
+      "exact_optimum": "291",
+      "greedy_fraction_of_optimum": 0.6834364261168385
+    },
+    {
+      "file": "scene3_1_48_48.json",
+      "family": "coverage_collision",
+      "copies": 16,
+      "input_sha256": "f88fd1e73d7d812ba054598cbbe31e3e91fc304f397d617c4ed06dd0df5ab692",
+      "greedy_value": "3182.08",
+      "exact_optimum": "4656",
+      "greedy_fraction_of_optimum": 0.6834364261168385
+    },
+    {
+      "file": "scene3_2_5_4.json",
+      "family": "policy_sensitive",
+      "copies": 1,
+      "input_sha256": "9e0ac7f18a99935810f2910b5f4aff7af8e276306e29a19416b695a766b97cc7",
+      "greedy_value": "234.928",
+      "exact_optimum": "325.6",
+      "greedy_fraction_of_optimum": 0.7215233415233415
+    },
+    {
+      "file": "scene3_3_50_40.json",
+      "family": "policy_sensitive",
+      "copies": 10,
+      "input_sha256": "f5e0c2e480f854d44d5992b60bb5b2312052740f71a67e799ca65182c1085e91",
+      "greedy_value": "2349.28",
+      "exact_optimum": "3256",
+      "greedy_fraction_of_optimum": 0.7215233415233415
+    },
+    {
+      "file": "scene3_4_5_4.json",
+      "family": "joint_retarget_barrier",
+      "copies": 1,
+      "input_sha256": "76ac9ca71652383de823e46901b780def0b51eb83119af13715589f10571e3a6",
+      "greedy_value": "161",
+      "exact_optimum": "176",
+      "greedy_fraction_of_optimum": 0.9147727272727273
+    },
+    {
+      "file": "scene3_5_50_40.json",
+      "family": "joint_retarget_barrier",
+      "copies": 10,
+      "input_sha256": "ed55c0573a5f2e9b61902ddfbb52daa2d249b0e4a0748cbdbc033118806afea0",
+      "greedy_value": "1610",
+      "exact_optimum": "1760",
+      "greedy_fraction_of_optimum": 0.9147727272727273
+    }
+  ],
+  "case_count": 6,
+  "baseline_algorithm": "Existing unmodified scheduling.greedy_assignment(problem,'regret_desc')",
+  "selection": "Three numerical structural counterexamples, each small plus disjoint block scaling; selection and exact certification before any LLM call. No model-outcome-based filtering.",
+  "numeric_discovery": {
+    "seed": 20261210,
+    "trials_tested": 1582,
+    "local_filter": "greedy/opt <=0.93 and no improving relocation or swap",
+    "policy_filter": "greedy/opt <0.9, fixed/opt <0.97 and one of24 fixed-seed priorities reaches >0.99*opt"
+  },
+  "generalization_scope": "Six designed cases from three prototypes, not six independent random samples or an official test distribution.",
+  "public_same_raw_greedy_comparison": [
+    {
+      "file": "scene1_0_50_20.json",
+      "greedy_value": 919.3873931748669,
+      "fraction_of_saved_upper": 0.970470253318624
+    },
+    {
+      "file": "scene1_1_40_30.json",
+      "greedy_value": 1116.104092624187,
+      "fraction_of_saved_upper": 0.9499363965312481
+    },
+    {
+      "file": "scene1_2_50_20.json",
+      "greedy_value": 912.4096364125254,
+      "fraction_of_saved_upper": 0.9625339186827702
+    },
+    {
+      "file": "scene1_3_50_20.json",
+      "greedy_value": 1107.9613507340846,
+      "fraction_of_saved_upper": 0.9717357022948118
+    },
+    {
+      "file": "scene1_4_50_20.json",
+      "greedy_value": 619.8715231821026,
+      "fraction_of_saved_upper": 0.9353395414076294
+    },
+    {
+      "file": "scene2_0_500_200.json",
+      "greedy_value": 9442.566289847891,
+      "fraction_of_saved_upper": 0.9730345058225282
+    },
+    {
+      "file": "scene2_1_400_300.json",
+      "greedy_value": 11535.795467416496,
+      "fraction_of_saved_upper": 0.950189811194978
+    },
+    {
+      "file": "scene2_2_500_200.json",
+      "greedy_value": 9424.935125719983,
+      "fraction_of_saved_upper": 0.9711874982265087
+    },
+    {
+      "file": "scene2_3_500_200.json",
+      "greedy_value": 11115.538468701721,
+      "fraction_of_saved_upper": 0.9739788673134957
+    },
+    {
+      "file": "scene2_4_500_200.json",
+      "greedy_value": 6636.022435803548,
+      "fraction_of_saved_upper": 0.9742722341155184
+    }
+  ],
+  "public_mean_greedy_fraction_of_upper": 0.9632678728908113,
+  "synthetic_mean_greedy_fraction_of_exact_optimum": 0.7732441649709693,
+  "source_sha256": {
+    "experiments/generate_greedy_stress.py": "b12e2fe8c3e0e22b42249362911834be2f370abbfc9c488ef6298855beed765f",
+    "src/b05_reflection/scheduling.py": "9ffe3b47e3c2151c492681536a68635e7e838e38d0f42d9d920114b07ff69292"
+  }
+}

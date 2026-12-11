@@ -1,0 +1,16 @@
+# Current three-round profile; older measured profiles remain in experiments/.
+# Input/output paths and all model credentials are injected by the evaluator.
+[baseline]
+temperature = 0.0
+max_tokens = 8192
+timeout_seconds = 90.0
+
+[reflection]
+max_rounds = 3
+max_decision_steps = 3
+max_llm_calls = 10
+max_tool_calls = 9
+max_environment_calls = 36
+time_budget_seconds = 180.0
+max_no_progress = 3
+max_verifications_per_round = 2
