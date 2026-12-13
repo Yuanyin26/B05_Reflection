@@ -59,7 +59,9 @@ a separate certificate, which local candidate scores do not provide.
 先提出可检验假设与预期，再调用工具试验并记录。可用measure_marginals核算你选择的资源与目标，
 用evaluate_actions或evaluate_candidate试算完整方案。把你判断可合并的候选交给merge_candidates，
 它只合并明确选中的改动；即使单项都提高，合并后也必须重新计分。冲突须由你解决，工具不会替选。
-比较所有已验证候选，明确commit当前已知最高分的方案。固定最初基线用于衡量反思总提升，
+比较所有已验证候选，按assessment_from_current排除验收策略拒绝的方案，在可接受候选中明确commit最高分。
+被拒绝的候选仍可作为后续试验起点，但不能因原始得分高而强制提交，也不阻止合法停止。
+固定最初基线用于衡量反思总提升，
 固定上界U用于F/U与距离；U不是可达解，距离不保证还能提升这么多。评分不提供下一步编辑建议。
 本轮收益很小或仍有上界差距时，下一轮应检验不同假设，不能把少数失败试验当成最优证明。
 有未解决的上界差距且轮次/工具预算尚余时，控制器可能把stop视作结束本轮并继续下一轮；
@@ -206,9 +208,11 @@ class DecisionAgent:
         self.by_solution[key] = identifier
         return identifier
 
-    def candidate_summaries(self):
+    def candidate_summaries(self, current_evaluation=None):
         return [{"id": item["id"], "origin": item["origin"],
-                 "evaluation": self.evaluator.compact(item["evaluation"]), "solution": copy.deepcopy(item["solution"])}
+                 "evaluation": self.evaluator.compact(item["evaluation"]), "solution": copy.deepcopy(item["solution"]),
+                 "assessment_from_current": self.evaluator.assess(current_evaluation, item["evaluation"])
+                 if current_evaluation is not None else None}
                 for item in self.candidates.values()]
 
     def decide(self, phase, number, current, context, set_model, *, settings):
@@ -223,8 +227,16 @@ class DecisionAgent:
             limit = min(settings.max_verifications_per_round, remaining["tool"]) if can_query else 0
             available = self.toolbox.catalog if limit else {}
             state = context()
+            current_evaluation = self.evaluator.evaluate(current) if current is not None else None
+
+            def eligible(evaluation):
+                if current_evaluation is None:
+                    return True
+                assessment = self.evaluator.assess(current_evaluation, evaluation)
+                return assessment["verified"] and assessment["verdict"] in {"improved", "equivalent"}
+
             content = {**state, "phase": phase, "decision_step": step, "tools": available,
-                       "max_tool_requests": limit, "available_candidates": self.candidate_summaries(),
+                       "max_tool_requests": limit, "available_candidates": self.candidate_summaries(current_evaluation),
                        "model_response_reserve_seconds": self.response_reserve(),
                        "instruction": ("作出初始决策：分析任务，按需查询或构造候选，最后由你明确commit一个方案。初始方案尚未执行，不进行事后反思。"
                                        if phase == "baseline" else
@@ -255,12 +267,16 @@ class DecisionAgent:
                         if violations:
                             raise ValueError("Invalid committed solution: " + "; ".join(violations))
                     selected = self.candidates[selection["candidate_id"]]["evaluation"] if has_id else self.evaluator.evaluate(selection["solution"])
-                    known = max((item["evaluation"]["score"] for item in self.candidates.values()), default=selected["score"])
+                    known = max((item["evaluation"]["score"] for item in self.candidates.values()
+                                 if eligible(item["evaluation"])), default=selected["score"])
                     if selected["score"] + 1e-12 < known:
                         raise ValueError("Commit must select a highest-scoring verified known candidate; compare available_candidates and explicitly choose again")
+                    if not eligible(selected):
+                        raise ValueError("Committed candidate fails the acceptance policy relative to the current solution")
                 elif phase == "baseline" or current is None or value["verification_requests"] or has_id or has_solution:
                     raise ValueError("Stop requires an existing committed solution and no pending selection or tools")
-                elif any(item["evaluation"]["score"] > self.evaluator.evaluate(current)["score"] + 1e-12 for item in self.candidates.values()):
+                elif any(eligible(item["evaluation"]) and item["evaluation"]["score"] > current_evaluation["score"] + 1e-12
+                         for item in self.candidates.values()):
                     raise ValueError("A better verified candidate exists; explicitly commit it before stopping")
 
             stage = ("baseline_decision" if phase == "baseline" else "reflection") + ("_after_tools" if step > 1 else "")

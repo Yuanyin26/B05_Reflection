@@ -112,10 +112,11 @@ class WorkflowChecks(unittest.TestCase):
             with patch.object(DecisionAgent, "response_reserve", return_value=20):
                 output = AdaptiveReflectionController(adapter, settings).run(
                     ReflectionInput(task, constraints, initial, evaluation_config=evaluation, budget=budget), complete)
-            self.assertEqual(output["status"], "succeeded")
+            self.assertEqual(output["status"], "partial" if elapsed == 170 else "succeeded")
             self.assertEqual(output["final_value"], 161)
             self.assertEqual(output["execution_statistics"]["tool_calls"], 0)
             if elapsed == 170:
+                self.assertEqual(output["reflection_execution"]["state"], "skipped")
                 self.assertFalse(requests)
                 self.assertEqual(output["termination_reason"], "time_budget_response_reserve")
             else:

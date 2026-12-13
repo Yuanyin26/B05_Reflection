@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
-import socket
+import subprocess
+import sys
+import time
 from dataclasses import dataclass
-from urllib.error import HTTPError, URLError
+from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .config import BaselineConfig, ModelConfig
 
@@ -22,11 +23,6 @@ class ModelRequestError(RuntimeError):
         self.completion = completion
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
 @dataclass(frozen=True)
 class Completion:
     text: str
@@ -39,7 +35,6 @@ class ChatClient:
     def __init__(self, model: ModelConfig, generation: BaselineConfig):
         self.model = model
         self.generation = generation
-        self.opener = build_opener(NoRedirect())
 
     def validate_configuration(self) -> None:
         self.model.require_complete()
@@ -77,27 +72,49 @@ class ChatClient:
         return body
 
     def complete(self, messages: list[dict], schema: dict, *, timeout_seconds: float | None = None) -> Completion:
+        started = time.monotonic()
         self.validate_configuration()
-        request = Request(
-            self.model.base_url.rstrip("/") + "/chat/completions",
-            data=json.dumps(self.payload(messages, schema), ensure_ascii=False).encode("utf-8"),
-            headers={"Content-Type": "application/json", "Authorization": "Bearer " + self.model.api_key},
-            method="POST",
-        )
+        timeout = self.generation.timeout_seconds
+        if timeout_seconds is not None:
+            timeout = min(timeout, timeout_seconds)
+        parameters = json.dumps({
+            "url": self.model.base_url.rstrip("/") + "/chat/completions",
+            "body": json.dumps(self.payload(messages, schema), ensure_ascii=False),
+            "headers": {"Content-Type": "application/json", "Authorization": "Bearer " + self.model.api_key},
+            "timeout": max(.001, timeout),
+        }, ensure_ascii=False).encode("utf-8")
+        deadline = started + timeout
+        if time.monotonic() >= deadline:
+            raise ModelRequestError("Model request exceeded its wall-clock deadline")
+        # A socket timeout restarts on each read and cannot bound DNS or a
+        # trickling response. Isolate the entire exchange so expiry can stop
+        # the work and close its sockets, rather than abandoning a live thread.
         try:
-            timeout = self.generation.timeout_seconds
-            if timeout_seconds is not None:
-                timeout = min(timeout, max(0.001, timeout_seconds))
-            with self.opener.open(request, timeout=timeout) as response:
-                data = response.read(4 * 1024 * 1024 + 1)
-        except HTTPError as exc:
-            code = exc.code
-            exc.close()
-            raise ModelRequestError(f"Model gateway returned HTTP {code}; response body omitted") from None
-        except (URLError, TimeoutError, socket.timeout, OSError):
+            with subprocess.Popen(
+                [sys.executable, "-B", "-I", str(Path(__file__).with_name("_http_transport.py"))],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            ) as process:
+                try:
+                    data, error = process.communicate(parameters, timeout=max(.001, deadline - time.monotonic()))
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.communicate()
+                    raise ModelRequestError("Model request exceeded its wall-clock deadline") from None
+                except BaseException:
+                    process.kill()
+                    process.communicate()
+                    raise
+        except OSError:
             raise ModelRequestError("Model request failed or timed out; check gateway connectivity") from None
-        if len(data) > 4 * 1024 * 1024:
+        if time.monotonic() > deadline:
+            raise ModelRequestError("Model request exceeded its wall-clock deadline")
+        if process.returncode == 2 and error.isdigit() and len(error) == 3:
+            raise ModelRequestError(f"Model gateway returned HTTP {int(error)}; response body omitted")
+        if process.returncode == 4 or len(data) > 4 * 1024 * 1024:
             raise ModelRequestError("Model response exceeds the size limit")
+        if process.returncode:
+            raise ModelRequestError("Model request failed or timed out; check gateway connectivity")
         try:
             document = json.loads(data.decode("utf-8"))
             choice = document["choices"][0]
