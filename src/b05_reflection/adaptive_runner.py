@@ -135,6 +135,9 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
     if not dry_run and reflection:
         client.validate_configuration()
     settings = config.reflection if reflection else replace(config.reflection, max_rounds=0)
+    if not dry_run:
+        write_json(config.out_dir / "run_manifest.json",
+                   {"planned_cases": [path.relative_to(config.data_root).as_posix() for path in files]}, config.out_dir)
     cases = []
     for path in files:
         case_started = time.perf_counter()
@@ -180,6 +183,16 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
                 if not snapshot.resolve().is_relative_to(config.out_dir):
                     raise ValueError("Input snapshot resolves outside output directory")
                 snapshot.write_bytes(raw)
+                # Publish the validated fallback before upper-bound preparation
+                # or any model call. Interruption must not erase a usable pair.
+                if initial is not None:
+                    write_json(config.out_dir / "baseline" / relative, initial, config.out_dir)
+                    if isinstance(adapter, SchedulingTaskAdapter):
+                        write_json(config.out_dir / "norethink" / relative, initial, config.out_dir)
+                    if reflection:
+                        write_json(config.out_dir / "reflection" / relative, initial, config.out_dir)
+                        if isinstance(adapter, SchedulingTaskAdapter):
+                            write_json(config.out_dir / "rethink" / relative, initial, config.out_dir)
                 request = ReflectionInput(task, constraints, initial, evaluation_config=evaluation_config,
                                           external_knowledge=external_knowledge or [], budget=Budget(settings, started=case_started),
                                           baseline_reference=baseline_info)

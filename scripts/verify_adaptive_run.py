@@ -10,7 +10,7 @@ import math
 import sys
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
 from fractions import Fraction
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -70,8 +70,22 @@ def independent_score(document, solution, *, holdout=False):
         problem = document.get("problem", document)
         matrix, values = problem["P"], problem["v"]
         results = solution["results"]
-        if set(solution) != {"results"} or len(results) != len(matrix) or any(type(j) is not int or not 1 <= j <= len(values) for j in results):
+        if set(solution) != {"results"} or not isinstance(results, list) or len(results) != len(matrix) or any(type(j) is not int or not 1 <= j <= len(values) for j in results):
             raise ValueError("Invalid allocation")
+        constraints = document.get("constraints", {})
+        if not isinstance(constraints, dict) or set(constraints) - {"one_target_per_resource", "identifier_base", "fixed_assignments"}:
+            raise ValueError("Unsupported hard constraints")
+        if constraints.get("one_target_per_resource", True) is not True or constraints.get("identifier_base", 1) != 1:
+            raise ValueError("Unsupported scheduling constraints")
+        fixed = constraints.get("fixed_assignments", {})
+        if not isinstance(fixed, dict):
+            raise ValueError("Invalid fixed assignments")
+        for resource, target in fixed.items():
+            if (not str(resource).isdigit() or not 1 <= int(resource) <= len(matrix)
+                    or type(target) is not int or not 1 <= target <= len(values)):
+                raise ValueError("Invalid fixed assignment constraint")
+            if results[int(resource) - 1] != target:
+                raise ValueError("Fixed assignment constraint violated")
         return math.fsum(value * (1 - math.prod(1 - matrix[i][j] for i, target in enumerate(results) if target == j + 1)) for j, value in enumerate(values))
     if set(solution) != {"expression"}:
         raise ValueError("Invalid expression solution")
@@ -110,6 +124,25 @@ def independent_score(document, solution, *, holdout=False):
         except (ArithmeticError, ValueError, TypeError, KeyError):
             pass
     return passed / len(tests)
+
+
+def verify_acceptance_policy(document, before, after):
+    if "P" not in document and document.get("task_type") != "scheduling":
+        return
+    configuration = document.get("evaluation_config", {})
+    if not isinstance(configuration, dict) or set(configuration) - {"max_probability_drop"}:
+        raise ValueError("Unsupported scheduling evaluation configuration")
+    guard = configuration.get("max_probability_drop")
+    if guard is None:
+        return
+    if type(guard) not in (int, float) or not 0 <= guard <= 1:
+        raise ValueError("Invalid max_probability_drop")
+    problem = document.get("problem", document)
+    for j in range(len(problem["v"])):
+        probabilities = [1 - math.prod(1 - row[j] for i, row in enumerate(problem["P"])
+                                       if solution["results"][i] == j + 1) for solution in (before, after)]
+        if probabilities[0] - probabilities[1] > guard + 1e-12:
+            raise ValueError("Accepted candidate violates max_probability_drop")
 
 
 def verify_agent_commits(result):
@@ -169,12 +202,63 @@ def verify_agent_commits(result):
 
 
 
-def verify(root: Path, source: Path | None = None):
+def case_name(value):
+    if (not isinstance(value, str) or not value or "\\" in value or ":" in value
+            or PurePosixPath(value).is_absolute() or ".." in PurePosixPath(value).parts
+            or PurePosixPath(value).as_posix() != value or not value.endswith(".json")):
+        raise ValueError("Case names must be canonical relative JSON paths")
+    return value
+
+
+def check_coverage(root, source, report, expected_cases):
+    plans = []
+    if expected_cases is not None:
+        plans.append(list(expected_cases))
+    for filename in ("run_manifest.json", "provenance/manifest.json"):
+        path = root / filename
+        if path.exists():
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            if "planned_cases" in manifest:
+                plans.append([item["file"] if isinstance(item, dict) else item for item in manifest["planned_cases"]])
+    if not plans:
+        base = source if source is not None else root / "inputs"
+        plans.append([path.relative_to(base).as_posix() for path in sorted(base.rglob("*.json"))])
+    for plan in plans:
+        for name in plan:
+            case_name(name)
+        if not plan or len(plan) != len(set(plan)):
+            raise ValueError("Expected case list is empty or contains duplicates")
+        if set(plan) != set(plans[0]):
+            raise ValueError("Expected case list conflicts with frozen run manifest")
+    cases = report["cases"]
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("Report contains no cases")
+    names = [case_name(case["file"]) for case in cases]
+    if len(names) != len(set(names)):
+        raise ValueError("Report contains duplicate cases")
+    missing, extra = set(plans[0]) - set(names), set(names) - set(plans[0])
+    if missing or extra:
+        raise ValueError(f"Case coverage mismatch; missing={sorted(missing)}, unexpected={sorted(extra)}")
+    return plans[0]
+
+
+def verify(root: Path, source: Path | None = None, *, expected_cases=None):
+    root = Path(root).resolve()
+    source = Path(source).resolve() if source is not None else None
     report = json.loads((root / "adaptive_report.json").read_text(encoding="utf-8"))
     records, errors = [], []
+    planned = []
+    try:
+        planned = check_coverage(root, source, report, expected_cases)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        errors.append({"file": None, "error": str(exc)})
     for case in report["cases"]:
         row = {"file": case["file"], "passed": False}
         try:
+            name = case_name(case["file"])
+            for directory in (root / "inputs", root / "baseline", root / "reflection", root / "traces", source):
+                if directory is not None and not (directory / name).resolve().is_relative_to(directory.resolve()):
+                    raise ValueError("Case path resolves outside its input/output directory")
             result = case["result"]
             if report.get("decision_agent") == "observe_query_commit.v1":
                 verify_agent_commits(result)
@@ -211,14 +295,23 @@ def verify(root: Path, source: Path | None = None):
                         raise ValueError("Candidate normalization changed the fixed upper bound")
                     if not math.isclose(item["metrics"]["gap_upper"], upper - actual, abs_tol=1e-7):
                         raise ValueError("Incorrect upper-bound gap")
+            committed = result["initial_solution"]
             for round_ in result["reflection_history"]:
+                if round_["before_solution"] != committed:
+                    raise ValueError("Reflection history does not continue the committed solution")
                 before = independent_score(document, round_["before_solution"])
                 for candidate in round_["candidates"]:
+                    after = independent_score(document, candidate["solution"])
                     if candidate.get("accepted"):
-                        after = independent_score(document, candidate["solution"])
-                        if after <= before + 1e-9 or not candidate["assessment"]["verified"]:
+                        verify_acceptance_policy(document, committed, candidate["solution"])
+                        if after <= before + 1e-9 or not candidate["assessment"]["verified"] or candidate["assessment"]["verdict"] != "improved":
                             raise ValueError("Accepted candidate lacks verified improvement")
                         before = after
+                        committed = candidate["solution"]
+                if "after_solution" in round_ and round_["after_solution"] != committed:
+                    raise ValueError("Reflection applied an unaccepted solution")
+            if result["final_solution"] != committed:
+                raise ValueError("Final solution differs from accepted commit history")
             stats = result["execution_statistics"]
             trace = json.loads((root / "traces" / case["file"]).read_text(encoding="utf-8"))
             if trace["calls"] != result["model_calls"] or len(trace["calls"]) != stats["llm_calls"]:
@@ -246,8 +339,9 @@ def verify(root: Path, source: Path | None = None):
             row["error"] = str(exc)
             errors.append({"file": case["file"], "error": str(exc)})
         records.append(row)
-    verification = {"passed": not errors, "checked_cases": len(records), "records": records, "errors": errors,
-                    "scope": "Recomputed task metrics, candidate acceptance, snapshots, call budgets and offline holdouts; does not certify causal explanations or generalization."}
+    verification = {"passed": bool(records) and not errors, "checked_cases": len(records), "expected_cases": planned,
+                    "records": records, "errors": errors,
+                    "scope": "Recomputed task metrics, hard constraints, candidate acceptance, case coverage, snapshots, call budgets and offline holdouts; does not certify causal explanations or generalization."}
     (root / "verification.json").write_text(json.dumps(verification, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report["verification"] = verification
     (root / "adaptive_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -259,7 +353,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--data-root", type=Path)
+    parser.add_argument("--cases", nargs="+", help="Expected relative JSON paths for an intentional subset")
     args = parser.parse_args()
-    result = verify(args.root, args.data_root)
+    result = verify(args.root, args.data_root, expected_cases=args.cases)
     print(json.dumps({key: result[key] for key in ("passed", "checked_cases", "errors")}, ensure_ascii=False))
     raise SystemExit(not result["passed"])

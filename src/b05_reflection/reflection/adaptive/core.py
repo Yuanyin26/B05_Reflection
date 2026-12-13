@@ -24,8 +24,7 @@ class AdaptiveReflectionController:
         budget = request.budget or Budget(self.settings)
         evaluator = TaskEvaluator(self.adapter, request, budget)
         toolbox = Toolbox(self.adapter, evaluator, request, budget)
-        description = self.adapter.describe(request.task)
-        retrieved = self.memory.retrieve(self.adapter.namespace)
+        description, retrieved, certificate = {}, [], None
         rounds, versions, errors, writes = [], [], [], []
         best = initial = best_evaluation = initial_evaluation = model = None
         failure_count = 0
@@ -33,6 +32,7 @@ class AdaptiveReflectionController:
         baseline_seconds = 0.0
         active_phase = "baseline"
         baseline_reference = {}
+        interrupted = False
 
         def evidence_ids():
             result = {"task:specification"} | {item["id"] for item in evaluator.history}
@@ -80,14 +80,26 @@ class AdaptiveReflectionController:
             }
 
         try:
-            if not isinstance(request.external_knowledge, list) or any(not isinstance(x, dict) for x in request.external_knowledge):
-                raise ValueError("External knowledge must be a list of records")
+            # A constraint-checked initial solution remains a valid fallback
+            # even if description/bound preparation exhausts the time budget.
             if request.initial_solution is not None:
-                initial_evaluation = evaluator.evaluate(request.initial_solution)
+                violations = self.adapter.check_constraints(request.task, request.initial_solution, request.constraints)
+                if violations:
+                    raise ValueError("Invalid initial solution: " + "; ".join(violations))
                 initial = best = copy.deepcopy(request.initial_solution)
-                best_evaluation = copy.deepcopy(initial_evaluation)
                 if on_best is not None:
                     on_best(copy.deepcopy(best))
+            if not isinstance(request.external_knowledge, list) or any(not isinstance(x, dict) for x in request.external_knowledge):
+                raise ValueError("External knowledge must be a list of records")
+            budget.check_time()
+            description = self.adapter.describe(request.task)
+            if hasattr(self.adapter, "upper_certificate"):
+                certificate = self.adapter.upper_certificate(request.task)
+            budget.check_time()
+            retrieved = self.memory.retrieve(self.adapter.namespace)
+            if request.initial_solution is not None:
+                initial_evaluation = evaluator.evaluate(request.initial_solution)
+                best_evaluation = copy.deepcopy(initial_evaluation)
                 reference_builder = getattr(self.adapter, "baseline_reference", None)
                 if reference_builder is not None:
                     baseline_reference = reference_builder(request.task, initial, request.constraints, request.baseline_reference)
@@ -163,6 +175,7 @@ class AdaptiveReflectionController:
                         termination = "no_progress"
                         break
                 except (BudgetExhausted, ModelRequestError, ValueError) as exc:
+                    interrupted = True
                     record.update({"error": str(exc), "score_after": best_evaluation.get("score"),
                                    "after_solution": copy.deepcopy(best), "tools": copy.deepcopy(toolbox.history[first_tool:]),
                                    "reason": "no_new_agent_commit"})
@@ -171,6 +184,7 @@ class AdaptiveReflectionController:
                         errors.append(str(exc))
                     break
         except (BudgetExhausted, ModelRequestError, ValueError) as exc:
+            interrupted = True
             termination = str(exc) if isinstance(exc, BudgetExhausted) else "initialization_error"
             if not isinstance(exc, BudgetExhausted):
                 errors.append(str(exc))
@@ -187,16 +201,24 @@ class AdaptiveReflectionController:
             counts = [call.get("usage", {}).get(key) for call in calls]
             usage[key] = sum(counts) if all(type(value) is int for value in counts) else None
         baseline_events = [event for event in agent.history if event["phase"] == "baseline"]
+        reflection_events = [event for event in agent.history if event["phase"] == "reflection"]
+        completed_rounds = sum("decision_event" in record and "error" not in record for record in rounds)
+        reflection_state = ("disabled" if not self.settings.max_rounds else
+                            "skipped" if not any(event["steps"] for event in reflection_events) else
+                            "partial" if interrupted or errors else "completed")
+        incomplete = interrupted or bool(errors) or bool(self.settings.max_rounds and not completed_rounds)
         return {
             "kind": "adaptive_reflection", "adapter": self.adapter.namespace,
-            "status": "failed" if best is None else "partial" if errors else "succeeded",
+            "status": "failed" if best is None else "partial" if incomplete else "succeeded",
+            "reflection_execution": {"requested": bool(self.settings.max_rounds), "state": reflection_state,
+                                     "completed_rounds": completed_rounds},
             "initial_source": "agent_commit" if request.initial_solution is None else "provided_initial",
             "initial_solution": copy.deepcopy(initial), "final_solution": copy.deepcopy(best),
             "initial_score": initial_score, "final_score": final_score,
             "initial_value": initial_value, "final_value": final_value,
             "objective_improvement": final_value - initial_value if initial_value is not None and final_value is not None else None,
             "baseline_reference": baseline_reference,
-            "upper_bound_certificate": self.adapter.upper_certificate(request.task) if hasattr(self.adapter, "upper_certificate") else None,
+            "upper_bound_certificate": certificate,
             "score_improvement": final_score - initial_score if initial_score is not None and final_score is not None else None,
             "improvement_verified": any(r["accepted"] for r in rounds),
             "initial_evaluation": evaluator.compact(initial_evaluation), "final_evaluation": evaluator.compact(best_evaluation),

@@ -1,7 +1,10 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import subprocess
 import threading
+import time
 import unittest
+from unittest.mock import patch
 
 from helpers import ROOT
 from b05_reflection.config import RuntimeConfig
@@ -27,10 +30,30 @@ class Gateway(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(KEY.encode())
             return
+        if mode in {"trickle_headers", "trickle_body"}:
+            try:
+                if mode == "trickle_headers":
+                    chunks = b"HTTP/1.0 200 OK\r\nContent-Type: application/json\r\n\r\n"
+                else:
+                    self.send_response(200)
+                    self.end_headers()
+                    chunks = json.dumps({"choices": [{"message": {"content": "a" * 100}}]}).encode()
+                for byte in chunks:
+                    self.wfile.write(bytes([byte]))
+                    self.wfile.flush()
+                    time.sleep(.04)
+            except OSError:
+                pass
+            finally:
+                self.server.stream_closed.set()
+            return
         self.send_response(200)
         self.end_headers()
         if mode == "malformed":
             self.wfile.write(b"invalid response")
+            return
+        if mode == "oversized":
+            self.wfile.write(b" " * (4 * 1024 * 1024 + 1))
             return
         self.wfile.write(json.dumps({"choices": [{"message": {"content": '{"ok":true}'}, "finish_reason": "length" if mode == "length" else "stop"}],
                                     "usage": {"prompt_tokens": 2, "completion_tokens": 3, "total_tokens": 5}}).encode())
@@ -78,3 +101,33 @@ class ClientChecks(unittest.TestCase):
         with self.assertRaises(ModelRequestError) as caught:
             client.complete([{"role": "user", "content": "test"}], {"type": "object"})
         self.assertEqual(caught.exception.completion.usage["total_tokens"], 5)
+
+    def test_absolute_deadline_stops_trickling_headers_and_body_and_reaps_transport(self):
+        for mode in ("trickle_headers", "trickle_body"):
+            with self.subTest(mode=mode):
+                client = self.client()
+                self.server.mode = mode
+                self.server.stream_closed = threading.Event()
+                processes = []
+                start_process = subprocess.Popen
+                def track_process(*args, **kwargs):
+                    process = start_process(*args, **kwargs)
+                    processes.append(process)
+                    return process
+                started = time.monotonic()
+                with patch("b05_reflection.llm.subprocess.Popen", side_effect=track_process), self.assertRaisesRegex(ModelRequestError, "wall-clock deadline"):
+                    client.complete([{"role": "user", "content": "test"}], {}, timeout_seconds=.5)
+                self.assertLess(time.monotonic() - started, 1.2)
+                self.assertTrue(self.server.requests)
+                self.assertTrue(self.server.stream_closed.wait(1))
+                self.assertEqual(len(processes), 1)
+                self.assertIsNotNone(processes[0].poll())
+                self.assertTrue(processes[0].stdin.closed and processes[0].stdout.closed and processes[0].stderr.closed)
+
+    def test_response_size_limit_and_utf8_pipe_encoding_are_preserved(self):
+        client = self.client()
+        client.complete([{"role": "user", "content": "完整矩阵与反思"}], {})
+        self.assertEqual(self.server.requests[0]["messages"][0]["content"], "完整矩阵与反思")
+        self.server.mode = "oversized"
+        with self.assertRaisesRegex(ModelRequestError, "size limit"):
+            client.complete([{"role": "user", "content": "test"}], {})
