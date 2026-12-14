@@ -1,0 +1,16 @@
+{
+  "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "config": {
+    "model": "deepseek-flash",
+    "temperature": 0.6,
+    "max_tokens": 256,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "task": "Solve this GSM8K arithmetic problem. Return JSON only, with \"equation\" (a compact calculation) and \"answer\" (a number without units).\n",
+  "review": "Check the prior answer against the word problem, checking units and arithmetic. Correct it if necessary. Return the same JSON format."
+}

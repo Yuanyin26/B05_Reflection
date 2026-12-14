@@ -1,0 +1,400 @@
+{"batch":"A","id":886,"gold":"20","answer":"20","equation":"(50 - 0.20*50)/2","digest":"904bdb99ca71b48693ed31a902d58c094b8a4c0c9c47f38ff0f69d54c6634650"}
+{"batch":"A","id":297,"gold":"55","answer":"55","equation":"120 - (20 + 15 + 12 + 18)","digest":"59c93326dc195596ab5eb54f727dc83d40739496c87c1f2c27c2b2efdf08797a"}
+{"batch":"A","id":1195,"gold":"320","answer":"320","equation":null,"digest":"fbc77ca9972c612169a80c27ce48d91977f1296da8eabac80bbedd0171e0173e"}
+{"batch":"A","id":666,"gold":"120","answer":"95","equation":"(120 + 120*3/4 + (120*3/4 + 60)) / 3","digest":"3dd68321ea45e8b9323ce71d7af84b6c4bc53944e2e53a09dad5990f58cd5f5c"}
+{"batch":"A","id":1267,"gold":"40","answer":"40","equation":"(10*2 + 15*4) / 2","digest":"b797651e566f9e50611910b0bb3a8ed97afce56b57388f561951a4cc1ebb4ca2"}
+{"batch":"A","id":1301,"gold":"23","answer":"21","equation":"(9-1-2)+(4-1)+(5-1-2)+4*3","digest":"0cbd2c6d96cc84634163444dfe8fed90c6ed5b6a24cadb33e1fa15b46a180182"}
+{"batch":"A","id":820,"gold":"720","answer":"720","equation":"8*60 + (8/2)*60","digest":"9e78c90a7a48881d5183e784efa144550e1c6d423e47921bcac4f9d4e2c37840"}
+{"batch":"A","id":328,"gold":"2","answer":"2","equation":"(100 - 60) * 3 / 60","digest":"cb289b949c083b45fe7f497cc3b8fb4734ea38ba6198a7f803790d2015ed4bf8"}
+{"batch":"A","id":574,"gold":"37","answer":"37","equation":"10*7 - (3 + 30)","digest":"0b7e92b5878b9da4b0c15ba9f8554cb4925ae17da1b57c9d30fb27203fbdf6d8"}
+{"batch":"A","id":165,"gold":"77","answer":"77","equation":"1500 - (1090 + 157 + 74 + 102)","digest":"b906a1900a30f8139fec0b55fb4855a1bdb6fbc508ae9eff7ab402ce1c00fd55"}
+{"batch":"A","id":643,"gold":"840","answer":"840","equation":"(20 + 10) * 28","digest":"324665981111b1e241a55d28667573fd55c97a9200e033e1b98092c9b62c9011"}
+{"batch":"A","id":228,"gold":"1","answer":"1","equation":"360 / (4 + 4/2) / 60","digest":"a810ba71b4a38bfd6691293c9341468b817b7d3a4df2c64bb255481780071b1a"}
+{"batch":"A","id":698,"gold":"720","answer":"720","equation":"2400 - 0.5*2400 - 0.2*2400","digest":"334bf30ee5168b905a1c5ed0ab09f9e939a2920fe5f69663b450df5084232ac9"}
+{"batch":"A","id":110,"gold":"45","answer":"45","equation":"(2*24 + 3*14) / 2","digest":"7ed164dcc10ff80432312fc3ba864a9ac20b4ec5dc74c8dde39567f51e29c231"}
+{"batch":"A","id":615,"gold":"33","answer":"31","equation":"10 + 2*2.50 + 3*2.00 + 20*0.50 + 2.00","digest":"9e0ccd1672454a129e7fe38bd21870c4e68ec9d5c76269ad56be9317f1a13cf1"}
+{"batch":"A","id":272,"gold":"5","answer":"5.0","equation":"20 - (4.20 + 9.45 + 1.35)","digest":"3d57eff7a7f3593b0a38b89a169a6ed75ee60c4fe7087bbf99aeb009349a8e0a"}
+{"batch":"A","id":1309,"gold":"2280","answer":"2180","equation":"430 + (430 + 320) + 300 + (300 + 400)","digest":"5888ac32f6d6ed4adc0c3e983dd4897e2168ac5fb163a5e472b3d0ae5b404a31"}
+{"batch":"A","id":1019,"gold":"98","answer":"98","equation":"100 - 24 - 15 + 30 + 7","digest":"07ada24f84dab238e2f5759164469e1a5b60515108c3e9fe0e90490fc562b9ca"}
+{"batch":"A","id":1187,"gold":"5","answer":"5","equation":null,"digest":"d604b33e18d629b3b13469d4cecfb765d20fb5d8521c032ebe1d2153775447ee"}
+{"batch":"A","id":369,"gold":"1198","answer":"1198","equation":"44*20*(1+0.20) + 2*5 + (1/4)*44*12","digest":"045fa32217bb76e666d6577361666c8d405dbc7caf5b3498332fe6c042d148ab"}
+{"batch":"A","id":1103,"gold":"90","answer":"90","equation":null,"digest":"f820c3254c89e526891cbfe45b36625a4ab1a748815ad5d9a36c75c6d7e19597"}
+{"batch":"A","id":819,"gold":"6,250","answer":"6250","equation":"(175000-50000)/20","digest":"15e0e037103fead2eea95475047ca5878227bfe95be94aaabb00d9fbffaa6ed6"}
+{"batch":"A","id":700,"gold":"135","answer":"135","equation":"15*20*0.4 + 3*5","digest":"be758218abda64c3dc6c0619ab539ff25fb26b0fc237c5bae0c5a370999b9983"}
+{"batch":"A","id":158,"gold":"34","answer":"34","equation":"4*1.5 + 2*4 + 20","digest":"ca968fccf428edba442efd3e339cef9c7a21d2dfa437c5927fe71f4e2a710f05"}
+{"batch":"A","id":1304,"gold":"1000","answer":"1000","equation":null,"digest":"b91458b267a23c22ea6b7d21e579b274cc351bdc5934930992621e78bbb77284"}
+{"batch":"A","id":150,"gold":"4","answer":"4","equation":"(3*5280/440)-(2*5280/264)","digest":"17baafa51a5922bc776b1700e519432b99f450c1e7efed5a3c5d6fd561623f0e"}
+{"batch":"A","id":474,"gold":"80","answer":"80","equation":null,"digest":"62ac5030160b5180b2e0542e2c0f15e3be4d32e8ae66a9b796c1b6081d7510c4"}
+{"batch":"A","id":632,"gold":"45","answer":"45","equation":null,"digest":"23e10e23ead3be69ed6f9d4840cf799c83d5eb38990252f67b0e8cba230ff74b"}
+{"batch":"A","id":1140,"gold":"27","answer":"27","equation":"(23-5)*(6-3)/(3-1)","digest":"9a4ff2fe6cc407f8a0e05af98e0c50fb78d86bba62fc93bcc923a9370290cc3c"}
+{"batch":"A","id":968,"gold":"227","answer":"227","equation":null,"digest":"72e2c9f7b4be9d2f08b2733c7827ee30ec74ca7e09b6d15a7e4c519b5a6646c3"}
+{"batch":"A","id":357,"gold":"2","answer":"2","equation":"(90 - (5 + 5 + 20)) / (5 + 5 + 20)","digest":"144923105aece25fd12794ab655ef069396b032854952cc180952ea08a2c0aa5"}
+{"batch":"A","id":1093,"gold":"144","answer":"144","equation":"((10*8*2)+(5*8*2))/20*12","digest":"53d5162c401122dfa6efd5527f5f968681830eaece90502b2f51257490d487e3"}
+{"batch":"A","id":905,"gold":"5","answer":"5","equation":"24 - 10 - (10 - 2) - 1","digest":"ae6250d6daec0ea40d9c8a39277d0fd5f9732fb7e2541d82deeff91ef39cb4d2"}
+{"batch":"A","id":218,"gold":"45","answer":"45","equation":null,"digest":"b50345fb5481a29c777aea0d2bdcfe5dda1c84a0818329e725061a569be7747f"}
+{"batch":"A","id":1041,"gold":"101","answer":"101","equation":null,"digest":"1e6c353dfe3269a8ac102d4294412eb4649ed36341f85cdacab559ca3bd34864"}
+{"batch":"A","id":589,"gold":"15","answer":"15","equation":"(1.75 - (-1.25)) * 5","digest":"57bb7b455c6d536bf50bf488d3f8c4fecd42cbdce6c298b6f63cb71a81008471"}
+{"batch":"A","id":554,"gold":"54","answer":"54","equation":"3*((2*16+2)-16)","digest":"71591a5bedabfa40e154fa116c743d283b0d35de9e5296c01405683cc55816d4"}
+{"batch":"A","id":592,"gold":"1","answer":"1","equation":"(13 + 2*4) - (16 + 4)","digest":"62815b904c7aa3b0b6dd3c40f9fd6fc6e9f1d5a8fc8a8157b1c39742ec856f5f"}
+{"batch":"A","id":465,"gold":"30","answer":"30","equation":"((6*25)+(5*40)-50)/10","digest":"c0e0109dbda036cab47bd7d28330f4e0b768015570fa59198c84fc910cc4c8cf"}
+{"batch":"A","id":782,"gold":"54","answer":"27","equation":null,"digest":"445ead54c0b036af8a064b83d8d54090228cbf74055761e68ca5d6e7387a25fe"}
+{"batch":"A","id":193,"gold":"24","answer":"24","equation":null,"digest":"2881e03076363067034faf15c7843b25e27fdac87f5ee04efa0c2502a3c6d0e4"}
+{"batch":"A","id":1072,"gold":"85","answer":"85","equation":null,"digest":"5ba41f684a0ac73b188e8c4023976a0a0b983b1a655c02fae694a430da59afd8"}
+{"batch":"A","id":1220,"gold":"32","answer":"32","equation":"40 * 4 / (4 + 1)","digest":"9e415b13890c4f4babea768d580aecfa992566df5514c1a2dd48b8864cc42c87"}
+{"batch":"A","id":280,"gold":"7","answer":"7","equation":null,"digest":"f6c135068934e455dd15aeb09768d146b92565ce1f4ac9ba7ee79fef8d766c8f"}
+{"batch":"A","id":1188,"gold":"24","answer":"24","equation":"(28 - 20)/2 + 20","digest":"9c1dff8f65b3a070275cfada59ea53ef900544ab4e9fcefe15484098823c4cce"}
+{"batch":"A","id":182,"gold":"23","answer":"23","equation":null,"digest":"bffe91c9a87c8a03910fe7ad61344d78d7904895a934577f1f76d221d8b10c51"}
+{"batch":"A","id":376,"gold":"15","answer":"15","equation":null,"digest":"387f63605607c54d1d2869c0badc61facc721c13c82e759db5c10a6a515ebe35"}
+{"batch":"A","id":868,"gold":"15","answer":"15","equation":"(30*4/10)*1.25","digest":"bed6293b81117c3315dab75a0d66af6afbfb006f15ad096eb1028e175b95dda1"}
+{"batch":"A","id":673,"gold":"9","answer":"9","equation":"(21 - 3) / 2","digest":"f527e9344055b35da3cbf9876b8436ccbf31cd446bdf4799e119b14c17359368"}
+{"batch":"A","id":144,"gold":"20","answer":"20","equation":"92 - (3 + 5) * (2 * 2 + 5)","digest":"fca24cb5c705994bb2c481e917c352109606b283da7776a37bc78cf9b207c293"}
+{"batch":"A","id":653,"gold":"80","answer":"80","equation":"300 - (420 - 200)","digest":"2a808f5f80c3714d8a31769862e6e9469a1e334d2a6ef92362919bab88734f30"}
+{"batch":"A","id":213,"gold":"250","answer":"250","equation":"500 - (100 + 150)","digest":"3f9cdd7ca3c4dd90950883c22506711668682e71ef7ecc82877e216792313b9e"}
+{"batch":"A","id":1211,"gold":"448","answer":"448","equation":"(14 + 3*14) * 8","digest":"8e239900e9c3d65a285d58ebb697fb3794a48e08902389cd72e8a43ed7069bc7"}
+{"batch":"A","id":743,"gold":"8","answer":"8","equation":"((2+3)*3-2-5)","digest":"517cdfd98037cc053c0d20c17e74f0fd5ac417dc12c436e6ffd58588fab78fde"}
+{"batch":"A","id":1141,"gold":"20","answer":"20","equation":"(3*30 + 5*30) / 12","digest":"69f321e500b2cc91fa06437fe9842a5e928647574d158d58c568fb98eff8f5a8"}
+{"batch":"A","id":80,"gold":"10","answer":"10","equation":"24 - 2*(24/6) - 6","digest":"31da640b598e6ed3d0b78f8a72b78145e4a85e7cfc4c707826c6ca0c771b0935"}
+{"batch":"A","id":325,"gold":"224000","answer":"224000","equation":"40*2000 + 60*2400","digest":"e920c84e353e2c8b28ec9963a0e920784e9e128af231ecb740e47d1cac20b90e"}
+{"batch":"A","id":148,"gold":"30","answer":"30","equation":null,"digest":"7eca5cabb9f1e3ab79a468fdb0804836b66af64b84e7161f917b14632234d5a9"}
+{"batch":"A","id":1008,"gold":"230","answer":"230","equation":null,"digest":"04ef9a4bbce118294fb9288847f4f8826a3aebe4bbddd9bef88af5bf3ef79557"}
+{"batch":"A","id":1284,"gold":"25","answer":"25","equation":"5 * 2 * 3 - 5","digest":"ebf5db5605f74965fdc8cf2653a44f21367790587abe16f478b8dba7bd2e609d"}
+{"batch":"A","id":807,"gold":"4","answer":"4","equation":"(2*72)/12/3","digest":"e4440df0e785b63dfa2600904497ba1aad258434db8baf3a95bc6a22d8533fa9"}
+{"batch":"A","id":688,"gold":"100","answer":"100","equation":null,"digest":"f66b323816c0bebeefb13b00d4202fb02a17cfcbf28d5f53230919bbfbb1c297"}
+{"batch":"A","id":432,"gold":"30","answer":"30","equation":"100 * 3/4 * 2 * 1/5","digest":"a7f19311a9e7bfc4c39666c5915e11b17e7e0386f5d0cb6fc23627bd5045c984"}
+{"batch":"A","id":1085,"gold":"26","answer":"26","equation":"8/4*13","digest":"5ae28bb72f2d3f954333eb9b512d98d5222ca643a74005b8be6d245781a31226"}
+{"batch":"A","id":890,"gold":"25","answer":"25","equation":null,"digest":"34b82ac575e7e450fd2e09ce28cd6d4b075699a1795df09345acecfa52ea4ab6"}
+{"batch":"A","id":507,"gold":"2","answer":"2","equation":"(2*5*2.20)-20","digest":"6c0f6195127bcb63f45a7bf64681b668b2653171464e2f2b9347def9d104bbcd"}
+{"batch":"A","id":769,"gold":"110","answer":"110","equation":"15*(5+2)+5","digest":"b68e6f1d849916ab936b9661f273dc32ac6b6c3d36d61571df0d62f4f5d360a2"}
+{"batch":"A","id":1122,"gold":"18","answer":"8","equation":"(400 - 20 - (2*6 + 2*4)*10) / 10","digest":"0c39c69cee9f204dbfa3f6eea879fb48e370007d12cab6e9e7080de30a925b32"}
+{"batch":"A","id":98,"gold":"5","answer":"5","equation":null,"digest":"b1fb46c866ad701d608861151384cd40edbd86a72d0913204a4da78bb0de14d3"}
+{"batch":"A","id":715,"gold":"385000","answer":"385000","equation":null,"digest":"a85ee4463b20cc4d2c5dd8f773637120883bca136f7f4479b510ebf691aea0fd"}
+{"batch":"A","id":344,"gold":"2","answer":"2","equation":"(4+7)-(4+5)","digest":"7d31a0d6a29c3715bfe3f6d7f34a08a9ac25eeb3eebdc3ae25a13f1af027f844"}
+{"batch":"A","id":1291,"gold":"27","answer":"27","equation":"18 * 3 / 2","digest":"a8224f305b90288f51835bebde9d9a68418e302a466ed96377159d6e754e39b2"}
+{"batch":"A","id":1094,"gold":"25","answer":"37.5","equation":null,"digest":"68877dbe6a33816b3dfa85c60f523e46946bc6ff997340f21cbd0d116764e75f"}
+{"batch":"A","id":1070,"gold":"18","answer":"18","equation":"3 * 4 + 3 * 2","digest":"428724555b1f3207530f4098f87c16beec8b12c7b7d389da5e0920c4fe0fe3e2"}
+{"batch":"A","id":899,"gold":"16","answer":"16","equation":null,"digest":"5691807b0ebc6c1a4b2e603d9b45555262084009c712a794f8572df70c31b9d0"}
+{"batch":"A","id":256,"gold":"45","answer":"45","equation":null,"digest":"77f8071aff94532762d76c573e68b5145ba4db3994ab14d55ae1eb8f5322edb4"}
+{"batch":"A","id":436,"gold":"15","answer":"15","equation":null,"digest":"f585e9c1768c7a6adf7cf6ec49b981612cea5016d17166adb3f414080ca65209"}
+{"batch":"A","id":982,"gold":"12","answer":"12","equation":null,"digest":"ccbd1a0b9f1701d5f11084a467c6db0246086fff569b0515a4ee743a7ef84780"}
+{"batch":"A","id":12,"gold":"13","answer":"13","equation":null,"digest":"d89cfdb9c608f967dcbfd3bf2d75df2c2f7ae6cd797d852437d56eaf3d3c9387"}
+{"batch":"A","id":117,"gold":"360","answer":"360","equation":"2 * 3 * 60","digest":"2be681642555cea98474e1e1ea6ac950a63fd0cc082749a1c57ce12dd4d4691b"}
+{"batch":"A","id":510,"gold":"525","answer":"525","equation":"30*3500/200","digest":"2c37360caf95887ead54861ca73311b9747ebffdf2c3cc617a5856e6334f88a8"}
+{"batch":"A","id":536,"gold":"8","answer":"8","equation":"10 - 4 + 2","digest":"1a567ef906c919335ee58a3a9661c20a8b46534c3b05ccf3d2e13d93ecf61ab0"}
+{"batch":"A","id":611,"gold":"1,450,000","answer":"775000","equation":"100000 + (50-5) * (100000/5) * 1.5","digest":"a5ca15b23ab7225c05de9a84fd175bb3215bd14901e6861c6673a731a90c3d8d"}
+{"batch":"A","id":1160,"gold":"1125","answer":"1125","equation":"5168 - 1907 - 2136","digest":"fc75c0d5ca25556a54413a2efbcbcb110053f7946bdde4ecc0f66ace2e1e44b1"}
+{"batch":"A","id":407,"gold":"2000","answer":"2000","equation":"10000 - (10000/2 + 1000 + 2000)","digest":"587f5a6a66435b3a3194335bfb74cc1e0e1223ebabacee92192d2264d4cfdb05"}
+{"batch":"A","id":965,"gold":"374","answer":"374","equation":"10*30 - 2*18 + 5*22","digest":"33b0954b7c3eaf51abc723348b93ac55808521a5f74cfb3d1701c49e35a89798"}
+{"batch":"A","id":853,"gold":"15","answer":"15","equation":"(90/2)*20/60","digest":"aa147c01292f839a9ac02968444a68c18e3ec4fe28c92876dd1a5c74e0028677"}
+{"batch":"A","id":1144,"gold":"34","answer":"34","equation":null,"digest":"87c95745af738a33f0421702a12906b3e0ed855183a97e1a0582fe22fea40fce"}
+{"batch":"A","id":246,"gold":"27000","answer":"27000","equation":"250*6*4*5*0.9","digest":"7960c78a02d97721618be247119b892dd066a98dcc011563c7c4cd0ec1eec1f0"}
+{"batch":"A","id":206,"gold":"860","answer":"860","equation":"25*5*4 + 60*2*3","digest":"50bdac089ceb15a3e3fde28c5e5a6e6c5c1466edc07a15141c20bf7e9c892c2f"}
+{"batch":"A","id":955,"gold":"100","answer":"100","equation":"1000 - (1000/5 + 50*14)","digest":"af43dea01692483f599fe82fb4615918a442c93f1f7ac5afaa0ad30c0d6a7fa4"}
+{"batch":"A","id":372,"gold":"5","answer":"5","equation":"1 + 2 + 2*1","digest":"018bd11ab438d35a4f24b509e7569246c7646ab9b51faaa9ea9cd4d0fdb2da90"}
+{"batch":"A","id":858,"gold":"3430","answer":"3430","equation":null,"digest":"1dcf7f4afc6542326ec8b8c276f98edae61812e259117bea1c9de9a8c5c0a0cb"}
+{"batch":"A","id":57,"gold":"83","answer":"83","equation":null,"digest":"34276df3975ef5d37fa8a93279a81d9bba03583078819ce397ecca4881736059"}
+{"batch":"A","id":622,"gold":"7","answer":"4","equation":"20 - (8/2) - 1 - 1 - (20 - (8/2) - 1 - 1)/2","digest":"aef09b7a35d39203d26c9c450f144dfe9c6f7a3d07f1ae78720adc6a8b6a8811"}
+{"batch":"A","id":656,"gold":"10","answer":"10","equation":"30 - 200/10","digest":"3a19d86940540ae222bc83dad67cb1339c2165908bcefac5706219f689c9bbe7"}
+{"batch":"A","id":384,"gold":"32","answer":"32","equation":null,"digest":"2bc9bfe34e438a017db7088c977f90806082494a294415484be237a1e8b67122"}
+{"batch":"A","id":957,"gold":"45","answer":"45","equation":null,"digest":"587d1f18e6a00ea35f49e2a4710b8ce6cddb77d6d07a9b0db5ac39b026e065a5"}
+{"batch":"A","id":1032,"gold":"450","answer":"450","equation":"75 * 2 * 3","digest":"d5f26641f6c620f5e32afad8501cb8f60064f9ab7972b4f3b7f423bebd94123d"}
+{"batch":"A","id":1184,"gold":"306","answer":"306","equation":"850/50*18","digest":"3438b0a9081a028e231994c804c0919529a6025835e1ab4bac6cc17be37d3fa2"}
+{"batch":"A","id":1293,"gold":"140000","answer":"140000","equation":"5000 * 2 * 7 * 2","digest":"8767ede2b5500597ba2abbab19fb5d0d2641a8006e4dd989eacedec9fef93515"}
+{"batch":"A","id":862,"gold":"40","answer":"40","equation":"(6-1)*2*8*0.50","digest":"8ac059fd3c10394db2c5c104b75f6d27bb91510b7e844b9f80266c02d0493612"}
+{"batch":"A","id":495,"gold":"200","answer":"200","equation":"8 * 5 * 5","digest":"ee031cc0e778c4c559ec988d6c373a9e3bba4d244b99c4162b91aacb1996af16"}
+{"batch":"A","id":883,"gold":"25","answer":"25","equation":null,"digest":"ac8b1f96ee6de31449177f50fcfba6e87d030bcdba6d02ae2251c48440461675"}
+{"batch":"A","id":1112,"gold":"5","answer":"5","equation":null,"digest":"157cf12ecc9238c982a28f5af2378aa82dc440f28c18fdb1b7e72a59eca63364"}
+{"batch":"A","id":26,"gold":"243","answer":"243","equation":"3*(16.50+22.50+42)","digest":"1d3da5a325b2103b3ef29b6a055b4d3f7cfc496dcb88aaa325f584e2ca0e9388"}
+{"batch":"A","id":207,"gold":"2600","answer":"2600","equation":"25*40 + 80*(40/2)","digest":"2977fcc99e6a4b1eae9be8cb4a4cad2d23e152743ba43dd711b607b9d8785d69"}
+{"batch":"A","id":439,"gold":"17","answer":"17","equation":null,"digest":"74dba8f789c84f37f3ad992ca9e1f5eb466b33136d11290ca3649ff33a52ef08"}
+{"batch":"A","id":252,"gold":"73","answer":"61","equation":"10 + 15 + 3*(15-3) + (15-3)","digest":"6d5fb696c9d5b10e47323603e8346c5c5074cc37c8a209d8421d84577754bfe5"}
+{"batch":"A","id":61,"gold":"1430","answer":"1430","equation":"500 + 800 + 0.10 * (500 + 800)","digest":"1625c94073c78e853b8b8efe4b6b8be504d34f534c45a2990d39791a2cfa1949"}
+{"batch":"A","id":104,"gold":"500","answer":"500","equation":null,"digest":"b3b66d735950a5792c32bade1f17186e8119c7e831df1883c8b8fe4ba40237b9"}
+{"batch":"A","id":668,"gold":"3","answer":"3","equation":null,"digest":"6e2dc284742ea7d78060770b5ef5285cac23626f0908c37784778b2c558e3b91"}
+{"batch":"A","id":1123,"gold":"105","answer":"105","equation":"60 + 60/4 + 60/2","digest":"e43d6eb0989ce90b351ac4e55895be5d8f3dc79648a49e76d660ecf90435ed6c"}
+{"batch":"A","id":1181,"gold":"20","answer":"20","equation":null,"digest":"f89a9a5ddd744bb7c025502e2c95fdb6f6dfb3658886461315471ebb1e9047dd"}
+{"batch":"A","id":323,"gold":"75","answer":"75","equation":null,"digest":"1f615f147052e8187222276d9283fb42654eab3e9545abf359b37f3a97177078"}
+{"batch":"A","id":973,"gold":"79","answer":"79","equation":null,"digest":"4dbad508434d2a0df79b3a46bd48ca09ff9f0a45803a369e82c0b157b505159b"}
+{"batch":"A","id":1,"gold":"3","answer":"3","equation":"2 + (2 / 2)","digest":"c855d4b1499e4ad3a514054f97ad262ada46df6f5900afb004620f987a64afdb"}
+{"batch":"A","id":1109,"gold":"3","answer":"3","equation":"(3*4 + 3*2) / 6","digest":"1ab31931ac50939ca381c652240ca1819d55bc9b0d53f8222de49118187c43bb"}
+{"batch":"A","id":856,"gold":"7","answer":"7","equation":null,"digest":"2cdcabc4748cf1d68f9529ccd7db77d39534ff3b07e54f1caf2866a586aba7c6"}
+{"batch":"A","id":1230,"gold":"440","answer":"440","equation":"4*80 + 2*(80*(1-0.25))","digest":"feadd3393c9cbe5e19aa2b0c8f477788c9e5a8cbd32bf62f603bd50e48c14499"}
+{"batch":"A","id":157,"gold":"80","answer":"280","equation":"34*2*40 - 15*2*100","digest":"e9ff64cb6ddde9e5afa3d67bf70accda5ab1b63cc11d25e51d821d0d0f28351c"}
+{"batch":"A","id":639,"gold":"216","answer":"216","equation":"6*4*3*3","digest":"fdafc147e451e6c0f843d61b2446cefc51662236b2644664954bfba474d9ccd9"}
+{"batch":"A","id":564,"gold":"240","answer":"240","equation":"(15*7/1.5)*2 + 100","digest":"627f6bf7c218395bfb00b3ceadfd8f1a457c3f1ceab6850b012da8598f5ef1ae"}
+{"batch":"A","id":1271,"gold":"43","answer":"43","equation":"232 - (54 + 2*54 + 54/2)","digest":"9bdd384518d37023f3319a86626aeab45f0f1b86ef2d07144d6108f8031c8ebe"}
+{"batch":"A","id":821,"gold":"35","answer":"35","equation":"(50 + 20) - (50 + 20)/2","digest":"d29cd13dec408ced8a49f4ece8ba47dd6fef516fc0b4562534bbfdfac785a07f"}
+{"batch":"A","id":234,"gold":"21","answer":"21","equation":"((6 + 6/2) * 7) / 3","digest":"e7988416b04ebc27e5448f6c0091a4bf4733575d5c88950958fba08fed4ebdb3"}
+{"batch":"A","id":431,"gold":"1","answer":"1","equation":"6+11+2-2-16","digest":"60cf9829f03063e36261ec70762850d56130b47352076215e9587ced84ff41a2"}
+{"batch":"A","id":733,"gold":"5","answer":"5","equation":null,"digest":"6c40b63fb49f716a93fecafc37f8327bf163ba1b191d55cbce82a998945bbfd6"}
+{"batch":"A","id":291,"gold":"2","answer":"2","equation":"(8*5 - 4*6) / 8","digest":"98655e53e28f888e78cf97f0a6a5772175317ef3778f672e7bbcd217e9f47c05"}
+{"batch":"A","id":169,"gold":"120","answer":"120","equation":null,"digest":"63a0ab68f042f92a88e9a2c7ba2821cc453bdfb179353a1f090e20519c4297dd"}
+{"batch":"A","id":796,"gold":"2880000","answer":"3120000","equation":"3 * (200 + 20*3) * 4000","digest":"743b7b8f6c27bbaf555f50174d5ec661cd50de5e79932ea734d19a82af84a4af"}
+{"batch":"A","id":932,"gold":"24","answer":"24","equation":"(4*2+1)+(5*3)","digest":"e837639d6cf1e582548cf92a3bd20feebbbebb83f6fd37a9bda85ff34d5eb01d"}
+{"batch":"A","id":761,"gold":"27","answer":"27","equation":null,"digest":"228c6346578306c516e84ff2d896c1009ae71959e1d84e8980b7ed93794f6511"}
+{"batch":"A","id":832,"gold":"42","answer":"42","equation":null,"digest":"6ea9c3d6a8c66de08b772c106a7d8d4130063de3a71dc33e90b4913c6a6b7fe9"}
+{"batch":"A","id":1253,"gold":"120","answer":"120","equation":"(6*60/15)*5","digest":"ac5d1f67902bcc20a0182a5b317c040c5d8ec95ed7e6edc5213eb930567c4e37"}
+{"batch":"A","id":176,"gold":"100","answer":"100","equation":null,"digest":"0bf343256a5d38de5b4eacbf1f89606fe5857656e27370f32ab25293ceeb71fd"}
+{"batch":"A","id":470,"gold":"3","answer":"3","equation":null,"digest":"ddbf834398622c3d6a6c86f8aced24b8932497dc9edbbf906a1da0e3ecf9196d"}
+{"batch":"A","id":477,"gold":"20","answer":"20","equation":"32 - (9 + 6 - 3)","digest":"72844189b0f69d572f4d3aac478653efb6d7e8d45da4988550bd4321fca09f1f"}
+{"batch":"A","id":87,"gold":"9360","answer":"9360","equation":"600*12*(1+0.1*3)","digest":"0a084b03f3c8cecdc2c6f6de657ece29151a8a26f3f94a9c321bc772d19d7ef7"}
+{"batch":"A","id":802,"gold":"6","answer":"6","equation":null,"digest":"f9f1113503eaeaf39c66e2e31da3d2b70e5f186d4f42d2a75a7c750c2bfea3b4"}
+{"batch":"A","id":422,"gold":"284","answer":"284","equation":"6*8 + 8*12 + (24-6-8)*14","digest":"643e96679cdd4d245e65950eb9c9a72b72d9338a735481a5fb9b738bd94682af"}
+{"batch":"A","id":64,"gold":"300","answer":"300","equation":"100 / 4 * 12","digest":"db4cc4bae319540d18bda6ec0ab17b20dea9d32c1ac14c38233f2ebb067a33bc"}
+{"batch":"A","id":118,"gold":"4","answer":"4","equation":"(30 - 2*5) / 5","digest":"1eaf6e5fd6a1c2008b99fc97489290e0cc98cd0d3fd9881375f1430d6019b678"}
+{"batch":"A","id":1289,"gold":"101","answer":"101","equation":"11*3 + 8*4 + 6*6","digest":"6f283fe0751deb700fd5a73fbb9b91c7d3b16e9c1c39f7e103b736bd264e8777"}
+{"batch":"A","id":429,"gold":"13","answer":"13","equation":null,"digest":"be3eee367f2c0f615a3564b640d2ae5e908e32d55a9c021f7dd20babd2f211e1"}
+{"batch":"A","id":424,"gold":"570","answer":"570","equation":null,"digest":"240f1941b2ef2d910fe51ecc6d3d9445633f8eeb4a099e9af77e6344a133b19f"}
+{"batch":"A","id":203,"gold":"31","answer":"31","equation":"7*2 + 3*(2+1) + 8","digest":"e958785c956a526d5c963f8de9ce62d28e0f892cc25d8bc27ff056fccb9288c4"}
+{"batch":"A","id":312,"gold":"32","answer":"32","equation":"30 - 3 + 5","digest":"4cfef04634cee3a938aa860ed7ef929b8d89a1dbaaed4193a5aae97deb436bc5"}
+{"batch":"A","id":834,"gold":"80","answer":"80","equation":"8 * 4 + 8 * 6","digest":"6e1d97c9f926d5fa9192eb5d53e2abbc2aefb665e59bc2217e8b9b8d57c83f5d"}
+{"batch":"A","id":1106,"gold":"5","answer":"5","equation":"100 / 4 / 5","digest":"98b828b759750d4a5fba5668a9293dba75ce3b889516d96cfa75001b57f62cb6"}
+{"batch":"A","id":817,"gold":"15","answer":"15","equation":"63 - (8 + 40)","digest":"a0d875a771f43e4c17f40fa47d13ab07461ffbcaa475a26fd15ae2f5b0459c58"}
+{"batch":"A","id":720,"gold":"4","answer":"4","equation":"3 + 5 - 4","digest":"5be8f6591030f3efaaa5c6a21378e8fe7cc56011da86f30d84490cdb17a13ee8"}
+{"batch":"A","id":1115,"gold":"5","answer":"5","equation":null,"digest":"63569f240f45962c56d8995cc810f4bd384ef1a54d0e5abe909c204ed50cf089"}
+{"batch":"A","id":921,"gold":"4","answer":"4","equation":null,"digest":"651b23ecae0284ce0b31a1152b65775b1ea268ea623e430b7e6070917eb18445"}
+{"batch":"A","id":254,"gold":"84","answer":"84","equation":"30 * (1 - 0.30) * 4","digest":"b70efc3b10f1b623f460efe42ad7afdb086711b7db52d7db255f24df0a04bd71"}
+{"batch":"A","id":1308,"gold":"30","answer":"30","equation":"10 + 2*10","digest":"3aba9b6d74921c318d48db7eb8a9cbca7ac03ce9c9fde42bcbf83beeaf565caf"}
+{"batch":"A","id":188,"gold":"50","answer":"50","equation":null,"digest":"9653f7f5615e5931e42dab4751d8d6411842eba46d90666559473d3bc583e046"}
+{"batch":"A","id":919,"gold":"90","answer":"90","equation":"30*10*(0.8-0.5)","digest":"6ba2c466dda7a6da583af69aa34f6cb8fb7381ef4a564e6262f5fb61b6f27895"}
+{"batch":"A","id":1241,"gold":"8","answer":"8","equation":null,"digest":"b8d9f9a03c2cf8c76df7e6872cc5988505d11bcea4b880fedb1eb7aabf44e5e2"}
+{"batch":"A","id":552,"gold":"450","answer":"450","equation":"1000*0.30 + (2500-1000)*0.10","digest":"6f5ba9d0e77a08f1cce00023877bcba61a6c04137966bc02f07142258d8a254a"}
+{"batch":"A","id":795,"gold":"20","answer":"20","equation":null,"digest":"595bb9ce062504bf66adf6a7c22cf7c60c3b71dbebe0329504ef3c6b50e1cc04"}
+{"batch":"A","id":29,"gold":"104","answer":"104","equation":null,"digest":"c6c4e278611b95694c64987d7e9d650c30dcd56000d2ce4fe9f8d07654505765"}
+{"batch":"A","id":1205,"gold":"4","answer":"4","equation":null,"digest":"59dc83fe4e7792d20cca4fd95bfa57ae7ff26d40e55f56081e5a572992db8d8d"}
+{"batch":"A","id":1136,"gold":"26","answer":"26","equation":"60 - 2*12 - 10","digest":"583d372874bc9b0a381398a45862785de55b9b9be985abdc0caa3e29b1562b89"}
+{"batch":"A","id":555,"gold":"2","answer":"2","equation":"80 / (2 * 5 * 4)","digest":"b93429d697b16d453e553b7239acad2475a1dbcebe60fc39ccb1dc237fc0d1a5"}
+{"batch":"A","id":97,"gold":"12","answer":"12","equation":"(32 * 2 / 16) * 3","digest":"056bc4d281ba78adedfa9f0aad04752e617b2d7748ed4d8eb19b3d9f03710ea4"}
+{"batch":"A","id":1057,"gold":"24","answer":"24","equation":"(4 + 4/2) * 4","digest":"72096207bb499b17a98e38380d45ace562db83897827b17cf5b9840b85f0e2f3"}
+{"batch":"A","id":772,"gold":"50","answer":"50","equation":"(12 - 3 - (12-3)/3) / 12 * 100","digest":"60b1967af712982c650a7d0bc2250c5f4f8bdbe4769d408eb1520e9789fa7cba"}
+{"batch":"A","id":981,"gold":"7","answer":"7","equation":"(3 + 3*4 + (3*4)/2) / 3","digest":"682691c4fbda8a9aa1d358e54826b1cd131f634de3ebed6196bf2c1a8b14d0ea"}
+{"batch":"A","id":946,"gold":"450","answer":"450","equation":"7*70-40","digest":"5be420bd556030e7a912d294bba9857b9bdd25cacdad879daa20ccc00bfc135f"}
+{"batch":"A","id":383,"gold":"2","answer":"3","equation":"(3*12-18)/(3*12/4)","digest":"94214972e79d1850edab2dacb4b63d4109ae190daa0ed27c3d961cb4b8fd01bd"}
+{"batch":"A","id":247,"gold":"32","answer":"32","equation":null,"digest":"a7aea1d6f4667bcc4d2d0829d27794fb23ae2c92d75f9a8267e63570114d424d"}
+{"batch":"A","id":310,"gold":"2050","answer":"2350","equation":"6000 - (6*100 + 3*50 + (5*100 + 700)) - 2000","digest":"7a258c2bf74e1bc558e5054a7abdd028429555a253f4aeea7b265865a002956d"}
+{"batch":"A","id":722,"gold":"255","answer":"255","equation":"450 - (120 + 3*25)","digest":"191f81ee04b96669db0ed8f473cbafeefb3823cfc1b647c27f10a628f3b96255"}
+{"batch":"A","id":644,"gold":"29","answer":"29","equation":null,"digest":"efa2f82e2067668c3f477965bfdfa4a835479ab59776b00df3f4ac315e1fbb77"}
+{"batch":"A","id":989,"gold":"45","answer":"45","equation":"90/6 + (90/30)*10","digest":"1a3584d4dba1f8fac43c10aebc6ba581b93f2f93e8350bd7b9e0db52dc8f79e3"}
+{"batch":"A","id":593,"gold":"3","answer":"3","equation":null,"digest":"633a7c63dfb63bcc890d510001ff9c22e3e5f752af02bcce24a4e865caef0852"}
+{"batch":"A","id":1021,"gold":"36","answer":"36","equation":null,"digest":"c351e5373c5855a1c8c1cd23d0f4a593301a3a4e490b56cb75a92300d59a6878"}
+{"batch":"A","id":1111,"gold":"157","answer":"157","equation":null,"digest":"ee24587dc8b6d72597f3d73b3dbf9f3271d40f9a1f50272fb582f757031c97d5"}
+{"batch":"A","id":879,"gold":"575","answer":"575","equation":null,"digest":"0da3714474c27a1249bb94d3f0c1c9f76870fb25fbdd0fc244c5aa0e91e2d534"}
+{"batch":"A","id":937,"gold":"159","answer":"159","equation":"15*5 + 12*(2*5-3)","digest":"ad22298459dc3b411826032fd1c33121b6b4c19df04fa3b91a91705c747ec27d"}
+{"batch":"A","id":332,"gold":"44","answer":"44","equation":"220 * 0.40 * 0.5","digest":"de62a1a3360b4d67fadf032df00bfb1035dbf8a81cd52495228033d07af2fa2e"}
+{"batch":"A","id":181,"gold":"160","answer":"160","equation":null,"digest":"416107b19fc1537bd2f04c4b9cbbedc821433f1529e85d90803a55a16375efa9"}
+{"batch":"A","id":249,"gold":"5,600","answer":"3200","equation":"((4*5 + 2*13) - (5+13)) * 200","digest":"c49492253d8dc2dfdc879f17c261383e8947016397a823d5933b3bf4045f9eef"}
+{"batch":"A","id":1061,"gold":"58","answer":"58","equation":"(98 - 18) / 2 + 18","digest":"9f604e72f56e876a3d1a1f3da974c45fce3fabb60a77f4a728e70f329c83a86c"}
+{"batch":"A","id":373,"gold":"240000","answer":"240000","equation":null,"digest":"ba0e0aee7f4043e2e47d97e2b52f5b2e980e04b5288c758916c39f02383d1ae6"}
+{"batch":"A","id":390,"gold":"12","answer":"12","equation":"144 / (6 + 4 + 2)","digest":"e3321106ce64576a5ee9716c46803e7c89d867b100c869658b85fa14e4e43244"}
+{"batch":"A","id":691,"gold":"25","answer":"25","equation":"125 - ((2 * 20) / (1 - 0.6))","digest":"0897c6ad8acd855b072a7443f97a2ddf2742b81cf6df632be90366e1f8462310"}
+{"batch":"A","id":177,"gold":"350","answer":"350","equation":null,"digest":"bfe2a461b42bb9545bbb694c38b3e526b3dc329d82b664078425083c906fe796"}
+{"batch":"A","id":1286,"gold":"105","answer":"105","equation":"25 + 2*5 + 7*10","digest":"e8aef079958f8b9db704742656a461cec0e92e802bec0f01a21dd566ac31b283"}
+{"batch":"A","id":1306,"gold":"2","answer":"1","equation":null,"digest":"fd776b862a9575e52f0ab7ff6dc37ef2e431ebcc0eafcebfeb985c6454d6db26"}
+{"batch":"A","id":1052,"gold":"110","answer":"110","equation":"120 + 20 - 50 + 100 - 80","digest":"560997f8bc9b4e2f65090bd4ef9f772132ee92170143af6e2d5eda33d4493952"}
+{"batch":"A","id":153,"gold":"48","answer":"72","equation":null,"digest":"12f56fe09f98e558040d7bec91714217d3f9771d59653c6f6fb1b899ae10bf1c"}
+{"batch":"A","id":374,"gold":"45","answer":"45","equation":null,"digest":"e238de70c818de943c0f1c97f1301ae2b51d1da837b299597831ad4c7fc36e8a"}
+{"batch":"A","id":590,"gold":"319","answer":"318","equation":"100 + 100*2 + 10 + 8","digest":"8257bf32537b9d227cd8735b5d59fedd68af8587b637f15e2b91d0cc43f67d95"}
+{"batch":"A","id":478,"gold":"621","answer":"621","equation":"3*200 + 3*7","digest":"940ee32a4a510a0078643d6d2ebe8981a91859b611bfb3c1b3acf852ca90e5ad"}
+{"batch":"A","id":281,"gold":"2450","answer":"2450","equation":"(40*70 + 60*(70/2))/2","digest":"71d208ba4717b338a88809b08ae2df95a087b42beded804e808a8c4ad572804a"}
+{"batch":"A","id":1152,"gold":"12","answer":"12","equation":null,"digest":"cfa3d21674e68fd1019810de7feee9cb1fe8dd0785cf4d1ce9503480e68c3259"}
+{"batch":"A","id":1171,"gold":"3160","answer":"3160","equation":"4*(20*12) + 5*(20*12) + 1000","digest":"6e13a30609fac1efa54e49ad4b698158899bb8a5a37498c0e6f08c025721ef8d"}
+{"batch":"A","id":160,"gold":"16","answer":"16","equation":"(17 + 7) * 2/3","digest":"34350414ab29e1310e395aeb12ad331aafa7d2bf1542ba4f0cf9103e48ccf927"}
+{"batch":"B","id":108,"gold":"50","answer":"50","equation":null,"digest":"5d01518efd0278a8bdb65c8cc2953393dfe7c8968f4d3d2b40211b117f72165a"}
+{"batch":"B","id":667,"gold":"53","answer":"53","equation":"4*12+5","digest":"87b1c6c3e147db2d66890ac3bf2ac4b109803d4a6d4ee7a507d2eb7eccf0bd28"}
+{"batch":"B","id":311,"gold":"91","answer":"91","equation":"(3*3 + 2*2) * 7","digest":"50241c2a2065f6938cf7c60f98560c9f188d7c77e910c3592aba52c48a1b5cc3"}
+{"batch":"B","id":1130,"gold":"25","answer":"25","equation":"(200/8)*(8+8)/16","digest":"fdfde30d721d5d4cfdff8f854e70b26f52612536b4459e3088835b2b3daed52b"}
+{"batch":"B","id":836,"gold":"140","answer":"140","equation":null,"digest":"7c801245615c372735e75bee55ad37c402137be4dcd212695f649218206ea90f"}
+{"batch":"B","id":803,"gold":"9","answer":"9","equation":"30 - (0.5 * 14 + 2 * 7)","digest":"954672db6dbac0095aea1ea48293d6aba32859c623b71fb9c05a8db0b59c64d8"}
+{"batch":"B","id":951,"gold":"300","answer":"300","equation":"100 * 1.5 * 2","digest":"f51ae91ca177b6489cc2100cf2be199915e666d616180d564580381f1c30bd77"}
+{"batch":"B","id":1197,"gold":"2400","answer":"2400","equation":"600 + (2*10)*((600/10)*1.5)","digest":"ea14947210e02771592810f6af0c29463b2ec08adb0ba9c68e3aba10ea735f61"}
+{"batch":"B","id":1087,"gold":"12","answer":"12","equation":"(5 - 3) * 6","digest":"2575258f5388973eaefc0a721ad3a8641b7f24992899102fbc0e9cb0c2ec98c4"}
+{"batch":"B","id":755,"gold":"7","answer":"7","equation":"2 + 1 + 2*2","digest":"cdebb9734f08ec1a17041cf7a091fea4469d930db4773f8ead4dc3c216fe3d31"}
+{"batch":"B","id":1288,"gold":"34","answer":"2040","equation":"4*(7*(15+15) + 5*60)","digest":"e0bcd7822e32a5db1307d2574ab586bc36aab91410218047ef03fcbe6fa897c4"}
+{"batch":"B","id":723,"gold":"160","answer":"160","equation":null,"digest":"423cd7504b3217c433404d3b50f0a66992055ce574fa49415c33e92ce69cc7c9"}
+{"batch":"B","id":240,"gold":"21","answer":"21","equation":null,"digest":"ee3e26d75f976f76248ddf7eb9efdc5f6377f5d974708f5832b2f37a67ba8a50"}
+{"batch":"B","id":933,"gold":"15","answer":"15","equation":"(10*5+10)/2-15","digest":"98c9a309524a1c7a7fe76b5c35395d79ea0eb929149aa93994b2db024d3e31a0"}
+{"batch":"B","id":382,"gold":"350","answer":"350","equation":null,"digest":"6d2588b09f826a9d6c6c1840aee4ccf689b7dfe3dc258efac447e7f13c4325d6"}
+{"batch":"B","id":85,"gold":"44","answer":"44","equation":"(34 - 23) * 4","digest":"07b57b1b9c020f7f11812d36752ad4100d6868717995f38e8f603e090e9dfffe"}
+{"batch":"B","id":917,"gold":"12","answer":"12","equation":"3 + 5 + 6 - 2","digest":"b4469754da35b2813ae5703a8d46f470d7a2fcfdd5cf7c13cc288ed4e7d0238b"}
+{"batch":"B","id":1006,"gold":"826","answer":"826","equation":"14*25*4*5.9*0.10","digest":"92062577fc80c87ecf096fef1c5469c4dd5771c39de5d5ea4e3c89667244dcc3"}
+{"batch":"B","id":69,"gold":"60","answer":"60","equation":null,"digest":"956d54f9052a9c86a7394dec7436ee43036c0c3a0b25997a3ddf5bf7d2c53351"}
+{"batch":"B","id":699,"gold":"8","answer":"8","equation":"(20 - 4) / 2","digest":"433612c594d3977dc13b36d9a2bd731b8bfb637e336b1212fb7b1028cbd16d91"}
+{"batch":"B","id":765,"gold":"490","answer":"490","equation":"200 + 200 * (1 + 0.45)","digest":"a6e461c9c034487e1115e8802f4f3c0ea82d823ccfd116cf2f5f6b00cd0b7df9"}
+{"batch":"B","id":471,"gold":"80","answer":"80","equation":"30*10*(1-1/5)*(1/3)","digest":"91db2a34a73bd2684f0d3fb34886ec20811eb6ed5c615dbd01587ee00b5b26ea"}
+{"batch":"B","id":1173,"gold":"10","answer":"10","equation":"(100 * 1.2) / 12","digest":"22b8c96fdfedcffc0a1125550ae09fe05c51c89a19ac64854a73c484a5f11734"}
+{"batch":"B","id":873,"gold":"12","answer":"12.0","equation":null,"digest":"6473d507bfe6f27de958fab7f73f62bda233c9691b650da9175b207ded52364c"}
+{"batch":"B","id":621,"gold":"3000","answer":"3000","equation":null,"digest":"7e3b58b96995c06b154fa48613875664a295bb45111c0ea6923a230167e58705"}
+{"batch":"B","id":1086,"gold":"131250","answer":"142500","equation":"300*0.5*450 + 300*0.15*250 + 300*0.35*500","digest":"18c345b892ee2bb74c955f4d804046b135254867e386430deba5bb8689c15f43"}
+{"batch":"B","id":480,"gold":"11","answer":"11","equation":"4/2 + 3*3","digest":"8c1dbeca636eb433b5fa015370c193e36de698545241e889892f0ec5fec8877d"}
+{"batch":"B","id":43,"gold":"48","answer":"48","equation":"(2000-1800)/250*300/5","digest":"29eee322348161a8e6a7983db6fa42077d3e622417620bb1a9b9e7a264c18b62"}
+{"batch":"B","id":972,"gold":"120","answer":"120","equation":null,"digest":"e9bdc788d1f059a90ed88996b9b8aae46b74d4b36b790586b87e69606042b742"}
+{"batch":"B","id":993,"gold":"11","answer":"11","equation":"(44*2)*(1/4)/2","digest":"a7aee22b3b48899ed344df04d43241f73fa2ab9cad5d33fff8d37de8dec0111f"}
+{"batch":"B","id":1246,"gold":"3360","answer":"3360","equation":"4 * 40 * 21","digest":"4512a38539e9c815e2fc6704bb58f2ac2a0377810278e08be22be68304f0d0fc"}
+{"batch":"B","id":654,"gold":"2","answer":"2","equation":"(16*3/2)/12","digest":"1a7050be71d3dbaecc94a65c741baa22f001ce02f60e2871ea598733317d508d"}
+{"batch":"B","id":875,"gold":"60","answer":"60","equation":null,"digest":"fdc4cc1f7f127522773f871615d9fd08251bdaa87531d13cfe666be12342bc7f"}
+{"batch":"B","id":663,"gold":"193","answer":"193","equation":"600 - 198 - 209","digest":"e7a91401ddf6c70d51f945bf0d0beeb3b985c8e1b9361818536292caf4632ba4"}
+{"batch":"B","id":209,"gold":"145","answer":"145","equation":"((6*6000)-1200)/(20*12)","digest":"e1c2b4c013d55a0a27c368d4f94533d75a3a6ad38de704d1f82e243e0476019b"}
+{"batch":"B","id":1251,"gold":"30","answer":"30","equation":null,"digest":"261584cdf4df60ca1f3a69b072dade029b77658613d14367badcfd14b05ded5e"}
+{"batch":"B","id":920,"gold":"47","answer":"47","equation":"3 + 9 + 7 + 21 + 7","digest":"7feba1a2308ebcb1eb1df3399b65864ac816c3886f7947068934e2a7c7365e94"}
+{"batch":"B","id":522,"gold":"29","answer":"23","equation":"6 + (6-1) + (2*(6-1)) + (2*(6-1)-2)","digest":"55592edefea360f5d6d11337ea4f934ef6cf0146177ab21bf1d33f7048a7f833"}
+{"batch":"B","id":198,"gold":"320","answer":"300","equation":"20 + (3*20) + (3*20 - 20) + 2*((3*20) + (3*20 - 20))","digest":"3eec351e11e390e392f159fdf05491d50089b6c9d492fb9fdcee072a899ad56d"}
+{"batch":"B","id":223,"gold":"20000","answer":"20000","equation":"15000 + 15000/3","digest":"84a26966139f045dacf9f567f21fabc020c167476742d53cd88ebd50840bec9e"}
+{"batch":"B","id":665,"gold":"360","answer":"360","equation":"150*(1-0.60)*6","digest":"48db0ca3d94608e64d42ebb0951a1033ff6d0dfca0a31f896e7eb29f22b196ea"}
+{"batch":"B","id":738,"gold":"4","answer":"4","equation":null,"digest":"7e0804dab5abb865ab099af17f6a78b24e6410e860dd5800dd3bc46a9cf23432"}
+{"batch":"B","id":295,"gold":"370","answer":"370","equation":"(100+50+20) + ((100+20)+(50-10)+(20*2))","digest":"21a1b5b2cac9a23e3c70e202530babe115c09475b4cfa25916b0ce8a6b726f48"}
+{"batch":"B","id":828,"gold":"60","answer":"60","equation":"40 + 100 - 2*30 - 20","digest":"833e4a0abb00d5081a2558d19e3b5e3fd4f250d290ac7d52e4bfb5e246dfb3ec"}
+{"batch":"B","id":1043,"gold":"130000","answer":"130000","equation":"26 * 5 * 1000","digest":"a05aaad53d25e51782b51d28ac951f93d5e5ae7728d9edead9bc77e98b3eaa79"}
+{"batch":"B","id":1154,"gold":"30","answer":"30","equation":"4*5 + 5*2","digest":"43dc564b4bbe9b84e0859e0352cb3f780205b76bd0c4068aa22cfcb05c77e7bb"}
+{"batch":"B","id":1073,"gold":"21","answer":"21","equation":"315/7 - 10 - (10+4)","digest":"42a965880d36c6dad824df2d4b1dd27457a99cf1a10d984976eea6780acb30c1"}
+{"batch":"B","id":859,"gold":"1520","answer":"1520","equation":null,"digest":"ee37bdbc2b7c2f5db314d836a0fde1653cb23bb08d427085767504fd021303a7"}
+{"batch":"B","id":1138,"gold":"700","answer":"700","equation":"50 + 20 + (20 + 10) * 21","digest":"97d4219f2057b407fb7262add4a5c666c5d725454db26a1f4020416825a5f1e8"}
+{"batch":"B","id":627,"gold":"54","answer":"54","equation":"3*10 + 4*(10-4)","digest":"bd0223e1d7c751621799bc2c145b2c99e52eaaf4603745c61e6690c2bd3bcb79"}
+{"batch":"B","id":75,"gold":"60","answer":"60","equation":"(16 + 32 + 64 + 128) / 4","digest":"de21e934f299a9e163c77d9400ccc12555959ccb61ba4abaa0591a2406ef524b"}
+{"batch":"B","id":164,"gold":"15","answer":"15","equation":"3*35 - 90","digest":"46241aacf0d75bd95a6b13a377a55bc64cf2dfded317acc4dcd9945d9e336f61"}
+{"batch":"B","id":152,"gold":"4","answer":"4","equation":null,"digest":"2d58bf3a1c0d0c99f83688974d25c25fdfc1ecb06ec2fef4d04cbe684cdbade9"}
+{"batch":"B","id":703,"gold":"50","answer":"50","equation":"8*(3+1)+6*3","digest":"9c8058c2c27db188d1d429fd8e2c12a55fc61bf7d057426ef1cc38d6b0e52608"}
+{"batch":"B","id":350,"gold":"8","answer":"8","equation":null,"digest":"4aecb6cc56a5f5a5aac52dbd3f5f85177666ccf4801ad767554b88f503aa8605"}
+{"batch":"B","id":1290,"gold":"90","answer":"90","equation":null,"digest":"8bb780e59f75e231a5905244d9060fefb1e8b38345d83cba02ad540d2ff6ea5b"}
+{"batch":"B","id":326,"gold":"14","answer":"14","equation":null,"digest":"0d0dc6bf311c4e1f3619893a0844d94c53a063ad5887952969f4ac790f5c4971"}
+{"batch":"B","id":788,"gold":"100","answer":"100","equation":"300 - (300/2) - 50","digest":"1f47eac9099f407bffd9ad138270134e2483e571d9d2639c889be5f22f026946"}
+{"batch":"B","id":1097,"gold":"480","answer":"480","equation":null,"digest":"fc7b1381507786f5d041ffdc795c17b6eee2f12abe714a44795416c160736e03"}
+{"batch":"B","id":1217,"gold":"75","answer":"75","equation":"(2*3*5) + (2*(1+1.5)*3*3)","digest":"f4520816d2215e5adcd7426cba152d7c0ae8744f8e78f0999b2fd4649855a97b"}
+{"batch":"B","id":584,"gold":"2","answer":"1","equation":"(2*100*0.9)/(2*90)","digest":"b721b0be08bb7d0b160410a1a24194141427da7db20c519606c2e5fcd75cdce5"}
+{"batch":"B","id":146,"gold":"2,125","answer":"2125","equation":null,"digest":"6277e036afbc8b68e7ca0e975d9b57b744acfbba6a4614fbc498eafb4a73abb0"}
+{"batch":"B","id":550,"gold":"27","answer":"27.45","equation":"(5*1.50 + 2*0.25 + 12 + 10) * 0.9","digest":"e976110bfc5da3d18aae08fd8e79296d7268adb9a3c7fdee11e8a44f8ba9fdb6"}
+{"batch":"B","id":55,"gold":"14","answer":"14","equation":"(30 - 2) / 2","digest":"adc17866921c1c2f398768e0da57ba4c31368e851bd5909c7a29b24c98fe0d98"}
+{"batch":"B","id":59,"gold":"187","answer":"187","equation":"6*20+67","digest":"7c3d09716167da25a14a24f0525fbeefcf22e9aa31ec349f87f5398a55d1e495"}
+{"batch":"B","id":861,"gold":"30","answer":"30","equation":null,"digest":"d9e704d9fb4bac6864c67b2d594d48b4fcaf52578841900f34b816b0a5c7544d"}
+{"batch":"B","id":70,"gold":"7425","answer":"7425","equation":"(5*5+8)*15*15","digest":"bc30c172d3833b99ca9b57ae4a6dd39786943890af706dc3df2fff96bd74fd35"}
+{"batch":"B","id":1151,"gold":"50","answer":"50","equation":null,"digest":"854c0957c07292abfc8cbccaff8bdd8ec2e9efc2db4e9535c20f787547903efe"}
+{"batch":"B","id":1250,"gold":"22","answer":"22","equation":"(2*55)/5","digest":"04333b32a5b45804d3264c8bbb5d39b8ed6b206e7dea72861d734f03d1bed9fb"}
+{"batch":"B","id":925,"gold":"2000","answer":"2000","equation":"10000/2 - 500*6","digest":"0d1e9e81fd1ed3f7d0a68ac9f5dd5368a611f9852103696c79fe138a62b8c3bd"}
+{"batch":"B","id":263,"gold":"8","answer":"8","equation":null,"digest":"cf6c10181b9d493372b0aecebd5b8bbd1b62c6b6a57ebaaf9185cc45fafb67a8"}
+{"batch":"B","id":451,"gold":"11050","answer":"11050","equation":"(900/20 + 20) * 170","digest":"05ac141fc81304a4658ae73fc581004af0c186cf56f6c8c35f50af2538720a1f"}
+{"batch":"B","id":1118,"gold":"5","answer":"5","equation":"(7+5+1+3)-(4+3+2+2)","digest":"fc464c7b3b38bb77a30b044b90da84baa07b852fb7ee95657810ab71c442e330"}
+{"batch":"B","id":568,"gold":"175","answer":"175","equation":null,"digest":"fa13ea9e1d52e92f4e429e34127458e5a55d8359b2e02c8a1d6187832a99aa8b"}
+{"batch":"B","id":211,"gold":"4","answer":"4","equation":null,"digest":"daf09977a3a300139d62ac5bc8dc0307a746bc022c46af2b1d176baf7916c7b5"}
+{"batch":"B","id":1159,"gold":"50","answer":"50","equation":null,"digest":"f462f8598a24d99bbf566409f3af62441bf3769c08bab978980f47f8780f2253"}
+{"batch":"B","id":21,"gold":"14","answer":"14","equation":null,"digest":"2308fbd2a95da3dcd8166cd1812f17d10b2999e67ab5ea2102134b1b1c211bcb"}
+{"batch":"B","id":531,"gold":"66","answer":"66","equation":null,"digest":"10b74991b83b02ff2ea4ecd3a7792389fa9c96f11cd0ca7265e026f009c6110b"}
+{"batch":"B","id":251,"gold":"70","answer":"70","equation":"61 - 9 + 18","digest":"9f391c068bf4f52e619d41f37cf0bfd6c3c4dcf352e55d0a6615b22c76adb653"}
+{"batch":"B","id":225,"gold":"9","answer":"9","equation":"6 + (6/2)","digest":"fc37770680d84c6063abfc45626556a9a63e6aceed0eb9aae84c530c39258770"}
+{"batch":"B","id":651,"gold":"2100","answer":"2100","equation":null,"digest":"ff503b063e9e9349d39035ea1bacb54b1af4d1630a160fcbd03511cc433121fb"}
+{"batch":"B","id":675,"gold":"33","answer":"33","equation":"4 + 8 + 2*(4+8) - 3","digest":"e9c6ebb35a9b7f39b4d868587e6abd0f95a1ecbbb33faacfc2558e0b4c1a0d96"}
+{"batch":"B","id":274,"gold":"3200","answer":"3200","equation":null,"digest":"67312f96ac1639afc337c06fb60488feb5795dfddcbfb42b09ef8f7ecaa31561"}
+{"batch":"B","id":1190,"gold":"19","answer":null,"equation":null,"digest":"3ada29f74a28fdb08f488fe5a99fb9289bba4bb6de74e6b1b167a39a004a5fd3"}
+{"batch":"B","id":1212,"gold":"150","answer":"150","equation":null,"digest":"9987d07c732ecea94c07bba2d4080a21f9fd5b038583a7e721f1170468b35d8c"}
+{"batch":"B","id":710,"gold":"45","answer":"40.5","equation":"(5*3+4*2.5+3*4+13*1)*0.9","digest":"23cd1671fbb8b66a38e6d5b76f9a227f7d18443978f79be63e92aadde8895fd7"}
+{"batch":"B","id":676,"gold":"240","answer":"240","equation":"1200 - (2/5)*1200 - (2/3)*(1200 - (2/5)*1200)","digest":"791ee291feb84b35783c0bc38f42a29f4c84832dda13a5aa0ebc8815632db53f"}
+{"batch":"B","id":588,"gold":"52","answer":"52","equation":"(47 + 52 + 57) / 3","digest":"bd3a627199a921d4de03ae53588025cf347f1e2f068b9f2463509d8b1c577966"}
+{"batch":"B","id":811,"gold":"60","answer":"60","equation":"105 / 0.25 / 7","digest":"80e00ce793cddbcf59616ca93cff885f5760a3c6a22d988081a5081f98db185b"}
+{"batch":"B","id":327,"gold":"31","answer":"31","equation":null,"digest":"9c50c81c1e0317da9ee85b9738da5cb0d2236307b3af93163469f54ea70bdf4a"}
+{"batch":"B","id":1178,"gold":"17","answer":"17","equation":"3*5+2","digest":"619fb284bd6d2eef64a14c2383478b60fb18aa42cd4f46a85bfbe309da111a41"}
+{"batch":"B","id":869,"gold":"500","answer":"500","equation":"4000 - 5*700","digest":"fee05a8baa5e6315de71c5870026261f1f7df0117a95fa4123735779b3092cfb"}
+{"batch":"B","id":8,"gold":"45","answer":"45","equation":"3*60 - (0*2 + 30*0.5 + 80*1.5)","digest":"95e3e1e04ff9bbfe15c8e0de0ef15fc357fc6e73ce2dda85d433bafd17be544f"}
+{"batch":"B","id":86,"gold":"22","answer":"22","equation":null,"digest":"7eea6befcd313a4634fb617c00237835a077edb2da9146a249ad50e6ac1d1c62"}
+{"batch":"B","id":600,"gold":"10","answer":"10","equation":null,"digest":"3635baefd8008e04ef03fee86b33f2da2ffb20dce24b2d50a59260f2d83c0fd1"}
+{"batch":"B","id":243,"gold":"250","answer":"250","equation":"1000 - (15 * 30) - 300","digest":"6bf162736cfb3b9e1321aa225dd9d727eb52cb76550ae077f004a8410beaaea4"}
+{"batch":"B","id":1026,"gold":"43200","answer":"43200","equation":"40 * (12 * 2 * 1.5) * 30","digest":"7bca37fb71937b36012f730f9c5c6682b6802bf250777e3402d9cf9a0b01a369"}
+{"batch":"B","id":282,"gold":"195","answer":"195","equation":"((12+3+12*2)/3)*15","digest":"4743b1ac0a8fea99e939f1b22eaa94bc1bf50b6751cc639ee64d9aae58d0d934"}
+{"batch":"B","id":1054,"gold":"2400","answer":"2400","equation":"200 / (1*1) * 12","digest":"d837fde971047d9b61d22a2b13bc0d05e012d8995946beea671bb077419134e0"}
+{"batch":"B","id":334,"gold":"6","answer":"6","equation":"(8+10+1+5)/4","digest":"ed86ec6e0269f207cd0cc4e3db20a280bf2da3ab51b15585ee7009fc8b06db35"}
+{"batch":"B","id":450,"gold":"4","answer":"8","equation":null,"digest":"161a3f52f2445e379f3ee52113a5e3aa5ce9a6b6a486a44f0d693c52e4b57bf8"}
+{"batch":"B","id":674,"gold":"12","answer":"12","equation":"(600 - 20*12) / 30","digest":"938224b80c7ca6d9d024051a7fdc9aa3088351f2cbe4dae1a2d161a4ffe879e6"}
+{"batch":"B","id":215,"gold":"44","answer":"44","equation":"(320+32)/8","digest":"6bb878a1ea2debf36e4a38d3741fd4a46883c54f6049a9d7ffdfd9f924626e16"}
+{"batch":"B","id":547,"gold":"81","answer":"81","equation":null,"digest":"1d68f0c44041dbcf4797c4a991fcdbdb5f9b7b429c381b93cc41d9f09da2322f"}
+{"batch":"B","id":305,"gold":"4","answer":"4","equation":"20 * (1 - 0.80)","digest":"368bdb3029764ca3d7a04401b6caa9ec1a7f8299daa30b0b0e2cfb640db92981"}
+{"batch":"B","id":1209,"gold":"29","answer":"29","equation":"3*1 + 3*2 + 5*4","digest":"baa66df8f1e1b6a01e6e04142dd7556f31629475edacc61faab528a7085efb17"}
+{"batch":"B","id":777,"gold":"4400","answer":"4000","equation":"(600/3)*6 + (600-600/3)*0.4*5 + (600-600/3)*0.6*10","digest":"6db567f659932ed34d7feab6b9db29dc737c6f85c2610e666668d541352a495e"}
+{"batch":"B","id":889,"gold":"15","answer":"15","equation":"4*10 - 5*5","digest":"540eb6f67391dd533b6d05ca15e0395ff12287f6e0093ac10449377dadfa68dc"}
+{"batch":"B","id":1083,"gold":"2","answer":"2","equation":"10*4*0.80 - 10*3.00","digest":"109ff6ebe06492af0992d8fa98a10a8e874edea3bb290efea1349616d8ce653a"}
+{"batch":"B","id":603,"gold":"1800","answer":"1800","equation":"(120/2 + 120*3/4) * 12","digest":"a1cd2e2efd6a14ee71c78d30d845bf6c85f1217f8803d2f10ffe03a165ce5b77"}
+{"batch":"B","id":412,"gold":"5","answer":"5","equation":"2 * 30 / 12","digest":"5cec9f1e88a74e1e3b9c7fab5dde17f73a228c4e343bb3ca3825f0ba2f58e873"}
+{"batch":"B","id":10,"gold":"366","answer":"366","equation":"60 + 60*3 + (60*3)*(1-0.30)","digest":"b4ea752cf544c40d59cb7bbd4e9de049191665186d1f0cbf7b5bf75242eda9b2"}
+{"batch":"B","id":1101,"gold":"16","answer":"16","equation":null,"digest":"c0d617f53259a30407e3351032d12f4cb9311aec1116f53bf8c73695653cc75e"}
+{"batch":"B","id":785,"gold":"155","answer":"155","equation":"10*20*(3/5) + 140*0.25","digest":"2e7e48d5d285cddf68e1e3a20ad868a5bb31892feb945deeed6e35d191b9f1c1"}
+{"batch":"B","id":987,"gold":"3","answer":"3","equation":"(30 - 4*3 - 10*1.5) / 1","digest":"14730628e140c540d4b398c6e5d331b7a0647d351c7adc255e0d11758924b608"}
+{"batch":"B","id":166,"gold":"5","answer":"5","equation":"(15*3)/9","digest":"1100a3544bd8e5ced5decb7a85b2081d6e9d3fafc56ba7318ea65d2df2d36a49"}
+{"batch":"B","id":279,"gold":"6","answer":"6","equation":null,"digest":"42287ac8383ccfd29b96343f9bd22ead9374b384db86231dde33ea5e4b9ec06e"}
+{"batch":"B","id":1116,"gold":"60","answer":"60","equation":null,"digest":"eb93f061e01987ad3579284a9b25f69b3056bc75a5d2a01d4e4d526395c30c32"}
+{"batch":"B","id":273,"gold":"315","answer":"315","equation":null,"digest":"18713278526be86fdc7dcdb7edc2abf26fac8076a926969938f637c8c01127a6"}
+{"batch":"B","id":1174,"gold":"240","answer":"240","equation":"((1000/20 - 10) / 2 * 3 * 20) / 5","digest":"28db0654fd4ee9e1d7fd2f8ecebcc16d0c126700d0228a92bd69ffcfd18a8f06"}
+{"batch":"B","id":461,"gold":"9","answer":"9","equation":"10*(1+0.6)-7","digest":"e387a4ae3209104dfe0ae4079756c7f6dd5a0d53d6fd9ce11215bf70b6816be4"}
+{"batch":"B","id":338,"gold":"60","answer":"60","equation":null,"digest":"8c65e5fe854b0debbc994b493d834be5012fab13d20807d31e704c2ce91a6b51"}
+{"batch":"B","id":1244,"gold":"35","answer":"35","equation":"0.7*(70+40) - 0.6*70","digest":"3df960445e245b3dda2fdc0beb0886dd22ff603cdaa7ab33cc21cdf15374afe6"}
+{"batch":"B","id":741,"gold":"28","answer":"28","equation":"12 - (1/3)*12 + 20","digest":"98bd00ea6e605e24b95ee8225e6e497519acabfe13f23b9a27132dbbdf51f097"}
+{"batch":"B","id":709,"gold":"3000","answer":"3000","equation":"(100/2 + 50/4) * 48","digest":"16ab0dc14a4d9361a7e54c4ca38b8da633e6a1268b49a023830d49c05454355e"}
+{"batch":"B","id":91,"gold":"28","answer":"28","equation":null,"digest":"845dd480544a2e42e0de98835a472ac48a7e2b4bf620fef4e69ffaf0f703b19b"}
+{"batch":"B","id":392,"gold":"34","answer":"34","equation":null,"digest":"4de3a220b88ac1d55738fd188d6572ebeaffc0359d6080de9e9b34c24acff1bf"}
+{"batch":"B","id":208,"gold":"76","answer":"76","equation":null,"digest":"7f413bac9bd6021e2b9db8b584cba146e959a2e6506c6b06bde0cc1899814504"}
+{"batch":"B","id":307,"gold":"16","answer":"16","equation":null,"digest":"cd607a5a23850ef900417af214737e85159c4c585ee83b44009a3b2c4e8ccc72"}
+{"batch":"B","id":707,"gold":"8","answer":"8","equation":null,"digest":"ca26b4948d369a67caecc7b1faddb2284af2f51f177be13732afae3e7cd4d994"}
+{"batch":"B","id":771,"gold":"3","answer":"3","equation":"(135 - 20*3) / 25","digest":"65650af16d5d682ffa717ac7fcc23d2214668382332b4e8e189152a0a9ec79af"}
+{"batch":"B","id":751,"gold":"43","answer":"43","equation":"48 - 24 + 25 - 12 + 6","digest":"7786d7f29bd940946833c4dcff0159c1bb46006ab55877a958733789117e2593"}
+{"batch":"B","id":701,"gold":"200","answer":"200","equation":"(13 + 7) * (2 + 3) * 2","digest":"03842a0df05da5082058dc2b7d0efa1d6d1b58c59625e5296d0a66f6f84b6bad"}
+{"batch":"B","id":175,"gold":"15","answer":"15","equation":null,"digest":"c6cdca5cc8d3d5ab56ee0b34970112efae02845c2cde951290bac40991dc5026"}
+{"batch":"B","id":37,"gold":"2","answer":"2","equation":"13 - ((8 * 20 + 5) / 15)","digest":"cf469ce297edc46262dcfb0c1392b6802f824bab1d32dfb4481359ced84d4faa"}
+{"batch":"B","id":345,"gold":"310","answer":"310","equation":"40*4 + 50*3","digest":"b45a7f21fdfeb506bce3e2d15b6ef081a8289d2748c72041cc60f24bb29259ca"}
+{"batch":"B","id":891,"gold":"55","answer":"55","equation":"121 / 11 * 5","digest":"4ea535d471ebe5e7293747944a9c7a55964aa0ebec48188ff3d437ab69b9e9f4"}
+{"batch":"B","id":178,"gold":"122","answer":"122","equation":null,"digest":"5fae74f16f6bf6c957ed8736bfd8b8870b0e852901b493487c3553eb128f0f35"}
+{"batch":"B","id":172,"gold":"51","answer":"43","equation":"8 + 11 + 16 + 8","digest":"93ba97ed4f2e702b66b0690eaaeb92fda830727549742658cb99afbf3b03895e"}
+{"batch":"B","id":277,"gold":"4","answer":"4","equation":null,"digest":"49b69154242e9ef141f103fd9f19632aca795ff763c9ea5298c8f72cbf4b7163"}
+{"batch":"B","id":870,"gold":"40","answer":"40","equation":"400*(1-0.60)/4","digest":"b51d7544a0e915284a6b2f2ca4e706ca878685ccbc2082493b9115b13a07fa71"}
+{"batch":"B","id":995,"gold":"12","answer":"12","equation":"30 - (6 + 2*6)","digest":"a1cdfaad8db9381c4bceb2fe45a1b7995a32f29bc2df3bbcaff214154bde134c"}
+{"batch":"B","id":404,"gold":"22","answer":"22","equation":null,"digest":"b1a5c178cab7c890527406b54af3b0a4eb7a7c536796e1aecd5edaa12e503d5c"}
+{"batch":"B","id":201,"gold":"114,200","answer":"114200","equation":"5000 + 2000 * 52 + 0.05 * 2000 * 52","digest":"f6d7c7ba0ba2d88ea8dee584200b3aa41c51b975dfbe0d2b4c18f9c02d68fbe7"}
+{"batch":"B","id":685,"gold":"14","answer":"14","equation":null,"digest":"a76416c7c8eb6f17a488da9c35c705c89f3d3d65cdcc4eff48c91f6f897ae72c"}
+{"batch":"B","id":881,"gold":"16","answer":"16","equation":null,"digest":"e8c28351dbe2d8fe97f985b9d92fc760dd7f2c7b0b93a80fa6e73cbc56032318"}
+{"batch":"B","id":315,"gold":"14","answer":"18","equation":"2*6 + 3*4 - 8 - 8/4","digest":"8b4e56a2b0b7b29a32a62432e3aa2abfdf49784c17a939fec84928c05278fe36"}
+{"batch":"B","id":620,"gold":"1509","answer":"1509","equation":"(1000-356)+(1000-135)","digest":"53d4c58d0e47748d11ef1fb31d23f3c0e18f29e7b33224cc521527503b3b7bc8"}
+{"batch":"B","id":1172,"gold":"93","answer":"93","equation":null,"digest":"3e441f2b99cfb11efe32dd7927ff08e87810f2616a43f57baa0d7958b4099c8d"}
+{"batch":"B","id":131,"gold":"940","answer":"940","equation":null,"digest":"c565378ee7dbf3f981ff3f38bfd7b6fb1e0c4cb2228862b55612d20ffe1bda2c"}
+{"batch":"B","id":903,"gold":"16","answer":"16","equation":null,"digest":"6b8bc64d074666617034d227575c50994d6d64dc5a915dca791a96e618f1b8b4"}
+{"batch":"B","id":101,"gold":"6","answer":"6","equation":"(4+20+7+8-15)/4","digest":"f2a15623b45fae79fdc95ad71b5776ac51a45d382f06cd2b0a8a58b959ce5068"}
+{"batch":"B","id":626,"gold":"72","answer":"72","equation":"20 * 3600 / 1000","digest":"f65b85c2077fefe4a6edf6ba1faafdf0e0ce8688c3168bce7bf25688574e9c20"}
+{"batch":"B","id":358,"gold":"20","answer":"20","equation":null,"digest":"3e42688cdb6ba3b671c3074ab8dc60b23d8df8ba31b2a4c48655dad6edc69feb"}
+{"batch":"B","id":929,"gold":"60","answer":"60","equation":"60*5 - 30*8","digest":"8ef7b65426bc80f55581131652f18e5b4aec6190a3e12200e9ff641805d966d4"}
+{"batch":"B","id":270,"gold":"762","answer":"762","equation":"300 + (300 + 12) + (300 / 2)","digest":"f46ac6bcf1b8ec8df0b8e6b0112c70ec31b95ff6be66d63a52f178f97b3ff43a"}
+{"batch":"B","id":1020,"gold":"22","answer":"22","equation":"4 + 6 + (3 * 4)","digest":"9c317f1b19f650686f564fed6455f586bd5ca59cf4c626d4f62e059df9cde82c"}
+{"batch":"B","id":1175,"gold":"16","answer":"16","equation":null,"digest":"8633447acaab76f3268d35611b996c60f47ca81c697b1d0cc4ab993b8d25cb5b"}
+{"batch":"B","id":1033,"gold":"2","answer":"2","equation":"((15-3)*3)/(6*3)","digest":"2c9ef78934951e4e41d8e36189c2c57d71294749dd5a9766a952fe839b627049"}
+{"batch":"B","id":911,"gold":"64","answer":"64","equation":"(50 - 10) * 0.20 * 8","digest":"222de6ea93bb5be067f9299592708a4eb8d93ab314c3cca02a6d31296671c1fc"}
+{"batch":"B","id":822,"gold":"1260","answer":"1260","equation":"30*5*1.20*7","digest":"1482d87e1ba3ec1ae97c74ff0c701eb64783370bcfc3cf506358e0844cbd2ef6"}
+{"batch":"B","id":721,"gold":"2450","answer":"2450","equation":"(300+250)*(5-2)+(200+200)*2","digest":"68f987c8ba646f1547988138f54628054007c1d85d540b224d0200caea719c9e"}
+{"batch":"B","id":303,"gold":"1300","answer":"1300","equation":null,"digest":"ff537cba3166d1ea9fad7f496d26ed851fe0ae482f1da2dfd0bec17e110ddca9"}
+{"batch":"B","id":1177,"gold":"17","answer":"17","equation":null,"digest":"e67835d12c3d06886a8f9958e0c1326af1e819de7103d3e3d8ab9b16d20b4e6a"}
+{"batch":"B","id":1249,"gold":"56","answer":"56","equation":null,"digest":"8be7b8c1d8829513cbf245e1a08449fb1818cbf92573c7a6f0c8b8c6f4f1d71f"}
+{"batch":"B","id":1062,"gold":"482","answer":"482","equation":"200 + 300*0.5 + 4*30 + 6*2","digest":"9b9b6c41afa5d64ab75997e413d331d904040616ce5ca81a27c728054a033d46"}
+{"batch":"B","id":1071,"gold":"251","answer":"251","equation":"125 + 6 * (25 + 7 + 13 - 4 - 20)","digest":"1899d7fd2a863e66b9a1b141c8f5edb503eb5e9176ef96c44594404c4cdc0f1b"}
+{"batch":"B","id":1310,"gold":"64","answer":"64","equation":null,"digest":"3a0db2eda7bacad82b7fdf5f2807d1e60f633b71af11375a9c3a68ded63a1c9e"}
+{"batch":"B","id":1194,"gold":"1200","answer":"1200","equation":"10 * (3 * 40)","digest":"e5fd2557d7e2c1888a0269f30ed7cf45172284d4caffa23bcad8111be445242c"}
+{"batch":"B","id":1048,"gold":"7400","answer":"9861.58","equation":null,"digest":"b962638fa9b2f7107ebd583080681ea71311af9956a4b080430cdd9aed61c0c8"}
+{"batch":"B","id":260,"gold":"11","answer":"11","equation":"2/12*(36+30)","digest":"1f534f08bc0ac1a737df1ae0b63aef01e71e037043cc12066974a7b74c834ac9"}
+{"batch":"B","id":1202,"gold":"19","answer":"19","equation":"(2*4 + 3*6) - 4 - 3","digest":"2427d9554947ec7c40a3c9e4abbe84ccf98dfa21517593fa67a52372786c4a8c"}
+{"batch":"B","id":1260,"gold":"5","answer":"5","equation":null,"digest":"f37481d712c16040b5e07624b231d72f0b4c1a0cad66239ba74e5c2725db75f3"}
+{"batch":"B","id":878,"gold":"5","answer":"5","equation":"14 - (32 - 14) / 2","digest":"ef23695d726ff37e6b640f12a37d8dba8895c1aacc5ca7080ee3d7f4946502a4"}
+{"batch":"B","id":396,"gold":"3","answer":"3","equation":"12 - (12*(1/3) + 12*(1/4) + 2)","digest":"e238a2eaed61fa724bc12bffff514af60496559aff6b12f127aba85613983db6"}
+{"batch":"B","id":940,"gold":"280","answer":"280","equation":"8 * 7 * 5","digest":"968b7c67ca3bba92428acbab022ecd79a2d9210a1727e5e57df64a0b2b0f7dbf"}
+{"batch":"B","id":1203,"gold":"240","answer":"180","equation":"7*60 - 3*60 - 60","digest":"071d284a368917d9cb65becdbbbabe7d06d4fbd4ee16165fe29753227c9e7e12"}
+{"batch":"B","id":1232,"gold":"15","answer":"15","equation":null,"digest":"6550b3890a783de438611bb99bc61c71a8e2f991e4e86985b38a4321f00e730c"}
+{"batch":"B","id":266,"gold":"118000","answer":"118000","equation":"400000 - 0.03*400000 - 0.05*400000 - 250000","digest":"f692522b58bca2239b1be2528166d302afd35e5ed54e26d973eb03d98bb5119d"}
+{"batch":"B","id":1035,"gold":"35","answer":"35","equation":"((24/3)-1)*5","digest":"4200f6585e5e02f703a42af4da82d837f13ce51fb740458dc5bb0c90c5843bd9"}
+{"batch":"B","id":216,"gold":"220","answer":"220","equation":"2000 + 0.10*2000 - 165*12","digest":"a098c0ea65922118b8e80c0de6e868ae1bdcc5773947d394543bf5facd23ea90"}
+{"batch":"B","id":678,"gold":"120","answer":"120","equation":"10 * 2 * 3 * 2","digest":"2c41aefce1d6d9e78b03a3bdd95a2eb2619d2bf4a6647afe163492a4b4f843ec"}
+{"batch":"B","id":265,"gold":"9500","answer":"9500","equation":"350000*(1+0.05+0.12)-400000","digest":"6d790d102de3b52b22c8753563d9c63bed0d7513bd22dc90ad9fd2d94e000384"}
+{"batch":"B","id":322,"gold":"9","answer":"9","equation":null,"digest":"6a42be950abae7f7c6e17978bbd2d3544514fd8918bf73b6bf28000d3aa04384"}
+{"batch":"B","id":401,"gold":"14400","answer":"14400","equation":"4*6*12*50","digest":"bb940f83ee23ba3d3632f2922774167af3e1e6dff820f874bcc27858158d538b"}
+{"batch":"B","id":988,"gold":"6","answer":"6","equation":"2000*0.25/1000*12","digest":"85b53a73ab4f6245ab073d6cfccf95e88546aa5e101da306672570884b1ea8b2"}
+{"batch":"B","id":694,"gold":"9","answer":"9","equation":"(42+15)-(8+5*8)","digest":"3d4620e6ebdfbd8afc0c9e623162766e0bd658302f990a498dc83942e5f33160"}
+{"batch":"B","id":1143,"gold":"300","answer":"300","equation":"5 * 6 * 10","digest":"445edcf40aabcc6708ce49414a25869011201dc06888c75706103234c7c49987"}
+{"batch":"B","id":1183,"gold":"11","answer":"11","equation":"(2-1+5-1+6)","digest":"d86c2f8390b10ae96a9bf110d8a63ab277e3c99f552bcc494a3f916dc3139c92"}
+{"batch":"B","id":52,"gold":"15","answer":"15","equation":"(15 - 30 * 0.25) / 0.5","digest":"1a3409c6a1e4d615354f6f92625e589c597a603bd0dae16c912c84ae7d856aa2"}
+{"batch":"B","id":541,"gold":"50","answer":"50","equation":"1125 / (15 + 30) * 2","digest":"f918d29dc9251402751a127b5066e25b89ea7a715231d9a94e94da50d60a6ef9"}
+{"batch":"B","id":708,"gold":"168","answer":"168","equation":"12 * 7 * 2","digest":"73b2ab23b81b039b8d93da98e702554d8360bd295565b321e1eec8ecc10cb381"}
+{"batch":"B","id":815,"gold":"4","answer":"4","equation":null,"digest":"f9dcdf482eca2fad103cc7274a152617dda84ba3759b3d2e8e6c37e889c5c3f7"}
+{"batch":"B","id":457,"gold":"45","answer":"45","equation":"50 + (50/2) - 30","digest":"89021ebf68f15d1a72cf418629d3aaa9254631005f4445ff123db9e219ef784e"}
+{"batch":"B","id":11,"gold":"694","answer":"694","equation":"3*68+2*80+6*55","digest":"926a28c2217b50e5dc059ffd5307c7f59b1144bd40e200faaa91eb1b73cc6ad6"}
+{"batch":"B","id":532,"gold":"25","answer":"25","equation":null,"digest":"454ec2d82b1b3ffd3155f35ae990e6f93c84c876fa8f1d38e248effab393d932"}
+{"batch":"B","id":814,"gold":"11","answer":"1.5","equation":null,"digest":"5f4bb6f3b6f819d12e5c957beeee04ecb02537b421f6e914409b1be14dab8956"}
+{"batch":"B","id":418,"gold":"40","answer":"40","equation":"5 * 4 * 2","digest":"8c70f738132fc094fd29d9a34411377f710ba35eb429f412ddc95a62f203a1b3"}
+{"batch":"B","id":739,"gold":"98","answer":"98","equation":"(5*10)+((5-2)*16)","digest":"a75029b7eface55d1963286e1cfb1a098c7845924efec129b6ac18eeda457f04"}
+{"batch":"B","id":313,"gold":"120000","answer":"120000","equation":null,"digest":"d3aef73d9223cd81c8179ce0edbbf332bf7d11c8fff353c58fde652c5b316f2e"}
