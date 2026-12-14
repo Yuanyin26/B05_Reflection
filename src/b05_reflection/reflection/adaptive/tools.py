@@ -6,6 +6,7 @@ import copy
 import math
 
 from ..budget import BudgetExhausted
+from ...memory.reflections import COMPONENTS
 from .evaluation import TaskEvaluator
 from .protocol import TEXT, array, obj, validate
 
@@ -116,6 +117,16 @@ class Toolbox:
             raise ValueError("Task tool names collide with built-in tools")
         for name, item in domain_tools.items():
             self.catalog[name] = {**copy.deepcopy(item), "scope": "task_specific", "namespace": adapter.namespace}
+        if request.graph is not None:
+            arguments = obj({"focus": {"type": "string", "enum": ["all", *COMPONENTS]}})
+            description = "Retrieve past observations for this task family. Mixed outcomes require new tests. No automatic decisions."
+            if request.graph.scenario:
+                arguments = {"anyOf": [arguments, obj({"focus": {"type": "string", "enum": ["replay"]},
+                                                       "step": {"type": "integer", "minimum": 1,
+                                                                "maximum": len(request.task["frames"])}})]}
+                description += " For replay supply step to inspect historical observations of this scenario."
+            self.catalog["query_knowledge"] = {"scope": "task_independent", "description": description,
+                                               "arguments": arguments}
 
     def run(self, tool: dict, best: dict | None, number: int, index: int, *, candidate_solutions=None) -> dict:
         self.budget.consume("tool")
@@ -126,7 +137,9 @@ class Toolbox:
             if name not in self.catalog:
                 raise ValueError("Unknown tool")
             validate(arguments, self.catalog[name]["arguments"], "arguments")
-            if name == "report_missing_tool":
+            if name == "query_knowledge":
+                result["observations"] = {"records": self.request.graph.query(**arguments)}
+            elif name == "report_missing_tool":
                 result["observations"] = {"request": copy.deepcopy(arguments), "status": "implementation_pending",
                                           "executed": False, "tool_added": False}
             elif name == "merge_candidates":

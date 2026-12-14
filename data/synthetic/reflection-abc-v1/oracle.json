@@ -1,0 +1,172 @@
+{
+  "seed": 20261214,
+  "records": {
+    "pair_01_5_4.json": {
+      "draw": 1,
+      "distance_to_improvement": 2,
+      "baseline": "229701/1000",
+      "optimum": "250347/1000",
+      "witness": [
+        1,
+        3,
+        4,
+        1,
+        2
+      ]
+    },
+    "pair_02_6_5.json": {
+      "draw": 6,
+      "distance_to_improvement": 2,
+      "baseline": "183837/500",
+      "optimum": "371811/1000",
+      "witness": [
+        4,
+        5,
+        1,
+        4,
+        3,
+        2
+      ]
+    },
+    "chain_01_7_5.json": {
+      "draw": 7,
+      "distance_to_improvement": 3,
+      "baseline": "100083/500",
+      "optimum": "104769/500",
+      "witness": [
+        3,
+        5,
+        1,
+        4,
+        2,
+        5,
+        4
+      ]
+    },
+    "chain_02_6_5.json": {
+      "draw": 29,
+      "distance_to_improvement": 3,
+      "baseline": "7533/20",
+      "optimum": "805561/2000",
+      "witness": [
+        1,
+        3,
+        4,
+        5,
+        2,
+        4
+      ]
+    },
+    "chain_03_6_5.json": {
+      "draw": 32,
+      "distance_to_improvement": 4,
+      "baseline": "90049/250",
+      "optimum": "91639/250",
+      "witness": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        4
+      ]
+    },
+    "chain_04_5_4.json": {
+      "draw": 38,
+      "distance_to_improvement": 3,
+      "baseline": "141017/1000",
+      "optimum": "287719/2000",
+      "witness": [
+        4,
+        3,
+        2,
+        3,
+        1
+      ]
+    },
+    "pair_03_6_5.json": {
+      "draw": 62,
+      "distance_to_improvement": 2,
+      "baseline": "15973/50",
+      "optimum": "333311/1000",
+      "witness": [
+        2,
+        5,
+        3,
+        1,
+        2,
+        4
+      ]
+    },
+    "pair_04_6_5.json": {
+      "draw": 63,
+      "distance_to_improvement": 2,
+      "baseline": "71219/250",
+      "optimum": "2899/10",
+      "witness": [
+        3,
+        1,
+        3,
+        4,
+        5,
+        2
+      ]
+    },
+    "chain_05_7_5.json": {
+      "draw": 66,
+      "distance_to_improvement": 3,
+      "baseline": "404103/1000",
+      "optimum": "51712/125",
+      "witness": [
+        2,
+        3,
+        4,
+        1,
+        3,
+        1,
+        5
+      ]
+    },
+    "pair_05_6_5.json": {
+      "draw": 78,
+      "distance_to_improvement": 2,
+      "baseline": "84531/250",
+      "optimum": "689861/2000",
+      "witness": [
+        3,
+        3,
+        5,
+        4,
+        2,
+        1
+      ]
+    },
+    "chain_06_6_4.json": {
+      "draw": 81,
+      "distance_to_improvement": 3,
+      "baseline": "772511/2000",
+      "optimum": "780587/2000",
+      "witness": [
+        3,
+        2,
+        1,
+        4,
+        4,
+        1
+      ]
+    },
+    "pair_06_5_4.json": {
+      "draw": 111,
+      "distance_to_improvement": 2,
+      "baseline": "38811/200",
+      "optimum": "9831/50",
+      "witness": [
+        4,
+        1,
+        2,
+        3,
+        2
+      ]
+    }
+  }
+}

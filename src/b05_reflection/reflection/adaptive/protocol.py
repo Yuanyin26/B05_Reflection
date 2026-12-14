@@ -140,7 +140,8 @@ def validate(value, schema: dict, path: str = "response") -> None:
         if isinstance(value, float) and not math.isfinite(value):
             raise ValueError(f"{path} must be finite")
         if value < schema.get("minimum", float("-inf")) or value > schema.get("maximum", float("inf")):
-            raise ValueError(f"{path} is outside its permitted range")
+            lo, hi = schema.get("minimum", "-inf"), schema.get("maximum", "inf")
+            raise ValueError(f"{path}={value} is outside its permitted range [{lo}, {hi}]")
 
 
 def check_model(model: dict, evidence_ids: set[str]) -> None:
@@ -165,7 +166,7 @@ def check_model(model: dict, evidence_ids: set[str]) -> None:
         visit(key)
     for entry in model["relations"] + model["evaluation_criteria"]:
         if set(entry["evidence_ids"]) - evidence_ids:
-            raise ValueError("Task model cites unavailable evidence")
+            raise ValueError("Task model cites unavailable evidence: " + str(sorted(set(entry["evidence_ids"]) - evidence_ids))[:180])
     if not model["goal"].strip():
         raise ValueError("Task model goal must not be empty")
 
@@ -192,6 +193,16 @@ def parse(raw: str, schema: dict, evidence_ids: set[str], tools: dict | None = N
                        parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON value")))
     json.dumps(value, allow_nan=False)
     value = canonical_tool_metadata(value)
+    # The union of request schemas would otherwise hide the exact bad field.
+    if isinstance(value, dict) and isinstance(value.get("verification_requests"), list):
+        for index, request in enumerate(value["verification_requests"]):
+            if not isinstance(request, dict) or not isinstance(request.get("name"), str):
+                continue
+            name = request["name"]
+            if name not in (tools or {}):
+                raise ValueError(f"Tool {name[:80]} unavailable. Allowed: {', '.join(tools or {}) or 'none'}")
+            validate(request.get("arguments"), tools[name]["arguments"],
+                     f"verification_requests[{index}].{name}.arguments")
     validate(value, schema)
     if schema is MODEL_SCHEMA:
         check_model(value, evidence_ids)
@@ -200,11 +211,7 @@ def parse(raw: str, schema: dict, evidence_ids: set[str], tools: dict | None = N
             raise ValueError("Diagnosis must not be empty")
         for hypothesis in value["hypotheses"]:
             if set(hypothesis["evidence_ids"]) - evidence_ids:
-                raise ValueError("Hypothesis cites unavailable evidence")
+                raise ValueError("Hypothesis cites unavailable evidence: " + str(sorted(set(hypothesis["evidence_ids"]) - evidence_ids))[:180])
         if value["model_revision"] is not None:
             check_model(value["model_revision"], evidence_ids)
-        for request in value["verification_requests"]:
-            if request["name"] not in (tools or {}):
-                raise ValueError("Requested tool is not available")
-            validate(request["arguments"], tools[request["name"]]["arguments"], "tool.arguments")
     return value

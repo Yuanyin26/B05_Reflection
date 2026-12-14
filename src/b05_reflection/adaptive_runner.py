@@ -18,13 +18,17 @@ from .baseline import build_baseline
 from .llm import ChatClient
 from .matrix_input import MatrixInput
 from .memory.experience import ExperienceMemory
+from .memory.reflections import GraphSession
+from .scenarios.rematch import prepare as prepare_beacon
+from .scenarios.validate import validate_scene
 from .reflection.adaptive import AdaptiveReflectionController
 from .reflection.adaptive.agent import AGENT_SYSTEM
 from .reflection.adaptive.evaluation import TaskEvaluator
 from .reflection.adaptive.protocol import MODEL_SCHEMA, decision_schema
+from .reflection.adaptive.prompt import assignment_view
 from .reflection.adaptive.tools import Toolbox
 from .reflection.contracts import ReflectionInput
-from .reflection.budget import Budget
+from .reflection.budget import Budget, TokenLedger
 from .io import write_json, unique_object
 from .scheduling import improve_assignment, score_assignment, validate_problem
 
@@ -33,6 +37,8 @@ def load_task(document: dict):
     if not isinstance(document, dict):
         raise ValueError("Task input must be a JSON object")
     kind = document.get("task_type")
+    if kind is None and document.get("scenario_set_id") == "public-beacon-command":
+        return prepare_beacon(validate_scene(document))
     if set(document) == {"P", "v"} or kind == "scheduling":
         if kind is not None and set(document) - {"task_type", "problem", "initial_solution", "constraints", "evaluation_config"}:
             raise ValueError("Unsupported scheduling input fields")
@@ -42,7 +48,7 @@ def load_task(document: dict):
         initial = document.get("initial_solution")
         return SchedulingTaskAdapter(), task, initial, document.get("constraints", {}), document.get("evaluation_config", {})
     if kind != "expression_repair":
-        raise ValueError("Adaptive input requires P/v, scheduling, or expression_repair")
+        raise ValueError("Adaptive input requires P/v, scheduling, a public beacon scene, or expression_repair")
     if set(document) - {"task_type", "instruction", "variables", "tests", "holdout_tests", "initial_solution", "id"}:
         raise ValueError("Unsupported expression input fields")
     variables = document.get("variables")
@@ -91,6 +97,7 @@ def render_report(report: dict, destination: Path) -> None:
                     ("反思、工具验证与候选采纳", result.get("reflection_history")),
                     ("独立环境评价记录", result.get("evaluation_history")),
                     ("待单独实现的工具能力", result.get("missing_tool_requests")),
+                    ("知识图谱检索、证据引用与写回", result.get("knowledge_graph")),
                     ("经验读取与写入", {"retrieved": result.get("memory_retrieved"), "written": result.get("memory_written")}),
                     ("完整运行结果", result)]
         details.append(f'<section id="case-{index}"><h2>{label}</h2>' + "".join(f'<details><summary>{title}</summary>{block(value)}</details>' for title, value in sections) + "</section>")
@@ -111,7 +118,7 @@ def render_report(report: dict, destination: Path) -> None:
     destination.write_text(content, encoding="utf-8")
 
 
-def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_file=None,
+def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_file=None, graph_db=None, no_graph=False,
                  initial_solution_root=None, external_knowledge=None, numeric_control=False):
     batch_started = time.perf_counter()
     if numeric_control and not reflection:
@@ -135,6 +142,15 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
     if not dry_run and reflection:
         client.validate_configuration()
     settings = config.reflection if reflection else replace(config.reflection, max_rounds=0)
+    enabled = bool(settings.max_rounds and not no_graph and (graph_db or settings.knowledge_graph))
+    settings = replace(settings, knowledge_graph=enabled)
+    if enabled:
+        graph_db = Path(graph_db or config.out_dir / "knowledge.sqlite3").resolve()
+        if (graph_db.is_relative_to(config.data_root) or graph_db == memory_file.resolve()
+                or (initial_solution_root and graph_db.is_relative_to(initial_solution_root))
+                or graph_db.suffix.lower() in {".json", ".html"}):
+            raise ValueError("Graph database must be separate from inputs, memory and result files")
+    batch_tokens = TokenLedger(settings.max_batch_tokens)
     if not dry_run:
         write_json(config.out_dir / "run_manifest.json",
                    {"planned_cases": [path.relative_to(config.data_root).as_posix() for path in files]}, config.out_dir)
@@ -168,10 +184,13 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
                     raise ValueError("Invalid initial solution: " + "; ".join(violations))
             case.update({"input": document, "input_sha256": hashlib.sha256(raw).hexdigest(), "adapter": adapter.namespace})
             if dry_run:
-                preview_request = ReflectionInput(task, constraints, initial, evaluation_config=evaluation_config)
+                preview_request = ReflectionInput(task, constraints, initial, evaluation_config=evaluation_config,
+                                                  graph=GraphSession(graph_db, adapter.namespace, task) if enabled else None)
                 preview_budget = Budget(settings)
                 catalog = Toolbox(adapter, TaskEvaluator(adapter, preview_request, preview_budget), preview_request, preview_budget).catalog
-                case.update({"status": "prepared", "preview": {"system": AGENT_SYSTEM, "task": adapter.describe(task),
+                preview = {"task": adapter.describe(task), "baseline_solution": initial}
+                assignment_view(preview)
+                case.update({"status": "prepared", "preview": {"system": AGENT_SYSTEM, **preview,
                                                                  "analysis_schema": MODEL_SCHEMA,
                                                                  "initial_source": "provided_initial" if initial is not None else "agent_commit_required",
                                                                  "agent_tools": catalog,
@@ -193,8 +212,11 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
                         write_json(config.out_dir / "reflection" / relative, initial, config.out_dir)
                         if isinstance(adapter, SchedulingTaskAdapter):
                             write_json(config.out_dir / "rethink" / relative, initial, config.out_dir)
+                budget = Budget(settings, started=case_started, batch_tokens=batch_tokens,
+                                output_limit=config.baseline.max_tokens, send_schema=config.model.use_json_schema)
                 request = ReflectionInput(task, constraints, initial, evaluation_config=evaluation_config,
-                                          external_knowledge=external_knowledge or [], budget=Budget(settings, started=case_started),
+                                          graph=GraphSession(graph_db, adapter.namespace, task) if enabled else None,
+                                          external_knowledge=external_knowledge or [], budget=budget,
                                           baseline_reference=baseline_info)
 
                 def complete(stage, number, messages, schema, timeout):
@@ -234,6 +256,9 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
         result = case.get("result", {})
         print(f"[{case['status']}] {relative.as_posix()}: {result.get('initial_score')} -> {result.get('final_score')}; {result.get('execution_statistics', {}).get('llm_calls', 0)} LLM calls", flush=True)
     summary = {"cases": len(cases), "succeeded": sum(c["status"] == "succeeded" for c in cases),
+               "tokens": batch_tokens.snapshot(),
+               "graph_citations": sum(len(c.get("result", {}).get("knowledge_graph", {}).get("cited", [])) for c in cases),
+               "graph_errors": sum(len(c.get("result", {}).get("knowledge_graph", {}).get("errors", [])) for c in cases),
                "partial": sum(c["status"] == "partial" for c in cases), "failed": sum(c["status"] == "failed" for c in cases),
                "prepared": sum(c["status"] == "prepared" for c in cases), "adapters": sorted({c["adapter"] for c in cases if "adapter" in c}),
                "llm_calls": sum(c.get("result", {}).get("execution_statistics", {}).get("llm_calls", 0) for c in cases),
@@ -241,7 +266,7 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
                "scope": "A cross-task integration experiment, not a statistically established generalization claim. Scores from different adapters are not averaged."}
     report = {"kind": "adaptive_experiment", "version": __version__, "requested_model": config.model.model or None,
               "settings": asdict(settings), "reflection_enabled": reflection, "decision_agent": "observe_query_commit.v1",
-              "memory_file": str(memory_file), "summary": summary, "cases": cases,
+              "memory_file": str(memory_file), "graph_db": str(graph_db) if enabled else None, "summary": summary, "cases": cases,
               "elapsed_seconds_before_report_render": time.perf_counter() - batch_started}
     write_json(config.out_dir / "adaptive_report.json", report, config.out_dir)
     render_report(report, config.out_dir / "report.html")

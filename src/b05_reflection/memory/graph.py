@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS edges (
     PRIMARY KEY (source, relation, target)
 );
 CREATE INDEX IF NOT EXISTS nodes_by_kind ON nodes(kind, lookup_key);
+CREATE INDEX IF NOT EXISTS edges_by_target ON edges(target, relation);
 """
 
 

@@ -1,5 +1,7 @@
 # 实验
 
+[反思对照实验](reflection_abc/README.md)比较独立采样、最近反馈与完整反思。[2026-12-14 报告](../docs/reports/abc-20261214/README.md)收录逐题成绩、覆盖情况、计算量和 Token 分析。
+
 ```bash
 python -B -X utf8 experiments/run_actions_stress.py --out-dir outputs/new-run
 python -B -X utf8 scripts/analyze_actions_stress.py outputs/new-run
