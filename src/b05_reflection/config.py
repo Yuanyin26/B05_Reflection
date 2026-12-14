@@ -169,6 +169,9 @@ class ReflectionConfig:
     active_verification: bool = True
     global_replanning: bool = True
     target_score: float | None = None
+    max_case_tokens: int | None = None
+    max_batch_tokens: int | None = None
+    knowledge_graph: bool = False
 
     @classmethod
     def from_settings(cls, settings: Mapping) -> ReflectionConfig:
@@ -186,7 +189,11 @@ class ReflectionConfig:
             raise ValueError("Reflection candidates_per_round must be <= 8")
         if result.max_decision_steps > 8:
             raise ValueError("Reflection max_decision_steps must be <= 8")
-        for name in ("active_verification", "global_replanning"):
+        for name in ("max_case_tokens", "max_batch_tokens"):
+            limit = getattr(result, name)
+            if limit is not None and (type(limit) is not int or limit < 1):
+                raise ValueError(f"Reflection {name} must be a positive integer")
+        for name in ("active_verification", "global_replanning", "knowledge_graph"):
             if type(getattr(result, name)) is not bool:
                 raise ValueError(f"Reflection {name} must be a boolean")
         value = result.target_score

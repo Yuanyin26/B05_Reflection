@@ -66,6 +66,12 @@ def independent_upper(document, certificate):
 
 
 def independent_score(document, solution, *, holdout=False):
+    if document.get("scenario_set_id") == "public-beacon-command":
+        if __package__:
+            from .verify_beacon import checker
+        else:
+            from verify_beacon import checker
+        return checker(document, solve=False)(solution)
     if "P" in document or document.get("task_type") == "scheduling":
         problem = document.get("problem", document)
         matrix, values = problem["P"], problem["v"]
@@ -202,6 +208,52 @@ def verify_agent_commits(result):
 
 
 
+def verify_runtime_evidence(result):
+    """Cross-check the trace of new graph-enabled and token-limited submissions."""
+    graph = result.get("knowledge_graph", {})
+    if graph.get("enabled"):
+        if graph["namespace"] != result["adapter"]:
+            raise ValueError("Knowledge namespace does not match task")
+        records = {item["id"]: item for item in graph["evidence"]}
+        if any(not item["sources"] for item in records.values()):
+            raise ValueError("Missing graph source")
+        if {key for q in graph["queries"] for key in q["ids"]} != set(records):
+            raise ValueError("Graph query and evidence records differ")
+        used = set()
+        for call in result["model_calls"]:
+            payload = json.loads(call["messages"][-1]["content"])
+            if "protocol_error" in call or call["status"] != "succeeded":
+                continue
+            answer = json.loads(call["response_text"])
+            model = answer if "goal" in answer else answer.get("model_revision") or {}
+            for h in model.get("relations", []) + model.get("evaluation_criteria", []) + answer.get("hypotheses", []):
+                for key in h["evidence_ids"]:
+                    if key.startswith("graph:"):
+                        if key not in records or key not in payload["available_evidence_ids"]:
+                            raise ValueError("Unknown graph citation")
+                        used.add(key)
+        if sorted(used) != graph["cited"]:
+            raise ValueError("Graph citations differ from model responses")
+    budget = result["execution_statistics"]["budget"].get("case_tokens")
+    if budget is not None:
+        known = unknown = unreported = 0
+        for call in result["model_calls"]:
+            reserve = call["token_reserve"]
+            if budget["limit"] is not None and known + unreported + reserve > budget["limit"]:
+                raise ValueError("Call admitted above case token budget")
+            usage = call.get("usage", {})
+            total = usage.get("total_tokens")
+            if total is None and all(type(usage.get(k)) is int for k in ("prompt_tokens", "completion_tokens")):
+                total = usage["prompt_tokens"] + usage["completion_tokens"]
+            if type(total) is int and total > 0:
+                known += total
+            else:
+                unknown += 1
+                unreported += reserve
+        if (known, unknown, unreported) != (budget["known"], budget["unknown_calls"], budget["unreported_reserve"]):
+            raise ValueError("Incorrect token ledger")
+
+
 def case_name(value):
     if (not isinstance(value, str) or not value or "\\" in value or ":" in value
             or PurePosixPath(value).is_absolute() or ".." in PurePosixPath(value).parts
@@ -260,6 +312,7 @@ def verify(root: Path, source: Path | None = None, *, expected_cases=None):
                 if directory is not None and not (directory / name).resolve().is_relative_to(directory.resolve()):
                     raise ValueError("Case path resolves outside its input/output directory")
             result = case["result"]
+            verify_runtime_evidence(result)
             if report.get("decision_agent") == "observe_query_commit.v1":
                 verify_agent_commits(result)
             raw = (root / "inputs" / case["file"]).read_bytes()

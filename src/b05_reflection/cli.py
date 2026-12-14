@@ -22,6 +22,9 @@ def parser():
     result.add_argument("--initial-solution-root", type=Path)
     result.add_argument("--knowledge-file", type=Path)
     result.add_argument("--memory-file", type=Path)
+    graph = result.add_mutually_exclusive_group()
+    graph.add_argument("--graph-db", type=Path, help="Use a persistent SQLite replay and reflection graph")
+    graph.add_argument("--no-graph", action="store_true", help="Disable graph access for this run")
     result.add_argument("--numeric-control", action="store_true", help="Offline descriptive control, separate from model tools")
     result.add_argument("--test", action="store_true", help="Accept the official evaluation flag")
     checks = result.add_mutually_exclusive_group()
@@ -57,6 +60,7 @@ def main(argv=None):
         knowledge = None if args.knowledge_file is None else json.loads(
             args.knowledge_file.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_object)
         return run_adaptive(config, reflection=args.mode == "reflection", dry_run=args.dry_run,
+                            graph_db=args.graph_db, no_graph=args.no_graph,
                             memory_file=args.memory_file, initial_solution_root=args.initial_solution_root,
                             external_knowledge=knowledge, numeric_control=args.numeric_control)
     except (ValueError, OSError) as exc:

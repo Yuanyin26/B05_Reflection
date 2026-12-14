@@ -29,7 +29,7 @@ def _reject_constant(value: str) -> None:
     raise ValueError(f"{value} is not a valid JSON value")
 
 
-def _validate_scene(document: object) -> dict[str, Any]:
+def validate_scene(document: object) -> dict[str, Any]:
     scene = _require_object(document, "scene")
     version = scene.get("schema_version")
     if type(version) is not int or version != 1:
@@ -83,6 +83,6 @@ def load_scene(path: str | Path) -> dict[str, Any]:
     try:
         with source.open(encoding="utf-8-sig") as handle:
             document = json.load(handle, parse_constant=_reject_constant)
-        return _validate_scene(document)
+        return validate_scene(document)
     except ValueError as error:
         raise ValueError(f"{source}: {error}") from error

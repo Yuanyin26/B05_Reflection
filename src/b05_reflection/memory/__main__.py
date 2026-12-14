@@ -10,6 +10,7 @@ from pathlib import Path
 from .conflicts import CONFLICT_STATUSES, REVIEW_VERDICTS, query_conflicts, review_conflict
 from .graph import query_rounds
 from .ingest import ingest_replay
+from .reflections import COMPONENTS, query_lessons
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -18,6 +19,10 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     ingest = commands.add_parser("ingest", help="Extract and import one simulation replay JSON")
     ingest.add_argument("replay", type=Path)
+    lessons = commands.add_parser("lessons", help="Inspect reflection observations and evidence pointers")
+    lessons.add_argument("--namespace", default="pv_assignment.v1")
+    lessons.add_argument("--focus", choices=["all", *COMPONENTS], default="all")
+    lessons.add_argument("--limit", type=int, default=10)
     query = commands.add_parser("query", help="Find matching rounds and their evidence")
     query.add_argument("--scenario", help="Exact scenario ID")
     query.add_argument("--match", type=int, help="One-based match number in the scenario")
@@ -39,6 +44,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "ingest":
             result = ingest_replay(args.replay, args.db)
+        elif args.command == "lessons":
+            records = query_lessons(args.db, args.namespace, focus=args.focus, limit=args.limit)
+            result = {"count": len(records), "lessons": records}
         elif args.command == "query":
             rounds = query_rounds(
                 args.db, scenario=args.scenario, match_index=args.match, step=args.round,

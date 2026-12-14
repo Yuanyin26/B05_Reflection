@@ -74,7 +74,9 @@ def audit_tool(tool, base, document, registry, normalized, ops, read_cells):
     observations = returned.get("observations", {})
     candidates = []
     executed = None
-    if name == "read_data":
+    if name == "query_knowledge":
+        assert isinstance(observations["records"], list) and not returned.get("candidates")
+    elif name == "read_data":
         expected = {"P": {str(i): {str(j): document["P"][i - 1][j - 1] for j in args["target_ids"]} for i in args["resource_ids"]},
                     "v": {str(j): document["v"][j - 1] for j in args["target_ids"]}}
         assert observations["input_data"] == expected
@@ -196,7 +198,13 @@ def main(output):
             assert set(memory["observations"]) == remembered and len(memory["decisions"]) == notes
             if normalized:
                 assert "target_expected_values" not in payload["evaluation"]["metrics"]
-                assert payload["baseline_reference"] == result["baseline_reference"]
+                if call.get("budget_final"):
+                    assert not payload["tools"] and payload["final_step"]
+                    for shown, raw in zip(payload["baseline_reference"]["greedy_candidates"],
+                                          result["baseline_reference"]["greedy_candidates"], strict=True):
+                        assert all(shown[k] == raw[k] for k in ("order", "score", "objective_value"))
+                else:
+                    assert payload["baseline_reference"] == result["baseline_reference"]
                 assert len(payload["baseline_reference"]["greedy_candidates"]) == 3
                 assert "weights" not in payload["task"]["quality_reference"]
                 for past in payload["history"]:

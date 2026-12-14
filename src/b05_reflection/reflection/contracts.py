@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .budget import Budget
+from ..memory.reflections import GraphSession
 
 
 @dataclass
@@ -18,3 +19,4 @@ class ReflectionInput:
     external_knowledge: list[dict] = field(default_factory=list)
     budget: Budget | None = None
     baseline_reference: dict = field(default_factory=dict)
+    graph: GraphSession | None = None

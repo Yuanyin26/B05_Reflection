@@ -33,12 +33,16 @@ class AdaptiveReflectionController:
         active_phase = "baseline"
         baseline_reference = {}
         interrupted = False
+        graph = request.graph if self.settings.max_rounds else None
+        graph_context = []
 
         def evidence_ids():
             result = {"task:specification"} | {item["id"] for item in evaluator.history}
             result |= {item["id"] for item in toolbox.history if item["status"] == "succeeded"}
             if active_phase == "reflection":
                 result |= {"memory:" + item["id"] for item in retrieved}
+                if graph:
+                    result.update(graph.visible)
             if request.environment_feedback is not None:
                 result.add("feedback:external")
             return result
@@ -72,6 +76,7 @@ class AdaptiveReflectionController:
                              "error": item.get("error")}
                             for item in rounds if "after_solution" in item],
                 "retrieved_experiences": copy.deepcopy(retrieved) if phase == "reflection" else [],
+                "graph_evidence": graph_context if phase == "reflection" else [],
                 "external_knowledge": copy.deepcopy(request.external_knowledge),
                 "external_feedback": copy.deepcopy(request.environment_feedback),
                 "failure_count": failure_count,
@@ -96,7 +101,8 @@ class AdaptiveReflectionController:
             if hasattr(self.adapter, "upper_certificate"):
                 certificate = self.adapter.upper_certificate(request.task)
             budget.check_time()
-            retrieved = self.memory.retrieve(self.adapter.namespace)
+            if graph is None:
+                retrieved = self.memory.retrieve(self.adapter.namespace)
             if request.initial_solution is not None:
                 initial_evaluation = evaluator.evaluate(request.initial_solution)
                 best_evaluation = copy.deepcopy(initial_evaluation)
@@ -106,8 +112,10 @@ class AdaptiveReflectionController:
                 agent.register(initial, "provided_initial")
                 if self.settings.max_rounds:
                     active_phase = "reflection"
+                    if graph:
+                        graph_context = graph.query(automatic=True)
                     set_model(agent.ask("task_analysis", 0,
-                                        {**context("reflection"), "instruction": "先理解并解构完整任务，比较基线参考中每种策略的规则、资源顺序、完整分配及最终基线。拆解应说明依赖、替代与共享关系，分别分析资源加入的增量与撤出的减量；提出待验证的组合假设。保持给定目标与评分定义，尚未验证的推断保留为不确定性。只输出任务模型，不执行修改。"},
+                                        {**context("reflection"), "instruction": "按任务类型拆解目标、依赖和约束。比较现有参考方案及基线。指派任务分析加入与撤出的边际效应、替代与共享关系。使用图谱经验时注明来源并检验条件。只输出任务模型，尚未验证的解释保留为假设。"},
                                         MODEL_SCHEMA), "provided_initial_analysis", 0)
             else:
                 solution, _, event = agent.decide("baseline", 0, None, lambda: context("baseline"), set_model, settings=self.settings)
@@ -117,6 +125,8 @@ class AdaptiveReflectionController:
                 event["validation"] = {"accepted": True, "reason": "valid_agent_initial_commit",
                                        "evaluation_id": initial_evaluation["id"]}
                 agent.register(initial, "baseline_commit")
+                if graph:
+                    graph_context = graph.query(automatic=True)
             baseline_seconds = time.perf_counter() - started
             active_phase = "reflection"
             if on_best is not None and request.initial_solution is None:
@@ -132,10 +142,11 @@ class AdaptiveReflectionController:
                 try:
                     solution, plan, event = agent.decide("reflection", number, best, lambda: context("reflection"), set_model, settings=self.settings)
                     record.update({"plan": plan, "decision_event": event, "tools": copy.deepcopy(toolbox.history[first_tool:])})
+                    budget_final = agent.calls[-1]["budget_final"]
                     if solution is None:
                         remaining = budget.snapshot()["remaining"]
                         unresolved = best_evaluation["metrics"].get("gap_fraction_upper", 0) > 1e-9
-                        continue_reflection = (unresolved and number < self.settings.max_rounds and
+                        continue_reflection = (unresolved and not budget_final and number < self.settings.max_rounds and
                                                remaining["llm"] >= 2 and remaining["tool"] > 0)
                         record["reason"] = "continue_unresolved_gap" if continue_reflection else "agent_stop"
                         termination = "max_rounds" if continue_reflection else "model_stop"
@@ -169,6 +180,9 @@ class AdaptiveReflectionController:
                                 writes.append(self.memory.remember(self.adapter.namespace, task_id, lesson, outcome, evidence))
                             except OSError:
                                 errors.append("Experience persistence failed")
+                    if budget_final:
+                        termination = "token_budget_final_decision"
+                        break
                     if solution is None and not continue_reflection:
                         break
                     if failure_count >= self.settings.max_no_progress:
@@ -189,6 +203,8 @@ class AdaptiveReflectionController:
             if not isinstance(exc, BudgetExhausted):
                 errors.append(str(exc))
 
+        if graph:
+            graph.finish(task_id, rounds, versions, agent.notes)
         calls = agent.calls
         if best_evaluation is not None and self.settings.target_score is not None and self.adapter.target_reached(request.task, best_evaluation, self.settings.target_score):
             termination = "target_score"
@@ -232,6 +248,7 @@ class AdaptiveReflectionController:
             "missing_tool_requests": [{"tool_id": t["id"], **copy.deepcopy(t["request"]["arguments"])} for t in toolbox.history
                                       if t["status"] == "succeeded" and t["request"]["name"] == "report_missing_tool"],
             "memory_retrieved": retrieved, "memory_written": writes, "errors": errors, "termination_reason": termination,
+            "knowledge_graph": graph.log if graph else {"enabled": False},
             "decision_audit": {"explicit_model_commits": sum(e["committed"] for e in agent.history),
                                "accepted_reflection_commits": sum(r["accepted"] for r in rounds),
                                "automatic_solver_fallback": False, "unselected_probes_auto_accepted": False,

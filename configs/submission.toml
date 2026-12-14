@@ -14,3 +14,6 @@ max_environment_calls = 36
 time_budget_seconds = 180.0
 max_no_progress = 3
 max_verifications_per_round = 2
+max_case_tokens = 120000
+max_batch_tokens = 1200000
+knowledge_graph = true

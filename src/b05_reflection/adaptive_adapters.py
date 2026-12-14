@@ -94,7 +94,7 @@ class SchedulingTaskAdapter(SchedulingAdapter):
         n, m = task.shape
         return {
             "read_data": {
-                "description": "Read the specified P cells, target values and base assignments. IDs start at 1. Empty target_ids reads assignments only. Input data is retained in known_facts across all steps and rounds. No ranking or recommendations.",
+                "description": "Read P cells, values and base assignments by 1-based IDs. At most 256 pairs. Empty target_ids reads assignments only. Data retained in known_facts.",
                 "persistent_fields": ["input_data"],
                 "arguments": obj({"resource_ids": array({"type": "integer", "minimum": 1, "maximum": n}, n),
                                   "target_ids": array({"type": "integer", "minimum": 1, "maximum": m}, m)})},
@@ -116,6 +116,8 @@ class SchedulingTaskAdapter(SchedulingAdapter):
             resources, targets = arguments["resource_ids"], arguments["target_ids"]
             self._ids(resources, len(task.P), len(task.P))
             self._ids(targets, len(task.v), len(task.v))
+            if len(resources) * len(targets) > 256:
+                raise ValueError(f"Requested {len(resources)} x {len(targets)} cells. Select a smaller rectangle of at most 256 pairs.")
             return {"observations": {
                 "input_data": {"v": {str(j): task.v[j - 1] for j in targets},
                                "P": {str(i): {str(j): task.P[i - 1][j - 1] for j in targets} for i in resources}},
@@ -125,7 +127,8 @@ class SchedulingTaskAdapter(SchedulingAdapter):
             self._ids(resources, len(task.P), len(task.P))
             self._ids(targets, len(task.v), len(task.v))
             if len(resources) * len(targets) > 256:
-                raise ValueError("Measure at most 256 explicitly selected resource/target pairs per request; split the query without truncating data")
+                raise ValueError(f"Requested {len(resources)} x {len(targets)} = {len(resources)*len(targets)} pairs. "
+                                 "Limit 256. Choose a smaller subset, e.g. at most 8 resources and 8 targets. Nothing executed.")
             if solution is None or self.check_constraints(task, solution, {}):
                 raise ValueError("Marginal measurement requires a valid complete base")
             failures = [Fraction(1) for _ in task.v]
