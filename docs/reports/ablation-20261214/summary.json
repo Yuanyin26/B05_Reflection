@@ -1,0 +1,4159 @@
+{
+  "all": {
+    "n": 37,
+    "complete": 21,
+    "improved": {
+      "base": 0,
+      "first": 9,
+      "B": 9,
+      "E": 4,
+      "C": 8,
+      "D": 9
+    },
+    "B": {
+      "known_tokens": 1739083,
+      "unknown": 0,
+      "tokens_in": 1687121,
+      "tokens_out": 51962,
+      "unreported_reserve": 0,
+      "calls": 210,
+      "tools": 278,
+      "tool_errors": 6,
+      "protocol_errors": 4,
+      "new": 99,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 24,
+      "seconds": 24.935139137837773,
+      "median_seconds": 17.436942000000272,
+      "no_trials": 2,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 12,
+        "max_rounds": 24,
+        "response.requests has an invalid number of items": 1
+      },
+      "first_round": 9,
+      "later_gain": 1
+    },
+    "E": {
+      "known_tokens": 1221498,
+      "unknown": 0,
+      "tokens_in": 1144482,
+      "tokens_out": 77016,
+      "unreported_reserve": 0,
+      "calls": 135,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 4,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 37,
+      "seconds": 29.802963918918902,
+      "median_seconds": 29.726424999999836,
+      "no_trials": 33,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 37
+      },
+      "first_round": 4,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 2229581,
+      "unknown": 0,
+      "tokens_in": 2087135,
+      "tokens_out": 142446,
+      "unreported_reserve": 0,
+      "calls": 198,
+      "tools": 120,
+      "tool_errors": 8,
+      "protocol_errors": 6,
+      "new": 53,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 28,
+      "seconds": 61.76455527027018,
+      "median_seconds": 58.683242599999176,
+      "no_trials": 11,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 8,
+        "token_budget_final_decision": 6,
+        "model_stop": 22,
+        "reflection_error": 1
+      },
+      "first_round": 7,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 2241288,
+      "unknown": 0,
+      "tokens_in": 2102463,
+      "tokens_out": 138825,
+      "unreported_reserve": 0,
+      "calls": 196,
+      "tools": 109,
+      "tool_errors": 8,
+      "protocol_errors": 8,
+      "new": 45,
+      "graph_queries": 7,
+      "graph_citations": 68,
+      "graph_errors": 0,
+      "ok": 28,
+      "seconds": 56.40223080810813,
+      "median_seconds": 55.6550799000006,
+      "no_trials": 14,
+      "with_evidence": 34,
+      "cited": 33,
+      "active": 4,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 7,
+        "case_token_budget": 8,
+        "model_stop": 21,
+        "reflection_error": 1
+      },
+      "first_round": 7,
+      "later_gain": 2
+    }
+  },
+  "pv": {
+    "n": 28,
+    "complete": 13,
+    "improved": {
+      "base": 0,
+      "fixed": 10,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 2
+    },
+    "mean": {
+      "base": 0.9667668184998579,
+      "fixed": 0.9679924222173697,
+      "first": 0.9692427025359875,
+      "B": 0.9692427025359875,
+      "E": 0.9667668184998579,
+      "C": 0.9692427025359875,
+      "D": 0.9698530025752229
+    },
+    "greedy": {
+      "regret_desc": 0.909231205667659,
+      "strength_desc": 0.9191075882409832,
+      "input": 0.8807969645546263,
+      "best": 0.9346831546939335
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 2,
+        "ties": 25,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0006103000392353968
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 27,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0024758840361296503
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 28,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 2,
+        "ties": 25,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0006103000392353968
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 28,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 7.93016446160826e-18
+      },
+      "D-first": {
+        "wins": 2,
+        "ties": 25,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0006103000392354048
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 17,
+        "losses": 10,
+        "sign_p": 0.01171875,
+        "mean_difference": 0.0012502803186177833
+      },
+      "D-fixed": {
+        "wins": 2,
+        "ties": 16,
+        "losses": 10,
+        "sign_p": 0.03857421875,
+        "mean_difference": 0.0018605803578531802
+      }
+    },
+    "B": {
+      "known_tokens": 1519228,
+      "unknown": 0,
+      "tokens_in": 1476598,
+      "tokens_out": 42630,
+      "unreported_reserve": 0,
+      "calls": 156,
+      "tools": 203,
+      "tool_errors": 6,
+      "protocol_errors": 2,
+      "new": 79,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 16,
+      "seconds": 26.99814893571423,
+      "median_seconds": 17.279947300000458,
+      "no_trials": 2,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 12,
+        "max_rounds": 16
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 1127377,
+      "unknown": 0,
+      "tokens_in": 1061936,
+      "tokens_out": 65441,
+      "unreported_reserve": 0,
+      "calls": 113,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 28,
+      "seconds": 33.880522460714374,
+      "median_seconds": 33.38271220000024,
+      "no_trials": 28,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 28
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 2021136,
+      "unknown": 0,
+      "tokens_in": 1896733,
+      "tokens_out": 124403,
+      "unreported_reserve": 0,
+      "calls": 163,
+      "tools": 111,
+      "tool_errors": 8,
+      "protocol_errors": 5,
+      "new": 45,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 19,
+      "seconds": 71.67303096428564,
+      "median_seconds": 69.32163304999995,
+      "no_trials": 10,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 8,
+        "token_budget_final_decision": 6,
+        "model_stop": 13,
+        "reflection_error": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 1955903,
+      "unknown": 0,
+      "tokens_in": 1842221,
+      "tokens_out": 113682,
+      "unreported_reserve": 0,
+      "calls": 157,
+      "tools": 90,
+      "tool_errors": 8,
+      "protocol_errors": 6,
+      "new": 33,
+      "graph_queries": 1,
+      "graph_citations": 51,
+      "graph_errors": 0,
+      "ok": 19,
+      "seconds": 62.295334314285746,
+      "median_seconds": 58.947905399999854,
+      "no_trials": 13,
+      "with_evidence": 26,
+      "cited": 26,
+      "active": 1,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 6,
+        "case_token_budget": 8,
+        "model_stop": 13,
+        "reflection_error": 1
+      },
+      "first_round": 1,
+      "later_gain": 1
+    }
+  },
+  "official": {
+    "n": 10,
+    "complete": 0,
+    "improved": {
+      "base": 0,
+      "fixed": 10,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 0
+    },
+    "mean": {
+      "base": 0.9869094230309572,
+      "fixed": 0.9903411134399904,
+      "first": 0.9869094230309572,
+      "B": 0.9869094230309572,
+      "E": 0.9869094230309572,
+      "C": 0.9869094230309572,
+      "D": 0.9869094230309572
+    },
+    "greedy": {
+      "regret_desc": 0.9623495971648107,
+      "strength_desc": 0.9461324463479339,
+      "input": 0.9098121905567235,
+      "best": 0.9636596417442344
+    },
+    "local_effect": {
+      "base": 34.6396858948035,
+      "fixed": 34.75701773719493,
+      "first": 34.6396858948035,
+      "B": 34.6396858948035,
+      "E": 34.6396858948035,
+      "C": 34.6396858948035,
+      "D": 34.6396858948035
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-E": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-first": {
+        "wins": 0,
+        "ties": 10,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-fixed": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 10,
+        "sign_p": 0.001953125,
+        "mean_difference": -0.003431690409033239
+      },
+      "D-fixed": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 10,
+        "sign_p": 0.001953125,
+        "mean_difference": -0.003431690409033239
+      }
+    },
+    "B": {
+      "known_tokens": 834270,
+      "unknown": 0,
+      "tokens_in": 806994,
+      "tokens_out": 27276,
+      "unreported_reserve": 0,
+      "calls": 46,
+      "tools": 45,
+      "tool_errors": 5,
+      "protocol_errors": 2,
+      "new": 14,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 0,
+      "seconds": 45.599457579999765,
+      "median_seconds": 33.77003874999946,
+      "no_trials": 2,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 10
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 642208,
+      "unknown": 0,
+      "tokens_in": 619136,
+      "tokens_out": 23072,
+      "unreported_reserve": 0,
+      "calls": 41,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 10,
+      "seconds": 34.06518335999999,
+      "median_seconds": 34.49876184999994,
+      "no_trials": 10,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 10
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 817139,
+      "unknown": 0,
+      "tokens_in": 782217,
+      "tokens_out": 34922,
+      "unreported_reserve": 0,
+      "calls": 42,
+      "tools": 32,
+      "tool_errors": 8,
+      "protocol_errors": 3,
+      "new": 2,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 4,
+      "seconds": 55.367985489999775,
+      "median_seconds": 54.93074724999951,
+      "no_trials": 9,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 6,
+        "token_budget_final_decision": 4
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 826200,
+      "unknown": 0,
+      "tokens_in": 790604,
+      "tokens_out": 35596,
+      "unreported_reserve": 0,
+      "calls": 44,
+      "tools": 28,
+      "tool_errors": 6,
+      "protocol_errors": 2,
+      "new": 1,
+      "graph_queries": 1,
+      "graph_citations": 17,
+      "graph_errors": 0,
+      "ok": 3,
+      "seconds": 53.2955069399999,
+      "median_seconds": 51.35399480000024,
+      "no_trials": 9,
+      "with_evidence": 9,
+      "cited": 9,
+      "active": 1,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 3,
+        "case_token_budget": 7
+      },
+      "first_round": 0,
+      "later_gain": 0
+    }
+  },
+  "synthetic": {
+    "n": 18,
+    "complete": 13,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 2
+    },
+    "mean": {
+      "base": 0.9555764826492472,
+      "fixed": 0.9555764826492472,
+      "first": 0.9594278578165599,
+      "B": 0.9594278578165599,
+      "E": 0.9555764826492472,
+      "C": 0.9594278578165599,
+      "D": 0.9603772134331484
+    },
+    "greedy": {
+      "regret_desc": 0.8797209881692415,
+      "strength_desc": 0.9040937781815661,
+      "input": 0.8646773945534613,
+      "best": 0.9185851063326552
+    },
+    "attained": {
+      "base": 4,
+      "fixed": 4,
+      "first": 4,
+      "B": 4,
+      "E": 4,
+      "C": 4,
+      "D": 5
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 2,
+        "ties": 15,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0009493556165883951
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 17,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0038513751673127897
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 18,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 2,
+        "ties": 15,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0009493556165883951
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 18,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.2335811384723961e-17
+      },
+      "D-first": {
+        "wins": 2,
+        "ties": 15,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0009493556165884073
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 17,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0038513751673127958
+      },
+      "D-fixed": {
+        "wins": 2,
+        "ties": 16,
+        "losses": 0,
+        "sign_p": 0.5,
+        "mean_difference": 0.004800730783901191
+      }
+    },
+    "B": {
+      "known_tokens": 684958,
+      "unknown": 0,
+      "tokens_in": 669604,
+      "tokens_out": 15354,
+      "unreported_reserve": 0,
+      "calls": 110,
+      "tools": 158,
+      "tool_errors": 1,
+      "protocol_errors": 0,
+      "new": 65,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 16,
+      "seconds": 16.664088577777825,
+      "median_seconds": 15.74188980000008,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 16,
+        "case_token_budget": 2
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 485169,
+      "unknown": 0,
+      "tokens_in": 442800,
+      "tokens_out": 42369,
+      "unreported_reserve": 0,
+      "calls": 72,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 18,
+      "seconds": 33.77793307222237,
+      "median_seconds": 32.69447069999978,
+      "no_trials": 18,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 18
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 1203997,
+      "unknown": 0,
+      "tokens_in": 1114516,
+      "tokens_out": 89481,
+      "unreported_reserve": 0,
+      "calls": 121,
+      "tools": 79,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 43,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 15,
+      "seconds": 80.73138956111113,
+      "median_seconds": 87.79544964999968,
+      "no_trials": 1,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 13,
+        "case_token_budget": 2,
+        "token_budget_final_decision": 2,
+        "reflection_error": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 1129703,
+      "unknown": 0,
+      "tokens_in": 1051617,
+      "tokens_out": 78086,
+      "unreported_reserve": 0,
+      "calls": 113,
+      "tools": 62,
+      "tool_errors": 2,
+      "protocol_errors": 4,
+      "new": 32,
+      "graph_queries": 0,
+      "graph_citations": 34,
+      "graph_errors": 0,
+      "ok": 16,
+      "seconds": 67.29523841111121,
+      "median_seconds": 64.07540014999995,
+      "no_trials": 4,
+      "with_evidence": 17,
+      "cited": 17,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 13,
+        "token_budget_final_decision": 3,
+        "case_token_budget": 1,
+        "reflection_error": 1
+      },
+      "first_round": 1,
+      "later_gain": 1
+    }
+  },
+  "attainable": {
+    "n": 14,
+    "complete": 11,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 2
+    },
+    "mean": {
+      "base": 0.9453698959850849,
+      "fixed": 0.9453698959850849,
+      "first": 0.9503216640573442,
+      "B": 0.9503216640573442,
+      "E": 0.9453698959850849,
+      "C": 0.9503216640573442,
+      "D": 0.951542264135815
+    },
+    "greedy": {
+      "regret_desc": 0.9321402357951758,
+      "strength_desc": 0.9242793299912858,
+      "input": 0.9054701520460843,
+      "best": 0.9429110376141147
+    },
+    "attained": {
+      "base": 0,
+      "fixed": 0,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 1
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 2,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0012206000784707935
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.004951768072259301
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 14,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 2,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0012206000784707935
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 14,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.586032892321652e-17
+      },
+      "D-first": {
+        "wins": 2,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0012206000784708096
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.004951768072259309
+      },
+      "D-fixed": {
+        "wins": 2,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 0.5,
+        "mean_difference": 0.006172368150730102
+      }
+    },
+    "B": {
+      "known_tokens": 452432,
+      "unknown": 0,
+      "tokens_in": 440872,
+      "tokens_out": 11560,
+      "unreported_reserve": 0,
+      "calls": 86,
+      "tools": 126,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 54,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 15.918336550000017,
+      "median_seconds": 15.74188980000008,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 14
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 324133,
+      "unknown": 0,
+      "tokens_in": 291191,
+      "tokens_out": 32942,
+      "unreported_reserve": 0,
+      "calls": 56,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 33.17789611428576,
+      "median_seconds": 31.178980500000307,
+      "no_trials": 14,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 14
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 935494,
+      "unknown": 0,
+      "tokens_in": 860852,
+      "tokens_out": 74642,
+      "unreported_reserve": 0,
+      "calls": 99,
+      "tools": 65,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 37,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 12,
+      "seconds": 84.45083079285716,
+      "median_seconds": 90.56083284999977,
+      "no_trials": 1,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 1,
+        "reflection_error": 1,
+        "model_stop": 11,
+        "case_token_budget": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 887149,
+      "unknown": 0,
+      "tokens_in": 820721,
+      "tokens_out": 66428,
+      "unreported_reserve": 0,
+      "calls": 93,
+      "tools": 54,
+      "tool_errors": 1,
+      "protocol_errors": 4,
+      "new": 32,
+      "graph_queries": 0,
+      "graph_citations": 26,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 72.40998793571433,
+      "median_seconds": 71.29382064999982,
+      "no_trials": 0,
+      "with_evidence": 13,
+      "cited": 13,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 11,
+        "token_budget_final_decision": 2,
+        "reflection_error": 1
+      },
+      "first_round": 1,
+      "later_gain": 1
+    }
+  },
+  "all_assignments": {
+    "n": 30,
+    "complete": 15,
+    "improved": {
+      "base": 0,
+      "fixed": 11,
+      "first": 2,
+      "B": 2,
+      "E": 1,
+      "C": 2,
+      "D": 3
+    },
+    "mean": {
+      "base": 0.9578712528220896,
+      "fixed": 0.9701262607362118,
+      "first": 0.9712931890335883,
+      "B": 0.9712931890335883,
+      "E": 0.9689823639332007,
+      "C": 0.9712931890335883,
+      "D": 0.9718628024035414
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 2,
+        "ties": 27,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.000569613369953037
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 29,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0023108251003876737
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 30,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 2,
+        "ties": 27,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.000569613369953037
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 30,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 7.401486830834377e-18
+      },
+      "D-first": {
+        "wins": 2,
+        "ties": 27,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0005696133699530444
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 19,
+        "losses": 10,
+        "sign_p": 0.01171875,
+        "mean_difference": 0.0011669282973765978
+      },
+      "D-fixed": {
+        "wins": 2,
+        "ties": 18,
+        "losses": 10,
+        "sign_p": 0.03857421875,
+        "mean_difference": 0.0017365416673296348
+      }
+    },
+    "B": {
+      "known_tokens": 1574706,
+      "unknown": 0,
+      "tokens_in": 1530798,
+      "tokens_out": 43908,
+      "unreported_reserve": 0,
+      "calls": 169,
+      "tools": 221,
+      "tool_errors": 6,
+      "protocol_errors": 2,
+      "new": 83,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 18,
+      "seconds": 26.226642619999954,
+      "median_seconds": 17.244424150000214,
+      "no_trials": 2,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 12,
+        "max_rounds": 18
+      },
+      "first_round": 2,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 1147499,
+      "unknown": 0,
+      "tokens_in": 1079680,
+      "tokens_out": 67819,
+      "unreported_reserve": 0,
+      "calls": 118,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 1,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 30,
+      "seconds": 32.57346964666673,
+      "median_seconds": 33.07386170000018,
+      "no_trials": 29,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 30
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 2053739,
+      "unknown": 0,
+      "tokens_in": 1926933,
+      "tokens_out": 126806,
+      "unreported_reserve": 0,
+      "calls": 169,
+      "tools": 112,
+      "tool_errors": 8,
+      "protocol_errors": 5,
+      "new": 46,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 21,
+      "seconds": 67.9592225499999,
+      "median_seconds": 68.15103419999969,
+      "no_trials": 11,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 8,
+        "token_budget_final_decision": 6,
+        "model_stop": 15,
+        "reflection_error": 1
+      },
+      "first_round": 1,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 1985392,
+      "unknown": 0,
+      "tokens_in": 1868163,
+      "tokens_out": 117229,
+      "unreported_reserve": 0,
+      "calls": 162,
+      "tools": 90,
+      "tool_errors": 8,
+      "protocol_errors": 6,
+      "new": 34,
+      "graph_queries": 1,
+      "graph_citations": 54,
+      "graph_errors": 0,
+      "ok": 21,
+      "seconds": 59.63013080666669,
+      "median_seconds": 56.8503532499999,
+      "no_trials": 14,
+      "with_evidence": 28,
+      "cited": 28,
+      "active": 1,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 6,
+        "case_token_budget": 8,
+        "model_stop": 15,
+        "reflection_error": 1
+      },
+      "first_round": 2,
+      "later_gain": 1
+    }
+  },
+  "pairs": {
+    "n": 6,
+    "complete": 4,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.9505255000418213,
+      "fixed": 0.9505255000418213,
+      "first": 0.9620796255437597,
+      "B": 0.9620796255437597,
+      "E": 0.9505255000418213,
+      "C": 0.9620796255437597,
+      "D": 0.950786025695137
+    },
+    "greedy": {
+      "regret_desc": 0.9450844092596499,
+      "strength_desc": 0.9115242825398059,
+      "input": 0.9187302882251269,
+      "best": 0.9453009854750484
+    },
+    "attained": {
+      "base": 0,
+      "fixed": 0,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 0
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 4,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": -0.011293599848622715
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.01155412550193837
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 4,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": -0.011293599848622715
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 3.700743415417188e-17
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 4,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": -0.011293599848622679
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.011554125501938387
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0002605256533156723
+      }
+    },
+    "B": {
+      "known_tokens": 164667,
+      "unknown": 0,
+      "tokens_in": 159802,
+      "tokens_out": 4865,
+      "unreported_reserve": 0,
+      "calls": 36,
+      "tools": 54,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 27,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 6,
+      "seconds": 14.973300266666987,
+      "median_seconds": 16.12037855000017,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 6
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 119877,
+      "unknown": 0,
+      "tokens_in": 107537,
+      "tokens_out": 12340,
+      "unreported_reserve": 0,
+      "calls": 24,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 6,
+      "seconds": 30.19602101666669,
+      "median_seconds": 28.966407400000207,
+      "no_trials": 6,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 6
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 411303,
+      "unknown": 0,
+      "tokens_in": 375465,
+      "tokens_out": 35838,
+      "unreported_reserve": 0,
+      "calls": 43,
+      "tools": 32,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 21,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 5,
+      "seconds": 89.79767049999994,
+      "median_seconds": 92.20123200000035,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 5,
+        "case_token_budget": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 349198,
+      "unknown": 0,
+      "tokens_in": 320900,
+      "tokens_out": 28298,
+      "unreported_reserve": 0,
+      "calls": 39,
+      "tools": 22,
+      "tool_errors": 1,
+      "protocol_errors": 2,
+      "new": 12,
+      "graph_queries": 0,
+      "graph_citations": 10,
+      "graph_errors": 0,
+      "ok": 5,
+      "seconds": 70.51464243333324,
+      "median_seconds": 65.33928954999965,
+      "no_trials": 0,
+      "with_evidence": 5,
+      "cited": 5,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 5,
+        "reflection_error": 1
+      },
+      "first_round": 1,
+      "later_gain": 0
+    }
+  },
+  "chains": {
+    "n": 6,
+    "complete": 6,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 0
+    },
+    "mean": {
+      "base": 0.9517631454645908,
+      "fixed": 0.9517631454645908,
+      "first": 0.9517631454645908,
+      "B": 0.9517631454645908,
+      "E": 0.9517631454645908,
+      "C": 0.9517631454645908,
+      "D": 0.9517631454645908
+    },
+    "greedy": {
+      "regret_desc": 0.9263350291369742,
+      "strength_desc": 0.949472375665507,
+      "input": 0.9130101992519839,
+      "best": 0.9512503238324332
+    },
+    "attained": {
+      "base": 0,
+      "fixed": 0,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 0
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-E": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-first": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-fixed": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-fixed": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      }
+    },
+    "B": {
+      "known_tokens": 172976,
+      "unknown": 0,
+      "tokens_in": 168289,
+      "tokens_out": 4687,
+      "unreported_reserve": 0,
+      "calls": 38,
+      "tools": 54,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 19,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 6,
+      "seconds": 15.056978849999874,
+      "median_seconds": 15.348769049999646,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 6
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 126490,
+      "unknown": 0,
+      "tokens_in": 110536,
+      "tokens_out": 15954,
+      "unreported_reserve": 0,
+      "calls": 24,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 6,
+      "seconds": 36.21796285000013,
+      "median_seconds": 31.973341399999754,
+      "no_trials": 6,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 6
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 380307,
+      "unknown": 0,
+      "tokens_in": 350826,
+      "tokens_out": 29481,
+      "unreported_reserve": 0,
+      "calls": 43,
+      "tools": 26,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 14,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 6,
+      "seconds": 81.6796778000001,
+      "median_seconds": 82.97429310000007,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 6
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 386150,
+      "unknown": 0,
+      "tokens_in": 355745,
+      "tokens_out": 30405,
+      "unreported_reserve": 0,
+      "calls": 42,
+      "tools": 23,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 15,
+      "graph_queries": 0,
+      "graph_citations": 12,
+      "graph_errors": 0,
+      "ok": 6,
+      "seconds": 74.911659916667,
+      "median_seconds": 78.70686415000046,
+      "no_trials": 0,
+      "with_evidence": 6,
+      "cited": 6,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 5,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 0
+    }
+  },
+  "public": {
+    "n": 5,
+    "complete": 0,
+    "improved": {
+      "base": 0,
+      "fixed": 5,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 0
+    },
+    "mean": {
+      "base": 0.9881547577945208,
+      "fixed": 0.9921723521890515,
+      "first": 0.9881547577945208,
+      "B": 0.9881547577945208,
+      "E": 0.9881547577945208,
+      "C": 0.9881547577945208,
+      "D": 0.9881547577945208
+    },
+    "greedy": {
+      "regret_desc": 0.9578297764966541,
+      "strength_desc": 0.9425943574766045,
+      "input": 0.9106412327433901,
+      "best": 0.9603706700965994
+    },
+    "local_effect": {
+      "base": 17.02775961295491,
+      "fixed": 17.09550246688694,
+      "first": 17.02775961295491,
+      "B": 17.02775961295491,
+      "E": 17.02775961295491,
+      "C": 17.02775961295491,
+      "D": 17.02775961295491
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-E": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-first": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-fixed": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 5,
+        "sign_p": 0.0625,
+        "mean_difference": -0.00401759439453071
+      },
+      "D-fixed": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 5,
+        "sign_p": 0.0625,
+        "mean_difference": -0.00401759439453071
+      }
+    },
+    "B": {
+      "known_tokens": 407804,
+      "unknown": 0,
+      "tokens_in": 384149,
+      "tokens_out": 23655,
+      "unreported_reserve": 0,
+      "calls": 28,
+      "tools": 27,
+      "tool_errors": 5,
+      "protocol_errors": 2,
+      "new": 10,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 0,
+      "seconds": 66.04644229999958,
+      "median_seconds": 62.70385629999964,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 5
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 256323,
+      "unknown": 0,
+      "tokens_in": 244859,
+      "tokens_out": 11464,
+      "unreported_reserve": 0,
+      "calls": 21,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 5,
+      "seconds": 33.19477713999986,
+      "median_seconds": 33.713954299999386,
+      "no_trials": 5,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 5
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 427310,
+      "unknown": 0,
+      "tokens_in": 410168,
+      "tokens_out": 17142,
+      "unreported_reserve": 0,
+      "calls": 25,
+      "tools": 18,
+      "tool_errors": 6,
+      "protocol_errors": 2,
+      "new": 2,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 3,
+      "seconds": 55.8669636599996,
+      "median_seconds": 55.81499480000002,
+      "no_trials": 4,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 2,
+        "token_budget_final_decision": 3
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 423074,
+      "unknown": 0,
+      "tokens_in": 406675,
+      "tokens_out": 16399,
+      "unreported_reserve": 0,
+      "calls": 27,
+      "tools": 15,
+      "tool_errors": 5,
+      "protocol_errors": 2,
+      "new": 1,
+      "graph_queries": 1,
+      "graph_citations": 10,
+      "graph_errors": 0,
+      "ok": 2,
+      "seconds": 49.87898817999958,
+      "median_seconds": 45.543624899999486,
+      "no_trials": 4,
+      "with_evidence": 5,
+      "cited": 5,
+      "active": 1,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 2,
+        "case_token_budget": 3
+      },
+      "first_round": 0,
+      "later_gain": 0
+    }
+  },
+  "large": {
+    "n": 5,
+    "complete": 0,
+    "improved": {
+      "base": 0,
+      "fixed": 5,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 0
+    },
+    "mean": {
+      "base": 0.9856640882673935,
+      "fixed": 0.9885098746909293,
+      "first": 0.9856640882673935,
+      "B": 0.9856640882673935,
+      "E": 0.9856640882673935,
+      "C": 0.9856640882673935,
+      "D": 0.9856640882673935
+    },
+    "greedy": {
+      "regret_desc": 0.9668694178329673,
+      "strength_desc": 0.9496705352192634,
+      "input": 0.9089831483700567,
+      "best": 0.9669486133918693
+    },
+    "local_effect": {
+      "base": 17.61192628184859,
+      "fixed": 17.661515270307984,
+      "first": 17.61192628184859,
+      "B": 17.61192628184859,
+      "E": 17.61192628184859,
+      "C": 17.61192628184859,
+      "D": 17.61192628184859
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-E": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-first": {
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-fixed": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 5,
+        "sign_p": 0.0625,
+        "mean_difference": -0.0028457864235357675
+      },
+      "D-fixed": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 5,
+        "sign_p": 0.0625,
+        "mean_difference": -0.0028457864235357675
+      }
+    },
+    "B": {
+      "known_tokens": 426466,
+      "unknown": 0,
+      "tokens_in": 422845,
+      "tokens_out": 3621,
+      "unreported_reserve": 0,
+      "calls": 18,
+      "tools": 18,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 4,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 0,
+      "seconds": 25.152472859999943,
+      "median_seconds": 21.972995799999808,
+      "no_trials": 2,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 5
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 385885,
+      "unknown": 0,
+      "tokens_in": 374277,
+      "tokens_out": 11608,
+      "unreported_reserve": 0,
+      "calls": 20,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 5,
+      "seconds": 34.935589580000126,
+      "median_seconds": 36.175028499999826,
+      "no_trials": 5,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 5
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 389829,
+      "unknown": 0,
+      "tokens_in": 372049,
+      "tokens_out": 17780,
+      "unreported_reserve": 0,
+      "calls": 17,
+      "tools": 14,
+      "tool_errors": 2,
+      "protocol_errors": 1,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 1,
+      "seconds": 54.869007319999945,
+      "median_seconds": 49.665778199999295,
+      "no_trials": 5,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 4,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 403126,
+      "unknown": 0,
+      "tokens_in": 383929,
+      "tokens_out": 19197,
+      "unreported_reserve": 0,
+      "calls": 17,
+      "tools": 13,
+      "tool_errors": 1,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 7,
+      "graph_errors": 0,
+      "ok": 1,
+      "seconds": 56.71202570000023,
+      "median_seconds": 51.83409010000014,
+      "no_trials": 5,
+      "with_evidence": 4,
+      "cited": 4,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 4,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 0
+    }
+  },
+  "stress": {
+    "n": 6,
+    "complete": 3,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.9644408024413293,
+      "fixed": 0.9644408024413293,
+      "first": 0.9644408024413293,
+      "B": 0.9644408024413293,
+      "E": 0.9644408024413293,
+      "C": 0.9644408024413293,
+      "D": 0.9785824691397174
+    },
+    "greedy": {
+      "regret_desc": 0.7677435261111003,
+      "strength_desc": 0.8512846763393853,
+      "input": 0.7622916961832729,
+      "best": 0.859204009690484
+    },
+    "attained": {
+      "base": 4,
+      "fixed": 4,
+      "first": 4,
+      "B": 4,
+      "E": 4,
+      "C": 4,
+      "D": 5
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0141416666983879
+      },
+      "C-E": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0141416666983879
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0141416666983879
+      },
+      "C-fixed": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0141416666983879
+      }
+    },
+    "B": {
+      "known_tokens": 347315,
+      "unknown": 0,
+      "tokens_in": 341513,
+      "tokens_out": 5802,
+      "unreported_reserve": 0,
+      "calls": 36,
+      "tools": 50,
+      "tool_errors": 1,
+      "protocol_errors": 0,
+      "new": 19,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 4,
+      "seconds": 19.96198661666661,
+      "median_seconds": 16.574900650000018,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 4,
+        "case_token_budget": 2
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 238802,
+      "unknown": 0,
+      "tokens_in": 224727,
+      "tokens_out": 14075,
+      "unreported_reserve": 0,
+      "calls": 24,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 6,
+      "seconds": 34.919815350000285,
+      "median_seconds": 34.7349320000003,
+      "no_trials": 6,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 6
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 412387,
+      "unknown": 0,
+      "tokens_in": 388225,
+      "tokens_out": 24162,
+      "unreported_reserve": 0,
+      "calls": 35,
+      "tools": 21,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 8,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 4,
+      "seconds": 70.71682038333331,
+      "median_seconds": 64.24851244999991,
+      "no_trials": 1,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 2,
+        "case_token_budget": 1,
+        "token_budget_final_decision": 2,
+        "reflection_error": 1
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 394355,
+      "unknown": 0,
+      "tokens_in": 374972,
+      "tokens_out": 19383,
+      "unreported_reserve": 0,
+      "calls": 32,
+      "tools": 17,
+      "tool_errors": 1,
+      "protocol_errors": 0,
+      "new": 5,
+      "graph_queries": 0,
+      "graph_citations": 12,
+      "graph_errors": 0,
+      "ok": 5,
+      "seconds": 56.45941288333339,
+      "median_seconds": 51.65615190000017,
+      "no_trials": 4,
+      "with_evidence": 6,
+      "cited": 6,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 3,
+        "token_budget_final_decision": 2,
+        "case_token_budget": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    }
+  },
+  "extra": {
+    "n": 12,
+    "complete": 10,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.951144322753206,
+      "fixed": 0.951144322753206,
+      "first": 0.9569213855041753,
+      "B": 0.9569213855041753,
+      "E": 0.951144322753206,
+      "C": 0.9569213855041753,
+      "D": 0.9512745855798639
+    },
+    "greedy": {
+      "regret_desc": 0.935709719198312,
+      "strength_desc": 0.9304983291026564,
+      "input": 0.9158702437385554,
+      "best": 0.9482756546537408
+    },
+    "attained": {
+      "base": 0,
+      "fixed": 0,
+      "first": 0,
+      "B": 0,
+      "E": 0,
+      "C": 0,
+      "D": 0
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 10,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": -0.005646799924311358
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.005777062750969185
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 10,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": -0.005646799924311358
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.850371707708594e-17
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 10,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": -0.005646799924311339
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.005777062750969193
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.00013026282665783614
+      }
+    },
+    "B": {
+      "known_tokens": 337643,
+      "unknown": 0,
+      "tokens_in": 328091,
+      "tokens_out": 9552,
+      "unreported_reserve": 0,
+      "calls": 74,
+      "tools": 108,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 46,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 12,
+      "seconds": 15.01513955833343,
+      "median_seconds": 15.74188980000008,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 12
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 246367,
+      "unknown": 0,
+      "tokens_in": 218073,
+      "tokens_out": 28294,
+      "unreported_reserve": 0,
+      "calls": 48,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 12,
+      "seconds": 33.206991933333406,
+      "median_seconds": 29.737504600000193,
+      "no_trials": 12,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 12
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 791610,
+      "unknown": 0,
+      "tokens_in": 726291,
+      "tokens_out": 65319,
+      "unreported_reserve": 0,
+      "calls": 86,
+      "tools": 58,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 35,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 11,
+      "seconds": 85.73867415000002,
+      "median_seconds": 90.56083284999977,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 11,
+        "case_token_budget": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 735348,
+      "unknown": 0,
+      "tokens_in": 676645,
+      "tokens_out": 58703,
+      "unreported_reserve": 0,
+      "calls": 81,
+      "tools": 45,
+      "tool_errors": 1,
+      "protocol_errors": 4,
+      "new": 27,
+      "graph_queries": 0,
+      "graph_citations": 22,
+      "graph_errors": 0,
+      "ok": 11,
+      "seconds": 72.71315117500012,
+      "median_seconds": 71.29382064999982,
+      "no_trials": 0,
+      "with_evidence": 11,
+      "cited": 11,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 10,
+        "token_budget_final_decision": 1,
+        "reflection_error": 1
+      },
+      "first_round": 1,
+      "later_gain": 0
+    }
+  },
+  "example": {
+    "n": 2,
+    "complete": 2,
+    "improved": {
+      "base": 0,
+      "fixed": 1,
+      "first": 1,
+      "B": 1,
+      "E": 1,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.8333333333333333,
+      "fixed": 0.9999999999999999,
+      "first": 0.9999999999999999,
+      "B": 0.9999999999999999,
+      "E": 0.9999999999999999,
+      "C": 0.9999999999999999,
+      "D": 0.9999999999999999
+    },
+    "attained": {
+      "base": 1,
+      "fixed": 2,
+      "first": 2,
+      "B": 2,
+      "E": 2,
+      "C": 2,
+      "D": 2
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-E": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-first": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-fixed": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-fixed": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      }
+    },
+    "B": {
+      "known_tokens": 55478,
+      "unknown": 0,
+      "tokens_in": 54200,
+      "tokens_out": 1278,
+      "unreported_reserve": 0,
+      "calls": 13,
+      "tools": 18,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 4,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 2,
+      "seconds": 15.425554200000079,
+      "median_seconds": 15.425554200000079,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 2
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 20122,
+      "unknown": 0,
+      "tokens_in": 17744,
+      "tokens_out": 2378,
+      "unreported_reserve": 0,
+      "calls": 5,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 1,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 2,
+      "seconds": 14.27473024999972,
+      "median_seconds": 14.27473024999972,
+      "no_trials": 1,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 2
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 32603,
+      "unknown": 0,
+      "tokens_in": 30200,
+      "tokens_out": 2403,
+      "unreported_reserve": 0,
+      "calls": 6,
+      "tools": 1,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 1,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 2,
+      "seconds": 15.965904749999481,
+      "median_seconds": 15.965904749999481,
+      "no_trials": 1,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 2
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 29489,
+      "unknown": 0,
+      "tokens_in": 25942,
+      "tokens_out": 3547,
+      "unreported_reserve": 0,
+      "calls": 5,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 1,
+      "graph_queries": 0,
+      "graph_citations": 3,
+      "graph_errors": 0,
+      "ok": 2,
+      "seconds": 22.317281699999967,
+      "median_seconds": 22.317281699999967,
+      "no_trials": 1,
+      "with_evidence": 2,
+      "cited": 2,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 2
+      },
+      "first_round": 1,
+      "later_gain": 0
+    }
+  },
+  "beacon": {
+    "n": 4,
+    "complete": 4,
+    "improved": {
+      "base": 0,
+      "first": 4,
+      "B": 4,
+      "E": 0,
+      "C": 3,
+      "D": 3
+    },
+    "mean": {
+      "base": 24.25,
+      "first": 33.75,
+      "B": 35.75,
+      "E": 24.25,
+      "C": 32.75,
+      "D": 30.25
+    },
+    "attained": {
+      "base": 0,
+      "first": 2,
+      "B": 3,
+      "E": 0,
+      "C": 2,
+      "D": 0
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 1,
+        "losses": 2,
+        "sign_p": 1.0,
+        "mean_difference": -2.5
+      },
+      "C-E": {
+        "wins": 3,
+        "ties": 1,
+        "losses": 0,
+        "sign_p": 0.25,
+        "mean_difference": 8.5
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 2,
+        "sign_p": 0.5,
+        "mean_difference": -3
+      },
+      "D-B": {
+        "wins": 0,
+        "ties": 1,
+        "losses": 3,
+        "sign_p": 0.25,
+        "mean_difference": -5.5
+      },
+      "B-first": {
+        "wins": 1,
+        "ties": 3,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 2
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 1,
+        "losses": 2,
+        "sign_p": 1.0,
+        "mean_difference": -3.5
+      }
+    },
+    "B": {
+      "known_tokens": 120951,
+      "unknown": 0,
+      "tokens_in": 114580,
+      "tokens_out": 6371,
+      "unreported_reserve": 0,
+      "calls": 24,
+      "tools": 36,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 8,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 4,
+      "seconds": 23.774247750000086,
+      "median_seconds": 22.826967250000507,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 4
+      },
+      "first_round": 4,
+      "later_gain": 1
+    },
+    "E": {
+      "known_tokens": 44257,
+      "unknown": 0,
+      "tokens_in": 38261,
+      "tokens_out": 5996,
+      "unreported_reserve": 0,
+      "calls": 8,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 4,
+      "seconds": 19.7831149499998,
+      "median_seconds": 19.944534750000003,
+      "no_trials": 4,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 4
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 122860,
+      "unknown": 0,
+      "tokens_in": 111266,
+      "tokens_out": 11594,
+      "unreported_reserve": 0,
+      "calls": 17,
+      "tools": 5,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 4,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 4,
+      "seconds": 45.57652622500018,
+      "median_seconds": 44.388275299999805,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 4
+      },
+      "first_round": 3,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 199870,
+      "unknown": 0,
+      "tokens_in": 182377,
+      "tokens_out": 17493,
+      "unreported_reserve": 0,
+      "calls": 22,
+      "tools": 16,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 8,
+      "graph_queries": 6,
+      "graph_citations": 13,
+      "graph_errors": 0,
+      "ok": 4,
+      "seconds": 57.738872050000055,
+      "median_seconds": 58.13718305000066,
+      "no_trials": 0,
+      "with_evidence": 4,
+      "cited": 4,
+      "active": 3,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 3,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 2,
+      "later_gain": 1
+    }
+  },
+  "expression": {
+    "n": 3,
+    "complete": 2,
+    "improved": {
+      "base": 0,
+      "first": 3,
+      "B": 3,
+      "E": 3,
+      "C": 3,
+      "D": 3
+    },
+    "mean": {
+      "base": 0.5833333333333333,
+      "first": 1.0,
+      "B": 1.0,
+      "E": 1.0,
+      "C": 1.0,
+      "D": 1.0
+    },
+    "holdout": {
+      "B": 1.0,
+      "E": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "base": 0.6666666666666666
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-E": {
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-first": {
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      }
+    },
+    "B": {
+      "known_tokens": 43426,
+      "unknown": 0,
+      "tokens_in": 41743,
+      "tokens_out": 1683,
+      "unreported_reserve": 0,
+      "calls": 17,
+      "tools": 21,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 8,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 2,
+      "seconds": 13.567959499999537,
+      "median_seconds": 15.327516599999399,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 2,
+        "response.requests has an invalid number of items": 1
+      },
+      "first_round": 3,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 29742,
+      "unknown": 0,
+      "tokens_in": 26541,
+      "tokens_out": 3201,
+      "unreported_reserve": 0,
+      "calls": 9,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 3,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 3,
+      "seconds": 15.457705266666077,
+      "median_seconds": 15.01075739999942,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 3
+      },
+      "first_round": 3,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 52982,
+      "unknown": 0,
+      "tokens_in": 48936,
+      "tokens_out": 4046,
+      "unreported_reserve": 0,
+      "calls": 12,
+      "tools": 3,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 3,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 3,
+      "seconds": 21.40192119999968,
+      "median_seconds": 21.236492400000316,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 3
+      },
+      "first_round": 3,
+      "later_gain": 0
+    },
+    "D": {
+      "known_tokens": 56026,
+      "unknown": 0,
+      "tokens_in": 51923,
+      "tokens_out": 4103,
+      "unreported_reserve": 0,
+      "calls": 12,
+      "tools": 3,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 3,
+      "graph_queries": 0,
+      "graph_citations": 1,
+      "graph_errors": 0,
+      "ok": 3,
+      "seconds": 22.341042499999883,
+      "median_seconds": 21.274018799999794,
+      "no_trials": 0,
+      "with_evidence": 2,
+      "cited": 1,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 3
+      },
+      "first_round": 3,
+      "later_gain": 0
+    }
+  },
+  "pv_complete": {
+    "n": 13,
+    "complete": 13,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.9531057095791372,
+      "fixed": 0.9531057095791372,
+      "first": 0.9584383828877242,
+      "B": 0.9584383828877242,
+      "E": 0.9531057095791372,
+      "C": 0.9584383828877242,
+      "D": 0.9596326326707009
+    },
+    "greedy": {
+      "regret_desc": 0.8957343997670295,
+      "strength_desc": 0.9257918512950101,
+      "input": 0.8830791475129824,
+      "best": 0.9284399812223062
+    },
+    "attained": {
+      "base": 2,
+      "fixed": 2,
+      "first": 2,
+      "B": 2,
+      "E": 2,
+      "C": 2,
+      "D": 3
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0011942497829767068
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0053326733085869394
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0011942497829767068
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.708035422500241e-17
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001194249782976724
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.005332673308586948
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.006526923091563655
+      }
+    },
+    "B": {
+      "known_tokens": 362535,
+      "unknown": 0,
+      "tokens_in": 352315,
+      "tokens_out": 10220,
+      "unreported_reserve": 0,
+      "calls": 80,
+      "tools": 117,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 47,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 15.342603699999927,
+      "median_seconds": 15.479213499999787,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 13
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 265500,
+      "unknown": 0,
+      "tokens_in": 234355,
+      "tokens_out": 31145,
+      "unreported_reserve": 0,
+      "calls": 52,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 33.895103976923146,
+      "median_seconds": 29.726424999999836,
+      "no_trials": 13,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 13
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 823213,
+      "unknown": 0,
+      "tokens_in": 757604,
+      "tokens_out": 65609,
+      "unreported_reserve": 0,
+      "calls": 92,
+      "tools": 57,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 35,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 84.45823092307685,
+      "median_seconds": 90.37224849999984,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 12,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 758661,
+      "unknown": 0,
+      "tokens_in": 699747,
+      "tokens_out": 58914,
+      "unreported_reserve": 0,
+      "calls": 85,
+      "tools": 47,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 28,
+      "graph_queries": 0,
+      "graph_citations": 24,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 70.37353812307705,
+      "median_seconds": 75.96507180000026,
+      "no_trials": 2,
+      "with_evidence": 12,
+      "cited": 12,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 12,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    }
+  },
+  "all_complete": {
+    "n": 21,
+    "complete": 21,
+    "improved": {
+      "base": 0,
+      "first": 8,
+      "B": 8,
+      "E": 3,
+      "C": 7,
+      "D": 7
+    },
+    "B": {
+      "known_tokens": 573193,
+      "unknown": 0,
+      "tokens_in": 553849,
+      "tokens_out": 19344,
+      "unreported_reserve": 0,
+      "calls": 130,
+      "tools": 189,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 66,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 21,
+      "seconds": 17.16691111428567,
+      "median_seconds": 16.236190999999963,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 21
+      },
+      "first_round": 8,
+      "later_gain": 1
+    },
+    "E": {
+      "known_tokens": 349998,
+      "unknown": 0,
+      "tokens_in": 308343,
+      "tokens_out": 41655,
+      "unreported_reserve": 0,
+      "calls": 71,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 3,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 21,
+      "seconds": 27.486403980952325,
+      "median_seconds": 28.184230599999864,
+      "no_trials": 18,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 21
+      },
+      "first_round": 3,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 1014789,
+      "unknown": 0,
+      "tokens_in": 932273,
+      "tokens_out": 82516,
+      "unreported_reserve": 0,
+      "calls": 123,
+      "tools": 65,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 42,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 21,
+      "seconds": 64.66609655714278,
+      "median_seconds": 69.47612800000024,
+      "no_trials": 1,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 20,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 6,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 1025449,
+      "unknown": 0,
+      "tokens_in": 942677,
+      "tokens_out": 82772,
+      "unreported_reserve": 0,
+      "calls": 120,
+      "tools": 65,
+      "tool_errors": 0,
+      "protocol_errors": 4,
+      "new": 39,
+      "graph_queries": 6,
+      "graph_citations": 40,
+      "graph_errors": 0,
+      "ok": 21,
+      "seconds": 58.96242411904768,
+      "median_seconds": 59.85018420000051,
+      "no_trials": 3,
+      "with_evidence": 19,
+      "cited": 18,
+      "active": 3,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 19,
+        "token_budget_final_decision": 2
+      },
+      "first_round": 5,
+      "later_gain": 2
+    }
+  },
+  "synthetic_complete": {
+    "n": 13,
+    "complete": 13,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.9531057095791372,
+      "fixed": 0.9531057095791372,
+      "first": 0.9584383828877242,
+      "B": 0.9584383828877242,
+      "E": 0.9531057095791372,
+      "C": 0.9584383828877242,
+      "D": 0.9596326326707009
+    },
+    "greedy": {
+      "regret_desc": 0.8957343997670295,
+      "strength_desc": 0.9257918512950101,
+      "input": 0.8830791475129824,
+      "best": 0.9284399812223062
+    },
+    "attained": {
+      "base": 2,
+      "fixed": 2,
+      "first": 2,
+      "B": 2,
+      "E": 2,
+      "C": 2,
+      "D": 3
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0011942497829767068
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0053326733085869394
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0011942497829767068
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.708035422500241e-17
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 11,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001194249782976724
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.005332673308586948
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.006526923091563655
+      }
+    },
+    "B": {
+      "known_tokens": 362535,
+      "unknown": 0,
+      "tokens_in": 352315,
+      "tokens_out": 10220,
+      "unreported_reserve": 0,
+      "calls": 80,
+      "tools": 117,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 47,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 15.342603699999927,
+      "median_seconds": 15.479213499999787,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 13
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 265500,
+      "unknown": 0,
+      "tokens_in": 234355,
+      "tokens_out": 31145,
+      "unreported_reserve": 0,
+      "calls": 52,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 33.895103976923146,
+      "median_seconds": 29.726424999999836,
+      "no_trials": 13,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 13
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 823213,
+      "unknown": 0,
+      "tokens_in": 757604,
+      "tokens_out": 65609,
+      "unreported_reserve": 0,
+      "calls": 92,
+      "tools": 57,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 35,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 84.45823092307685,
+      "median_seconds": 90.37224849999984,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 12,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 758661,
+      "unknown": 0,
+      "tokens_in": 699747,
+      "tokens_out": 58914,
+      "unreported_reserve": 0,
+      "calls": 85,
+      "tools": 47,
+      "tool_errors": 0,
+      "protocol_errors": 2,
+      "new": 28,
+      "graph_queries": 0,
+      "graph_citations": 24,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 70.37353812307705,
+      "median_seconds": 75.96507180000026,
+      "no_trials": 2,
+      "with_evidence": 12,
+      "cited": 12,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 12,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    }
+  },
+  "CD_complete": {
+    "n": 14,
+    "complete": 13,
+    "improved": {
+      "base": 0,
+      "fixed": 1,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.9556026490790956,
+      "fixed": 0.955929576430625,
+      "first": 0.9605544171513549,
+      "B": 0.9605544171513549,
+      "E": 0.9556026490790956,
+      "C": 0.9605544171513549,
+      "D": 0.9616633633784047
+    },
+    "greedy": {
+      "regret_desc": 0.9004943056819155,
+      "strength_desc": 0.9266157232673139,
+      "input": 0.8853931387142455,
+      "best": 0.9308637741761009
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001108946227049799
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.004951768072259301
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 14,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001108946227049799
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 14,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.586032892321652e-17
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001108946227049815
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.004624840720729955
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.005733786947779754
+      }
+    },
+    "B": {
+      "known_tokens": 439274,
+      "unknown": 0,
+      "tokens_in": 423171,
+      "tokens_out": 16103,
+      "unreported_reserve": 0,
+      "calls": 85,
+      "tools": 122,
+      "tool_errors": 1,
+      "protocol_errors": 0,
+      "new": 49,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 18.52691959285708,
+      "median_seconds": 15.74188980000008,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 1,
+        "max_rounds": 13
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 326824,
+      "unknown": 0,
+      "tokens_in": 292537,
+      "tokens_out": 34287,
+      "unreported_reserve": 0,
+      "calls": 57,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 34.64753686428575,
+      "median_seconds": 31.56184529999973,
+      "no_trials": 14,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 14
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 915900,
+      "unknown": 0,
+      "tokens_in": 846567,
+      "tokens_out": 69333,
+      "unreported_reserve": 0,
+      "calls": 97,
+      "tools": 61,
+      "tool_errors": 2,
+      "protocol_errors": 0,
+      "new": 35,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 82.41228548571424,
+      "median_seconds": 87.79544964999968,
+      "no_trials": 1,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 2,
+        "model_stop": 12
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 845933,
+      "unknown": 0,
+      "tokens_in": 783642,
+      "tokens_out": 62291,
+      "unreported_reserve": 0,
+      "calls": 91,
+      "tools": 49,
+      "tool_errors": 1,
+      "protocol_errors": 3,
+      "new": 28,
+      "graph_queries": 0,
+      "graph_citations": 26,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 68.57517959285724,
+      "median_seconds": 70.02993125000012,
+      "no_trials": 3,
+      "with_evidence": 13,
+      "cited": 13,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 2,
+        "model_stop": 12
+      },
+      "first_round": 0,
+      "later_gain": 1
+    }
+  },
+  "BC_complete": {
+    "n": 14,
+    "complete": 13,
+    "improved": {
+      "base": 0,
+      "fixed": 0,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.9521157752267333,
+      "fixed": 0.9521157752267332,
+      "first": 0.9570675432989926,
+      "B": 0.9570675432989926,
+      "E": 0.9521157752267333,
+      "C": 0.9570675432989926,
+      "D": 0.9581764895260423
+    },
+    "greedy": {
+      "regret_desc": 0.8981038798933566,
+      "strength_desc": 0.9171076614393958,
+      "input": 0.8817555630502963,
+      "best": 0.928473348387542
+    },
+    "attained": {
+      "base": 2,
+      "fixed": 2,
+      "first": 2,
+      "B": 2,
+      "E": 2,
+      "C": 2,
+      "D": 3
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001108946227049799
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.004951768072259301
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 14,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001108946227049799
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 14,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.586032892321652e-17
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 12,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.001108946227049815
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.004951768072259309
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 13,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.006060714299309108
+      }
+    },
+    "B": {
+      "known_tokens": 390201,
+      "unknown": 0,
+      "tokens_in": 379081,
+      "tokens_out": 11120,
+      "unreported_reserve": 0,
+      "calls": 86,
+      "tools": 126,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 53,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 15.451247285714285,
+      "median_seconds": 15.74188980000008,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "max_rounds": 14
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 285352,
+      "unknown": 0,
+      "tokens_in": 252324,
+      "tokens_out": 33028,
+      "unreported_reserve": 0,
+      "calls": 56,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 33.598923992857245,
+      "median_seconds": 29.737504600000193,
+      "no_trials": 14,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 14
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 891697,
+      "unknown": 0,
+      "tokens_in": 819358,
+      "tokens_out": 72339,
+      "unreported_reserve": 0,
+      "calls": 99,
+      "tools": 63,
+      "tool_errors": 0,
+      "protocol_errors": 0,
+      "new": 37,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 85.1150034857143,
+      "median_seconds": 91.30135749999954,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 13,
+        "token_budget_final_decision": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 817173,
+      "unknown": 0,
+      "tokens_in": 753834,
+      "tokens_out": 63339,
+      "unreported_reserve": 0,
+      "calls": 92,
+      "tools": 50,
+      "tool_errors": 1,
+      "protocol_errors": 4,
+      "new": 29,
+      "graph_queries": 0,
+      "graph_citations": 26,
+      "graph_errors": 0,
+      "ok": 13,
+      "seconds": 69.9222860857144,
+      "median_seconds": 70.02993125000012,
+      "no_trials": 2,
+      "with_evidence": 13,
+      "cited": 13,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 12,
+        "token_budget_final_decision": 1,
+        "reflection_error": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    }
+  },
+  "CE_complete": {
+    "n": 19,
+    "complete": 13,
+    "improved": {
+      "base": 0,
+      "fixed": 4,
+      "first": 1,
+      "B": 1,
+      "E": 0,
+      "C": 1,
+      "D": 1
+    },
+    "mean": {
+      "base": 0.9618373111894577,
+      "fixed": 0.9625550014169592,
+      "first": 0.9654859824005961,
+      "B": 0.9654859824005961,
+      "E": 0.9618373111894577,
+      "C": 0.9654859824005961,
+      "D": 0.9663031006731592
+    },
+    "greedy": {
+      "regret_desc": 0.9013576128719164,
+      "strength_desc": 0.9277443547149853,
+      "input": 0.8823250068917837,
+      "best": 0.9388449073425045
+    },
+    "pairs": {
+      "D-C": {
+        "wins": 1,
+        "ties": 17,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0008171182725630098
+      },
+      "C-E": {
+        "wins": 1,
+        "ties": 18,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0036486712111384323
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 19,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 0.0
+      },
+      "D-B": {
+        "wins": 1,
+        "ties": 17,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0008171182725630098
+      },
+      "B-first": {
+        "wins": 0,
+        "ties": 19,
+        "losses": 0,
+        "sign_p": 1.0,
+        "mean_difference": 1.1686558153949016e-17
+      },
+      "D-first": {
+        "wins": 1,
+        "ties": 17,
+        "losses": 1,
+        "sign_p": 1.0,
+        "mean_difference": 0.0008171182725630216
+      },
+      "C-fixed": {
+        "wins": 1,
+        "ties": 14,
+        "losses": 4,
+        "sign_p": 0.375,
+        "mean_difference": 0.0029309809836370123
+      },
+      "D-fixed": {
+        "wins": 1,
+        "ties": 14,
+        "losses": 4,
+        "sign_p": 0.375,
+        "mean_difference": 0.003748099256200022
+      }
+    },
+    "B": {
+      "known_tokens": 793735,
+      "unknown": 0,
+      "tokens_in": 762584,
+      "tokens_out": 31151,
+      "unreported_reserve": 0,
+      "calls": 111,
+      "tools": 151,
+      "tool_errors": 3,
+      "protocol_errors": 2,
+      "new": 64,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 27.47240192631575,
+      "median_seconds": 16.593848999999864,
+      "no_trials": 0,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "case_token_budget": 5,
+        "max_rounds": 14
+      },
+      "first_round": 1,
+      "later_gain": 0
+    },
+    "E": {
+      "known_tokens": 577903,
+      "unknown": 0,
+      "tokens_in": 533095,
+      "tokens_out": 44808,
+      "unreported_reserve": 0,
+      "calls": 77,
+      "tools": 0,
+      "tool_errors": 0,
+      "protocol_errors": 1,
+      "new": 0,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 19,
+      "seconds": 34.16237240526325,
+      "median_seconds": 33.39726559999963,
+      "no_trials": 19,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "model_stop": 19
+      },
+      "first_round": 0,
+      "later_gain": 0
+    },
+    "C": {
+      "known_tokens": 1338681,
+      "unknown": 0,
+      "tokens_in": 1248346,
+      "tokens_out": 90335,
+      "unreported_reserve": 0,
+      "calls": 123,
+      "tools": 81,
+      "tool_errors": 4,
+      "protocol_errors": 1,
+      "new": 38,
+      "graph_queries": 0,
+      "graph_citations": 0,
+      "graph_errors": 0,
+      "ok": 19,
+      "seconds": 79.01050654210523,
+      "median_seconds": 80.72993540000061,
+      "no_trials": 4,
+      "with_evidence": 0,
+      "cited": 0,
+      "active": 0,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 6,
+        "model_stop": 13
+      },
+      "first_round": 0,
+      "later_gain": 1
+    },
+    "D": {
+      "known_tokens": 1223128,
+      "unknown": 0,
+      "tokens_in": 1144395,
+      "tokens_out": 78733,
+      "unreported_reserve": 0,
+      "calls": 116,
+      "tools": 65,
+      "tool_errors": 5,
+      "protocol_errors": 6,
+      "new": 29,
+      "graph_queries": 1,
+      "graph_citations": 36,
+      "graph_errors": 0,
+      "ok": 14,
+      "seconds": 64.26460269473696,
+      "median_seconds": 59.85018420000051,
+      "no_trials": 7,
+      "with_evidence": 18,
+      "cited": 18,
+      "active": 1,
+      "missed": 0,
+      "terminations": {
+        "token_budget_final_decision": 2,
+        "case_token_budget": 4,
+        "model_stop": 12,
+        "reflection_error": 1
+      },
+      "first_round": 0,
+      "later_gain": 1
+    }
+  }
+}

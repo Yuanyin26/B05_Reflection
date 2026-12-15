@@ -1,0 +1,194 @@
+[
+  {
+    "case": "scene3_4_5_4",
+    "arm": "D",
+    "start": 161.0,
+    "end": 176.0,
+    "gain": 15.0,
+    "edits": [
+      {
+        "resource": 4,
+        "from": 1,
+        "to": 3,
+        "isolated": 157.57,
+        "delta": -3.430000000000007
+      },
+      {
+        "resource": 5,
+        "from": 3,
+        "to": 4,
+        "isolated": 123.0,
+        "delta": -38.0
+      }
+    ],
+    "interaction": 56.43000000000001
+  },
+  {
+    "case": "pair_01_5_4",
+    "arm": "B",
+    "start": 229.70100000000002,
+    "end": 247.416,
+    "gain": 17.714999999999975,
+    "edits": [
+      {
+        "resource": 3,
+        "from": 2,
+        "to": 4,
+        "isolated": 226.797,
+        "delta": -2.904000000000025
+      },
+      {
+        "resource": 5,
+        "from": 1,
+        "to": 2,
+        "isolated": 218.56152,
+        "delta": -11.13948000000002
+      }
+    ],
+    "interaction": 31.75848000000002
+  },
+  {
+    "case": "pair_01_5_4",
+    "arm": "C",
+    "start": 229.70100000000002,
+    "end": 247.416,
+    "gain": 17.714999999999975,
+    "edits": [
+      {
+        "resource": 3,
+        "from": 2,
+        "to": 4,
+        "isolated": 226.797,
+        "delta": -2.904000000000025
+      },
+      {
+        "resource": 5,
+        "from": 1,
+        "to": 2,
+        "isolated": 218.56152,
+        "delta": -11.13948000000002
+      }
+    ],
+    "interaction": 31.75848000000002
+  },
+  {
+    "case": "pair_02_6_5",
+    "arm": "D",
+    "start": 367.674,
+    "end": 368.262,
+    "gain": 0.5880000000000223,
+    "edits": [
+      {
+        "resource": 1,
+        "from": 3,
+        "to": 1,
+        "isolated": 342.186,
+        "delta": -25.488
+      },
+      {
+        "resource": 5,
+        "from": 2,
+        "to": 3,
+        "isolated": 367.542,
+        "delta": -0.132000000000005
+      }
+    ],
+    "interaction": 26.208000000000027
+  },
+  {
+    "case": "01_joint",
+    "arm": "B",
+    "start": 120.0,
+    "end": 180.0,
+    "gain": 60.0,
+    "edits": [
+      {
+        "resource": 1,
+        "from": 1,
+        "to": 2,
+        "isolated": 96.0,
+        "delta": -24.0
+      },
+      {
+        "resource": 2,
+        "from": 2,
+        "to": 1,
+        "isolated": 96.0,
+        "delta": -24.0
+      }
+    ],
+    "interaction": 108.0
+  },
+  {
+    "case": "01_joint",
+    "arm": "E",
+    "start": 120.0,
+    "end": 180.0,
+    "gain": 60.0,
+    "edits": [
+      {
+        "resource": 1,
+        "from": 1,
+        "to": 2,
+        "isolated": 96.0,
+        "delta": -24.0
+      },
+      {
+        "resource": 2,
+        "from": 2,
+        "to": 1,
+        "isolated": 96.0,
+        "delta": -24.0
+      }
+    ],
+    "interaction": 108.0
+  },
+  {
+    "case": "01_joint",
+    "arm": "C",
+    "start": 120.0,
+    "end": 180.0,
+    "gain": 60.0,
+    "edits": [
+      {
+        "resource": 1,
+        "from": 1,
+        "to": 2,
+        "isolated": 96.0,
+        "delta": -24.0
+      },
+      {
+        "resource": 2,
+        "from": 2,
+        "to": 1,
+        "isolated": 96.0,
+        "delta": -24.0
+      }
+    ],
+    "interaction": 108.0
+  },
+  {
+    "case": "01_joint",
+    "arm": "D",
+    "start": 120.0,
+    "end": 180.0,
+    "gain": 60.0,
+    "edits": [
+      {
+        "resource": 1,
+        "from": 1,
+        "to": 2,
+        "isolated": 96.0,
+        "delta": -24.0
+      },
+      {
+        "resource": 2,
+        "from": 2,
+        "to": 1,
+        "isolated": 96.0,
+        "delta": -24.0
+      }
+    ],
+    "interaction": 108.0
+  }
+]
