@@ -41,7 +41,7 @@ def replay_tools(result, problem):
     observed = {item["id"]: item for item in result["verification_history"]}
     require(len(observed) == len(result["verification_history"]), "Duplicate tool ID")
     context = []
-    if result["arm"] == "C":
+    if result["arm"] in ("C", "D"):
         bases = {s["round"]: s["before_solution"] for s in result["reflection_history"]}
         for event in result["decision_history"]:
             for action in event["steps"]:
@@ -165,7 +165,7 @@ def check_arm(out, plan, case, row, doc, check, fixed, arm, replay=False):
     require(result["configuration"] == {k: plan[k] for k in result["configuration"]}, "Unmatched settings")
     require(result["initial_solution"] == fixed["initial"] and close(result["initial_value"], row["f0"]) and
             close(result["initial_score"], row["score0"]), "Unequal baseline")
-    if arm == "C":
+    if arm in ("C", "D"):
         verify_agent_commits(result)
         require(result["execution_statistics"]["automatic_reflection_optimizer_used"] is False,
                 "Unexpected reflection optimizer")
@@ -237,7 +237,7 @@ def check_arm(out, plan, case, row, doc, check, fixed, arm, replay=False):
     final = check(result["final_solution"])
     require(close(final, result["final_value"]) and final >= row["f0"] - EPS and
             close(result["final_score"], final / row["upper"] if row["upper"] else final), "Incorrect final value")
-    if arm != "C":
+    if arm not in ("C", "D"):
         require(close(final, max(values)), "Best-of-sampling missed a candidate")
     tokens = [c.get("usage", {}).get("total_tokens") for c in calls]
     return {"f": final, "score": result["final_score"], "status": result["status"],

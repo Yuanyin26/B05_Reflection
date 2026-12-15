@@ -1,5 +1,7 @@
 # 实验
 
+[提交版消融实验](../docs/reports/ablation-20261214/README.md)比较最近一次反馈、关闭主动工具、无图谱反思和图谱反思，另复核固定搜索和首次调用。[运行与核验](reflection_abc/README.md)。
+
 [反思对照实验](reflection_abc/README.md)比较独立采样、最近反馈与完整反思。[2026-12-14 报告](../docs/reports/abc-20261214/README.md)收录逐题成绩、覆盖情况、计算量和 Token 分析。
 
 ```bash
