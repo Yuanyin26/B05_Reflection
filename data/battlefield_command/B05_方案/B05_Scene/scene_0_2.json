@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "scenario_set_id": "battlefield-command-exercise",
+  "scenario_id": "battlefield-command-urgent",
+  "case_type": "dynamic",
+  "description": "保障任务临时追加。导演部第 4 回合同时向双方下达应急增援与补给线保卫任务，第 6 回合结束时验收。原任务截止时间不变。",
+  "capabilities": [
+    "中途发布",
+    "优先级调整"
+  ],
+  "design": {
+    "setting": "岚序关原守备分队撤出，接防尚未完成。红方前线指挥部奉命接防，蓝方突击指挥部奉命争控同一地域。双方围绕前沿联防、保障交接和纵深指挥协同展开八回合图上对抗。开局五处要地均待裁决，双方不继承原守备分队的控守权。",
+    "origin": "原创联合指挥所图上演习。岚序关、参演单位、演习进程和裁决尺度均为虚构，不对应真实地理位置、部队编制、装备性能或作战预案。",
+    "parameter_basis": {
+      "source": "导演部采用虚构的演习裁决尺度。战术兵力单元表示当轮可调度的综合保障能力，不换算实际人数、距离、时间或装备性能。",
+      "units": {
+        "budget": "战术兵力单元／方／回合",
+        "time": "回合",
+        "score": "积分"
+      },
+      "initial_balance": "双方同为 8 单元、0 分，面对相同的要地、任务窗口和事件。",
+      "sizing": "常态各阶段门槛合计 5 或 6 单元。前沿联防第二阶段和应急第一阶段共用中继高地，合并需 8 单元，无法同时加码。前沿联防第一阶段与纵深第一阶段合并需 9 单元。"
+    }
+  },
+  "game": {
+    "title": "岚序关换防期间要地争控——红蓝联合指挥所对抗演习",
+    "round_limit": 8,
+    "team_ids": [
+      "red-command",
+      "blue-command"
+    ],
+    "rules": {
+      "round_order": "按数组顺序应用本轮全部事件，再按可用状态与当轮预算同时规划，先结算要地再结算任务。",
+      "dispatch": "仅向开放要地投入非负整数单元，总量不超过当轮预算。余量不结转。",
+      "region_resolution": "达到门槛且投入严格领先的一方取得当轮控守权及区域积分。平手或均未达标则无人控制。",
+      "mission_release": "仅已激活且未过截止轮的任务参与规划。未发布任务不影响当轮选择。",
+      "mission_progress": "每方独立推进。须同时控制当前阶段全部要地且所需链路可用，否则该阶段连续计数归零，已完成阶段保留。",
+      "mission_completion": "每方每项任务每轮至多完成一个阶段。末阶段完成立即计分，每方每项仅一次。截止轮结算后仍未完成的已发布任务过期。",
+      "end": "第 8 回合结束后比较区域与任务累计总分，高者胜，同分平局。"
+    }
+  },
+  "entities": [
+    {
+      "id": "red-command",
+      "kind": "team",
+      "name": "红方前线指挥部"
+    },
+    {
+      "id": "blue-command",
+      "kind": "team",
+      "name": "蓝方突击指挥部"
+    },
+    {
+      "id": "radar-outpost",
+      "kind": "region",
+      "name": "前沿观察哨站"
+    },
+    {
+      "id": "relay-ridge",
+      "kind": "region",
+      "name": "通信中继高地"
+    },
+    {
+      "id": "guard-post",
+      "kind": "region",
+      "name": "前沿防卫阵地"
+    },
+    {
+      "id": "logistics-hub",
+      "kind": "region",
+      "name": "野战补给枢纽"
+    },
+    {
+      "id": "command-core",
+      "kind": "region",
+      "name": "纵深指挥要地"
+    },
+    {
+      "id": "radar-relay-link",
+      "kind": "link",
+      "name": "前沿态势通报链"
+    },
+    {
+      "id": "relay-guard-link",
+      "kind": "link",
+      "name": "前沿联防数据链"
+    },
+    {
+      "id": "relay-logistics-link",
+      "kind": "link",
+      "name": "补给调度链"
+    },
+    {
+      "id": "logistics-guard-link",
+      "kind": "link",
+      "name": "阵地保障线"
+    },
+    {
+      "id": "relay-command-link",
+      "kind": "link",
+      "name": "纵深指挥通联链"
+    },
+    {
+      "id": "outpost-command-link",
+      "kind": "link",
+      "name": "前沿回报链"
+    },
+    {
+      "id": "joint-watch",
+      "kind": "mission",
+      "name": "前沿联防与区域封控"
+    },
+    {
+      "id": "urgent-supply",
+      "kind": "mission",
+      "name": "应急增援与补给线保卫"
+    },
+    {
+      "id": "depth-command",
+      "kind": "mission",
+      "name": "纵深指挥协同"
+    }
+  ],
+  "initial_state": {
+    "red-command": {
+      "round_budget": 8,
+      "score": 0
+    },
+    "blue-command": {
+      "round_budget": 8,
+      "score": 0
+    },
+    "radar-outpost": {
+      "open": true,
+      "minimum_support": 3,
+      "round_points": 3
+    },
+    "relay-ridge": {
+      "open": true,
+      "minimum_support": 3,
+      "round_points": 4
+    },
+    "guard-post": {
+      "open": true,
+      "minimum_support": 2,
+      "round_points": 2
+    },
+    "logistics-hub": {
+      "open": true,
+      "minimum_support": 3,
+      "round_points": 7
+    },
+    "command-core": {
+      "open": true,
+      "minimum_support": 3,
+      "round_points": 8
+    },
+    "radar-relay-link": {
+      "regions": [
+        "radar-outpost",
+        "relay-ridge"
+      ],
+      "available": true
+    },
+    "relay-guard-link": {
+      "regions": [
+        "relay-ridge",
+        "guard-post"
+      ],
+      "available": true
+    },
+    "relay-logistics-link": {
+      "regions": [
+        "relay-ridge",
+        "logistics-hub"
+      ],
+      "available": true
+    },
+    "logistics-guard-link": {
+      "regions": [
+        "logistics-hub",
+        "guard-post"
+      ],
+      "available": true
+    },
+    "relay-command-link": {
+      "regions": [
+        "relay-ridge",
+        "command-core"
+      ],
+      "available": true
+    },
+    "outpost-command-link": {
+      "regions": [
+        "radar-outpost",
+        "command-core"
+      ],
+      "available": true
+    },
+    "joint-watch": {
+      "active": true,
+      "deadline_round": 7,
+      "completion_points": 10,
+      "stages": [
+        {
+          "id": "open-watch",
+          "name": "前沿预警建链",
+          "required_regions": [
+            "radar-outpost",
+            "relay-ridge"
+          ],
+          "required_links": [
+            "radar-relay-link"
+          ],
+          "consecutive_rounds": 1
+        },
+        {
+          "id": "hold-watch",
+          "name": "区域持续封控",
+          "required_regions": [
+            "relay-ridge",
+            "guard-post"
+          ],
+          "required_links": [
+            "relay-guard-link"
+          ],
+          "consecutive_rounds": 2
+        }
+      ]
+    },
+    "urgent-supply": {
+      "active": false,
+      "deadline_round": 6,
+      "completion_points": 13,
+      "stages": [
+        {
+          "id": "confirm-supply",
+          "name": "应急增援整备",
+          "required_regions": [
+            "relay-ridge",
+            "logistics-hub"
+          ],
+          "required_links": [
+            "relay-logistics-link"
+          ],
+          "consecutive_rounds": 1
+        },
+        {
+          "id": "handover",
+          "name": "要地协同防卫",
+          "required_regions": [
+            "logistics-hub",
+            "guard-post"
+          ],
+          "required_links": [
+            "logistics-guard-link"
+          ],
+          "consecutive_rounds": 1
+        }
+      ]
+    },
+    "depth-command": {
+      "active": true,
+      "deadline_round": 8,
+      "completion_points": 8,
+      "stages": [
+        {
+          "id": "connect-depth",
+          "name": "建立纵深联络",
+          "required_regions": [
+            "relay-ridge",
+            "command-core"
+          ],
+          "required_links": [
+            "relay-command-link"
+          ],
+          "consecutive_rounds": 2
+        },
+        {
+          "id": "report-depth",
+          "name": "纵深态势掌控",
+          "required_regions": [
+            "radar-outpost",
+            "command-core"
+          ],
+          "required_links": [
+            "outpost-command-link"
+          ],
+          "consecutive_rounds": 3
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "step": 4,
+      "entity_id": "urgent-supply",
+      "changes": {
+        "active": true
+      }
+    }
+  ]
+}

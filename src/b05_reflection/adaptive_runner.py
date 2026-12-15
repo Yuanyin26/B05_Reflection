@@ -19,6 +19,7 @@ from .llm import ChatClient
 from .matrix_input import MatrixInput
 from .memory.experience import ExperienceMemory
 from .memory.reflections import GraphSession
+from .scenarios import REMATCH_SCENARIO_SETS
 from .scenarios.rematch import prepare as prepare_beacon
 from .scenarios.validate import validate_scene
 from .reflection.adaptive import AdaptiveReflectionController
@@ -37,7 +38,7 @@ def load_task(document: dict):
     if not isinstance(document, dict):
         raise ValueError("Task input must be a JSON object")
     kind = document.get("task_type")
-    if kind is None and document.get("scenario_set_id") == "public-beacon-command":
+    if kind is None and document.get("scenario_set_id") in REMATCH_SCENARIO_SETS:
         return prepare_beacon(validate_scene(document))
     if set(document) == {"P", "v"} or kind == "scheduling":
         if kind is not None and set(document) - {"task_type", "problem", "initial_solution", "constraints", "evaluation_config"}:
@@ -48,7 +49,7 @@ def load_task(document: dict):
         initial = document.get("initial_solution")
         return SchedulingTaskAdapter(), task, initial, document.get("constraints", {}), document.get("evaluation_config", {})
     if kind != "expression_repair":
-        raise ValueError("Adaptive input requires P/v, scheduling, a public beacon scene, or expression_repair")
+        raise ValueError("Adaptive input requires P/v, scheduling, a supported replay scene, or expression_repair")
     if set(document) - {"task_type", "instruction", "variables", "tests", "holdout_tests", "initial_solution", "id"}:
         raise ValueError("Unsupported expression input fields")
     variables = document.get("variables")

@@ -34,7 +34,22 @@ python -B -X utf8 -m unittest discover -s tests -v
 
 输入仅需`P`矩阵和`v`向量。每个资源恰好指派一个目标，目标ID从1开始。输出`norethink/`和`rethink/`中的同名JSON，只含`results`。
 
-同一内核还支持受限表达式修复与公开信标离线复盘。这两类任务单独评价。提交配置默认使用输出目录的 `knowledge.sqlite3`，用 `--graph-db 路径` 可复用已有库，用 `--no-graph` 可关闭图谱。新输出目录默认为空库，公开回放须先导入。切换数据集前请确认是否希望共享历史。
+同一内核还支持受限表达式修复与场景离线复盘。这两类任务单独评价。提交配置默认使用输出目录的 `knowledge.sqlite3`，用 `--graph-db 路径` 可复用已有库，用 `--no-graph` 可关闭图谱。新输出目录默认为空库，公开回放须先导入。切换数据集前请确认是否希望共享历史。
+
+### 场景包与离线验证
+
+[岚序关场景报告](data/battlefield_command/B05_方案/B05_红蓝对抗场景描述报告.md)对应 [10 个用例](data/battlefield_command/B05_方案/B05_Scene)，双策略交叉回放共 20 场、160 回合。[公共信标的 4 个用例](data/beacon_race/B05_方案/B05_Scene)仍用于原有实验。两套数据有同名文件，请分别指定输入、输出目录。
+
+在仓库根目录执行以下 PowerShell 命令即可检查岚序关数据、生成回放并导入独立图谱，全程无需模型调用。
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"
+$scenes = "data/battlefield_command/B05_方案/B05_Scene"
+python -B -X utf8 src/main.py --check-only --data-root $scenes --out-dir outputs/battlefield_check
+python -B -X utf8 -m b05_reflection.scenarios.simulate $scenes --output outputs/battlefield_replays.json
+python -B -X utf8 -m b05_reflection.memory --db outputs/battlefield_graph.sqlite ingest outputs/battlefield_replays.json
+python -B -X utf8 -m unittest discover -s tests -p test_battlefield_scenario.py
+```
 
 官方基线门槛为有限时间参考最优的90%。低于门槛会通过λ折减效果分；价值比例、相对上界比例及本地λ不能冒充官方成绩。大模型反思实际作用仍需独立验证，工程跑通不等于官方验收。
 

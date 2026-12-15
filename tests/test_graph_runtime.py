@@ -179,6 +179,21 @@ class GraphTests(unittest.TestCase):
         self.assertTrue(verifier.verify(cfg.out_dir, self.sources)["passed"])
         self.assertFalse((cfg.out_dir/"norethink").exists())
 
+    def test_battlefield_replays_load_and_verify_in_main_runner(self):
+        scenes = ROOT / "data" / "battlefield_command" / "B05_方案" / "B05_Scene"
+        replay = self.root / "replays.json"
+        replay.write_text(json.dumps(simulate_directory(scenes)), encoding="utf8")
+        summary = ingest_replay(replay, self.db)
+        self.assertEqual(summary["rounds"], 160)
+        cfg = RuntimeConfig.load(str(scenes), str(self.root / "result"), env={})
+        client = OfflineModel(*[reply for _ in range(10) for reply in (model(), plan())])
+        self.assertEqual(run_adaptive(cfg, client=client, graph_db=self.db), 0)
+        result = verifier.verify(cfg.out_dir, scenes)
+        self.assertTrue(result["passed"], result)
+        self.assertEqual(len(client.payloads), 20)
+        for path, payload in zip(sorted(scenes.glob("*.json")), client.payloads[::2]):
+            self.assertEqual(payload["graph_evidence"][0]["scenario"], read(path)["scenario_id"])
+
     def test_new_graph_conflict_withholds_disputed_mission(self):
         path = ROOT / "tests/fixtures/memory/conflicts"
         for file in ("reference.json", "same_context_opposite.json"):

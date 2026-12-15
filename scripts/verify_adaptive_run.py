@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from b05_reflection.adaptive_runner import render_report
+from b05_reflection.scenarios import REMATCH_SCENARIO_SETS
 
 
 def independent_upper(document, certificate):
@@ -66,7 +67,7 @@ def independent_upper(document, certificate):
 
 
 def independent_score(document, solution, *, holdout=False):
-    if document.get("scenario_set_id") == "public-beacon-command":
+    if document.get("task_type") is None and document.get("scenario_set_id") in REMATCH_SCENARIO_SETS:
         if __package__:
             from .verify_beacon import checker
         else:
