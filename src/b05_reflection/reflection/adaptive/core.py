@@ -43,7 +43,7 @@ class AdaptiveReflectionController:
                 result |= {"memory:" + item["id"] for item in retrieved}
                 if graph:
                     result.update(graph.visible)
-            if request.environment_feedback is not None:
+            if active_phase == "reflection" and request.environment_feedback is not None:
                 result.add("feedback:external")
             return result
 
@@ -77,8 +77,8 @@ class AdaptiveReflectionController:
                             for item in rounds if "after_solution" in item],
                 "retrieved_experiences": copy.deepcopy(retrieved) if phase == "reflection" else [],
                 "graph_evidence": graph_context if phase == "reflection" else [],
-                "external_knowledge": copy.deepcopy(request.external_knowledge),
-                "external_feedback": copy.deepcopy(request.environment_feedback),
+                "external_knowledge": copy.deepcopy(request.external_knowledge) if phase == "reflection" else [],
+                "external_feedback": copy.deepcopy(request.environment_feedback) if phase == "reflection" else None,
                 "failure_count": failure_count,
                 "reconsider_representation_or_strategy": failure_count >= self.settings.replan_after_failures,
                 "available_evidence_ids": sorted(evidence_ids()), "remaining_budget": budget.snapshot(),
@@ -101,7 +101,7 @@ class AdaptiveReflectionController:
             if hasattr(self.adapter, "upper_certificate"):
                 certificate = self.adapter.upper_certificate(request.task)
             budget.check_time()
-            if graph is None:
+            if graph is None and self.settings.max_rounds and request.initial_solution is not None:
                 retrieved = self.memory.retrieve(self.adapter.namespace)
             if request.initial_solution is not None:
                 initial_evaluation = evaluator.evaluate(request.initial_solution)
@@ -118,19 +118,30 @@ class AdaptiveReflectionController:
                                         {**context("reflection"), "instruction": "按任务类型拆解目标、依赖和约束。比较现有参考方案及基线。指派任务分析加入与撤出的边际效应、替代与共享关系。使用图谱经验时注明来源并检验条件。只输出任务模型，尚未验证的解释保留为假设。"},
                                         MODEL_SCHEMA), "provided_initial_analysis", 0)
             else:
-                solution, _, event = agent.decide("baseline", 0, None, lambda: context("baseline"), set_model, settings=self.settings)
+                solution, plan, event = agent.decide("baseline", 0, None, lambda: context("baseline"), set_model, settings=self.settings)
                 initial_evaluation = evaluator.evaluate(solution)
                 initial = best = copy.deepcopy(solution)
                 best_evaluation = copy.deepcopy(initial_evaluation)
                 event["validation"] = {"accepted": True, "reason": "valid_agent_initial_commit",
                                        "evaluation_id": initial_evaluation["id"]}
-                agent.register(initial, "baseline_commit")
+                identifier = agent.register(initial, "baseline_commit")
+                if on_best is not None:
+                    on_best(copy.deepcopy(initial))
+                source = next((tool for tool in toolbox.history if tool["id"] == event["candidate_origin"]), None)
+                baseline_reference = {
+                    "method": "agent_commit", "candidate_id": identifier,
+                    "origin": event["candidate_origin"], "decision": plan["diagnosis"],
+                    "construction_request": copy.deepcopy(source["request"]) if source else None,
+                    "initial_assumptions": copy.deepcopy(event["steps"][0]["plan"]["hypotheses"]),
+                    "scope": "初始决策及其依据。完整解和实测值见 baseline_solution、baseline_evaluation。规则与假设可质疑，基线分数固定。",
+                }
+                agent.stalled_queries = 0
                 if graph:
                     graph_context = graph.query(automatic=True)
+                elif self.settings.max_rounds:
+                    retrieved = self.memory.retrieve(self.adapter.namespace)
             baseline_seconds = time.perf_counter() - started
             active_phase = "reflection"
-            if on_best is not None and request.initial_solution is None:
-                on_best(copy.deepcopy(best))
             for number in range(1, self.settings.max_rounds + 1):
                 if self.settings.target_score is not None and self.adapter.target_reached(request.task, best_evaluation, self.settings.target_score):
                     termination = "target_score"
@@ -188,6 +199,9 @@ class AdaptiveReflectionController:
                     if failure_count >= self.settings.max_no_progress:
                         termination = "no_progress"
                         break
+                    if number < self.settings.max_rounds and budget.snapshot()["remaining"]["llm"] == 0:
+                        termination = "llm_budget"
+                        break
                 except (BudgetExhausted, ModelRequestError, ValueError) as exc:
                     interrupted = True
                     record.update({"error": str(exc), "score_after": best_evaluation.get("score"),
@@ -228,7 +242,7 @@ class AdaptiveReflectionController:
             "status": "failed" if best is None else "partial" if incomplete else "succeeded",
             "reflection_execution": {"requested": bool(self.settings.max_rounds), "state": reflection_state,
                                      "completed_rounds": completed_rounds},
-            "initial_source": "agent_commit" if request.initial_solution is None else "provided_initial",
+            "initial_source": "uncommitted" if initial is None else "agent_commit" if request.initial_solution is None else "provided_initial",
             "initial_solution": copy.deepcopy(initial), "final_solution": copy.deepcopy(best),
             "initial_score": initial_score, "final_score": final_score,
             "initial_value": initial_value, "final_value": final_value,
@@ -238,13 +252,14 @@ class AdaptiveReflectionController:
             "score_improvement": final_score - initial_score if initial_score is not None and final_score is not None else None,
             "improvement_verified": any(r["accepted"] for r in rounds),
             "initial_evaluation": evaluator.compact(initial_evaluation), "final_evaluation": evaluator.compact(best_evaluation),
-            "initial_decision": baseline_events[0] if baseline_events else {"source": "provided_initial", "agent_origin_verified": False},
+            "initial_decision": baseline_events[0] if baseline_events else {
+                "source": "provided_initial" if initial is not None else "uncommitted", "agent_origin_verified": False},
             "decision_history": agent.history, "task_model_history": versions,
             "candidate_registry": list(agent.candidates.values()),
             "working_memory": {"known_facts": agent.known_facts, "observations": agent.observations, "decisions": agent.notes},
             "reflection_history": rounds, "evaluation_history": evaluator.history,
             "verification_history": toolbox.history, "model_calls": calls,
-            "tool_catalog": toolbox.catalog,
+            "tool_catalog": toolbox.catalog, "baseline_tool_catalog": toolbox.baseline_catalog,
             "missing_tool_requests": [{"tool_id": t["id"], **copy.deepcopy(t["request"]["arguments"])} for t in toolbox.history
                                       if t["status"] == "succeeded" and t["request"]["name"] == "report_missing_tool"],
             "memory_retrieved": retrieved, "memory_written": writes, "errors": errors, "termination_reason": termination,
