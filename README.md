@@ -1,32 +1,48 @@
 # B05 Reflection
 
-强基线、模型反思、可追溯的 SQLite 知识图谱。比赛主路径仍以 P/v 为输入，程序负责约束与精确核算，模型决定试验和提交。图谱只提供有来源的历史观察。
+v0.10.0 将 B05 的默认基线改为大模型调度智能体。它读取 P/v，提出策略，按需调用工具并明确提交第一份指派。反思从同一份指派开始，沿用原有的精确评分、验收和 SQLite 经验图谱。
+
+[本版验证与逐题结果](docs/reports/agent-20261215/README.md) · [运行逻辑](docs/agent-runtime.md) · [交付要求](docs/requirements.md)
 
 [37 题四组消融实验](docs/reports/ablation-20261214/README.md) · [图谱使用与收尾验证](docs/reports/closing-20261214/README.md) · [早期 A/B/C 对照](docs/reports/abc-20261214/README.md) · [旧版六例记录](docs/reports/v0.9.1/README.md) · [阶段报告](阶段报告.md) · [工程修复](docs/review-fixes.md)
 
-**最新实测**　2026 年 12 月 14 日用 Qwen3.8-27B 在 37 题上跑了 4 组。148 组中 117 组正常完成、31 组部分完成。在 10 道公开指派题上，图谱反思前后的平均 F/U 均为 98.6909%。加上 18 道压力题后，28 题平均 F/U 从基线 96.6767% 提至 96.9853%，无图谱反思为 96.9243%。仅 3 题在开关图谱后出现分差，尚未证明图谱稳定提分。详见[逐题记录](docs/reports/ablation-20261214/cases.csv)。
+**本地实测**　10 道公开调度题分组运行，计入两道故障题的复测后，平均 F/U 从 94.6401% 升至 94.8481%，2 题改善，8 题持平。12 月 14 日的[旧实验](docs/reports/ablation-20261214/cases.csv)使用确定性强基线，公开十题的反思前后都为 98.6909%。本次更换提高了模型对初始决策的参与度，绝对质量仍低于旧记录。以上都是本地指标。
 
 ## 流程
 
-三份贪心与最终强基线、固定上界 → 模型解构任务 → 比较加入增量/撤出减量并提出假设 → 显式工具试验 → 合并候选并重评 → 模型提交已验证最高分 → 对比最初基线与上界 → 必要时进入下一轮，最多3轮。
+1. 初始决策借鉴 [ReAct](https://react-lm.github.io/) 的行动与观察循环。模型可直接交出完整指派，也可用 `dispatch_by_keys` 自定资源排序、目标优先级和部分固定指派。工具只执行一次规则，模型看过结果后还须提交。
+2. 程序验证方案并立即写入两个答案目录。反思接收初始解、任务拆解、生成规则、假设、实测价值 F、固定上界 U 和差距。
+3. 模型按需试算加入与撤出的边际变化、联合修改和合并。程序复核明确提交的方案，只把验证通过且严格改善的方案写入 `rethink`。最多三轮。
 
-首次分析提供完整 v、三种贪心的规则和分配、实际基线、评分与差距。P 不超过 4,096 个单元格时完整传入，超过时先展示最多 16×16 的窗口，其余按原编号查询。评价始终使用完整输入。历史计划、工具结果和候选保留在本地，后续请求使用精简视图。非法参数、数值前提错误和合并冲突会被拒绝。候选须由模型明确提交。
-
-默认基线取三种固定贪心排序中的最好起点，再运行两遍单移动/交换改善。它不依赖模型，不根据已知最优或隐藏答案调参；90%资格须用匹配上界另行核验。显式`--initial-solution-root`可固定同一基线做对照。
+模型可见完整 v。P 超过 4,096 格时先显示最多 16×16 的窗口，其他单元按原编号查询。批量执行和评分始终使用完整矩阵。旧三种贪心与局部搜索仅保留作离线研究。显式导入 `--initial-solution-root` 可冻结起点做对照。
 
 ## 运行
 
 ```bash
 python -B -X utf8 src/main.py --config configs/config.example.toml --dry-run
 python -B -X utf8 src/main.py --task scheduling --config configs/submission.toml --env-file .env --data-root data/local/official --out-dir outputs/current
-python -B -X utf8 src/main.py --mode baseline --config configs/submission.toml --data-root data/examples --out-dir outputs/baseline
+python -B -X utf8 src/main.py --mode baseline --config configs/submission.toml --env-file .env --data-root data/examples --out-dir outputs/baseline
 python -B -X utf8 scripts/verify_adaptive_run.py outputs/current --data-root data/local/official
 python -B -X utf8 -m unittest discover -s tests -v
 ```
 
 `.env` 中的认证信息不进入报告或镜像。`run.sh --task all --test` 为比赛入口，真实模型会消耗额度。每例最多 3 轮、10 次模型、9 次工具、36 次环境评价、180 秒，单请求最多 90 秒、输出 8,192 Token。提交配置按每例 12 万、单次运行 120 万 Token 做本地预算管理。预算不足时优先让模型明确收尾，仍不够则保留有效解并报告未完成。
 
-按近期响应耗时预留查询后的明确提交；基线通过约束检查即保存到两个比赛目录，准备阶段或首次模型失败也保留有效答案。单请求采用总时限，截止时终止本地传输进程。反思未完成标为partial，reflection_execution另记执行状态。B05运行记录的initial_score/final_score为F/U，initial_value/final_value为原始F。输出JSON格式仍只含results。
+原始 P/v 的 `--mode baseline` 也需要模型。模型首次决策失败且未提交时，该题标记失败，不用求解器接管。反思中断保留已验证的答案并标记 `partial`。B05 的 `initial_score/final_score` 为 F/U，`initial_value/final_value` 为原始 F。
+
+## 打包和接口检查
+
+```bash
+python scripts/package_submission.py --team "队伍名称"
+bash run.sh --task B05 --test --out-dir /output
+```
+
+第一行按运行文件清单生成源码 ZIP，替换队名后即可使用。第二行由平台在镜像内执行，数据由 `DATA_ROOT` 指向只读的 `/input`，网关由平台注入。容器不需要 .env。普通 `--test` 将诊断和图谱存放在临时目录，输出挂载只写两套答案。若需本地复查，可保留独立审计目录。
+
+```bash
+bash run.sh --task B05 --test --env-file .env --data-root data/local/official --out-dir outputs/answers --audit-dir outputs/audit
+python scripts/verify_adaptive_run.py outputs/audit --data-root data/local/official --answers-root outputs/answers
+```
 
 运行开始冻结run_manifest.json中的预定样例；独立核验拒绝空结果、重复和漏测。实验子集以冻结清单为准；没有清单的旧运行可显式传入`--cases case1.json case2.json`，并同时指定原始数据目录。
 
@@ -34,7 +50,7 @@ python -B -X utf8 -m unittest discover -s tests -v
 
 输入仅需`P`矩阵和`v`向量。每个资源恰好指派一个目标，目标ID从1开始。输出`norethink/`和`rethink/`中的同名JSON，只含`results`。
 
-同一内核还支持受限表达式修复与场景离线复盘。这两类任务单独评价。提交配置默认使用输出目录的 `knowledge.sqlite3`，用 `--graph-db 路径` 可复用已有库，用 `--no-graph` 可关闭图谱。新输出目录默认为空库，公开回放须先导入。切换数据集前请确认是否希望共享历史。
+同一内核还支持受限表达式修复与场景离线复盘。这两类任务单独评价。本地实验默认使用审计目录中的 `knowledge.sqlite3`，用 `--graph-db 路径` 可复用已有库，用 `--no-graph` 可关闭图谱。新目录默认为空库，公开回放须先导入。
 
 ### 场景包与离线验证
 

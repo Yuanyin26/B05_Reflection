@@ -3,6 +3,11 @@ set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
+# Some runtimes append the full evaluation command to the image ENTRYPOINT.
+if [[ "${1:-}" == "bash" && ( "${2:-}" == "run.sh" || "${2:-}" == "./run.sh" ) ]]; then
+    shift 2
+fi
+
 # Respect evaluator-injected capabilities and explicit provider settings.
 has_env_file=0
 for argument in "$@"; do

@@ -15,7 +15,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from b05_reflection.config import RuntimeConfig
-from helpers import model, plan, candidate, verifier
+from helpers import model, plan, candidate, verifier, choose, query
 
 
 def bash_executable():
@@ -79,6 +79,7 @@ class SubmissionEntryChecks(unittest.TestCase):
         self.inputs.mkdir()
         (self.inputs / "case.json").write_text('{"P":[[0.6,0.9],[0.9,0.6]],"v":[100,100]}', encoding="utf-8")
         self.output = self.root / "output"
+        self.audit = self.root / "audit"
         self.initial = self.root / "initial"
         self.initial.mkdir()
         (self.initial / "case.json").write_text('{"results":[1,2]}', encoding="utf-8")
@@ -105,13 +106,13 @@ class SubmissionEntryChecks(unittest.TestCase):
 
     def invoke(self, *, extra_env=None, arguments=(), import_baseline=True, expected_returncode=0):
         result = subprocess.run(
-            [self.bash, (ROOT / "run.sh").as_posix(), "--task", "all", "--test",
+            [self.bash, (ROOT / "run.sh").as_posix(), "--task", "B05", "--test", "--audit-dir", self.audit.as_posix(),
              "--out-dir", self.output.as_posix(), *(["--initial-solution-root", self.initial.as_posix()] if import_baseline else []), *arguments],
             cwd=self.root, env=self.environment | (extra_env or {}),
             capture_output=True, text=True, encoding="utf-8", timeout=30,
         )
         self.assertEqual(result.returncode, expected_returncode, result.stdout + result.stderr)
-        return json.loads((self.output / "adaptive_report.json").read_text(encoding="utf-8"))
+        return json.loads((self.audit / "adaptive_report.json").read_text(encoding="utf-8"))
 
     def test_official_style_entry_loads_current_profile_and_writes_both_outputs(self):
         report = self.invoke()
@@ -128,7 +129,7 @@ class SubmissionEntryChecks(unittest.TestCase):
             self.assertEqual(request["authorization"], "Bearer " + self.environment["LLM_API_KEY"])
         self.assertEqual(json.loads((self.output / "norethink/case.json").read_text()), {"results": [1, 2]})
         self.assertEqual(json.loads((self.output / "rethink/case.json").read_text()), {"results": [2, 1]})
-        self.assertTrue(verifier.verify(self.output, self.inputs)["passed"])
+        self.assertTrue(verifier.verify(self.audit, self.inputs, answers_root=self.output)["passed"])
 
     def test_initial_analysis_failure_keeps_valid_outputs_in_both_competition_directories(self):
         self.server.replies = [{"wrong_schema": True}, {"wrong_schema": True}]
@@ -136,7 +137,7 @@ class SubmissionEntryChecks(unittest.TestCase):
         self.assertEqual(report["cases"][0]["status"], "partial")
         for folder in ("norethink", "rethink"):
             self.assertEqual(json.loads((self.output / folder / "case.json").read_text()), {"results": [1, 2]})
-        self.assertTrue(verifier.verify(self.output, self.inputs)["passed"])
+        self.assertTrue(verifier.verify(self.audit, self.inputs, answers_root=self.output)["passed"])
 
     def test_injected_schema_and_thinking_options_take_precedence(self):
         self.invoke(extra_env={"LLM_USE_JSON_SCHEMA": "1", "LLM_ENABLE_THINKING": "1"})
@@ -168,12 +169,44 @@ class SubmissionEntryChecks(unittest.TestCase):
         self.assertEqual(submission.reflection.time_budget_seconds, 180)
         self.assertFalse(any(submission.model.presence().values()))
 
-    def test_default_baseline_is_numerical_and_needs_no_model_request(self):
+    def test_baseline_alone_keeps_the_models_direct_choice(self):
+        self.server.replies = [plan(model_revision=model(), candidates=[candidate({"results": [1, 2]})])]
         report = self.invoke(arguments=["--mode", "baseline"], import_baseline=False)
-        self.assertFalse(self.server.requests)
+        self.assertEqual(len(self.server.requests), 1)
         result = report["cases"][0]["result"]
-        self.assertEqual(result["initial_value"], 180)
-        self.assertIn("three fixed greedy", report["cases"][0]["baseline_source"]["method"])
+        self.assertEqual(result["initial_value"], 120)
+        self.assertEqual(result["initial_source"], "agent_commit")
+        self.assertEqual({p.name for p in self.output.iterdir()}, {"norethink"})
+        self.assertTrue(verifier.verify(self.audit, self.inputs, answers_root=self.output)["passed"])
+
+    def test_agent_constructs_commits_then_reflects_with_clean_evaluation_output(self):
+        request = query("dispatch_by_keys", {
+            "resource_priority": [{"weight": 1, "factors": ["gap"]}],
+            "task_priority": [{"weight": 1, "factors": ["p", "value"]}],
+            "pins": [{"resource_id": 1, "target_id": 1}, {"resource_id": 2, "target_id": 2}]})
+        self.server.replies = [{**request, "model_revision": model()}, choose("candidate:1"),
+                               plan(candidates=[candidate({"results": [2, 1]})]), plan()]
+        report = self.invoke(import_baseline=False)
+        result = report["cases"][0]["result"]
+        self.assertEqual(result["execution_statistics"]["baseline_llm_calls"], 2)
+        self.assertEqual({p.name for p in self.output.iterdir()}, {"norethink", "rethink"})
+        self.assertEqual(result["initial_value"], 120)
+        self.assertEqual(result["final_value"], 180)
+        self.assertTrue(verifier.verify(self.audit, self.inputs, answers_root=self.output)["passed"])
+        (self.output / "norethink/case.json").write_text('{"results":[true,2]}', encoding="utf-8")
+        self.assertFalse(verifier.verify(self.audit, self.inputs, answers_root=self.output)["passed"])
+
+    def test_no_hidden_fallback_or_stale_pair_when_agent_fails(self):
+        for folder in ("norethink", "rethink"):
+            path = self.output / folder / "case.json"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"results":[2,1]}', encoding="utf-8")
+        self.server.replies = [plan(), plan()]
+        report = self.invoke(import_baseline=False, expected_returncode=1)
+        result = report["cases"][0]["result"]
+        self.assertEqual(result["initial_source"], "uncommitted")
+        self.assertEqual(result["status"], "failed")
+        self.assertFalse(list(self.output.rglob("*.json")))
 
 
 if __name__ == "__main__":

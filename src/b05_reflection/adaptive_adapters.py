@@ -11,6 +11,7 @@ from fractions import Fraction
 from .reflection.adaptive.protocol import TEXT, array, obj
 from .assignment_actions import apply_assignment_plan, assignment_plan_schema
 from .baseline import greedy_portfolio
+from .dispatch import dispatch, dispatch_tool
 from .reflection.scheduling_adapter import SchedulingAdapter
 from .scheduling import EPSILON, exact_assignment_value
 from .upper_bounds import certify_upper_bound
@@ -89,6 +90,16 @@ class SchedulingTaskAdapter(SchedulingAdapter):
 
     def target_reached(self, task, evaluation, target):
         return evaluation["score"] >= target
+
+    def baseline_tools(self, task, catalog):
+        return {**{k: catalog[k] for k in ("read_data", "calculate", "check_constraints")},
+                "dispatch_by_keys": dispatch_tool(task)}
+
+    def invoke_baseline(self, task, constraints, name, arguments):
+        if name != "dispatch_by_keys":
+            raise ValueError("Unknown initial dispatch tool")
+        solution = dispatch(task, constraints, arguments)
+        return {"candidates": [solution], "observations": {"rows_dispatched": len(solution["results"])}}
 
     def tools(self, task):
         n, m = task.shape

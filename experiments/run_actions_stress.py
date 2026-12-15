@@ -179,7 +179,7 @@ def main():
         per_case = replace(config, data_root=output / "model_inputs" / stem, out_dir=folder)
         print(f"[case {index}/{len(planned)}] {name}", flush=True)
         run_adaptive(per_case, client=LoggedClient(client, folder / "model_io", name),
-                     initial_solution_root=output / "initial" if args.baseline_source == "frozen" else None,
+                     initial_solution_root=output / "initial",
                      memory_file=folder / "experience.json")
         individual = load(folder / "adaptive_report.json")
         case = individual["cases"][0]

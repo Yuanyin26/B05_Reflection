@@ -1,4 +1,4 @@
-"""Fixed numerical baseline, separate from model reflection tools."""
+"""Historical numerical controls for offline experiments and imported starts only."""
 
 from __future__ import annotations
 

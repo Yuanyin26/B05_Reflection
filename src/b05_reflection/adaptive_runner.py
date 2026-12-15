@@ -14,7 +14,6 @@ from pathlib import Path
 
 from . import __version__
 from .adaptive_adapters import ExpressionRepairAdapter, SchedulingTaskAdapter
-from .baseline import build_baseline
 from .llm import ChatClient
 from .matrix_input import MatrixInput
 from .memory.experience import ExperienceMemory
@@ -23,7 +22,7 @@ from .scenarios import REMATCH_SCENARIO_SETS
 from .scenarios.rematch import prepare as prepare_beacon
 from .scenarios.validate import validate_scene
 from .reflection.adaptive import AdaptiveReflectionController
-from .reflection.adaptive.agent import AGENT_SYSTEM
+from .reflection.adaptive.agent import AGENT_SYSTEM, BASELINE_SYSTEM
 from .reflection.adaptive.evaluation import TaskEvaluator
 from .reflection.adaptive.protocol import MODEL_SCHEMA, decision_schema
 from .reflection.adaptive.prompt import assignment_view
@@ -89,11 +88,12 @@ def render_report(report: dict, destination: Path) -> None:
         status = {"succeeded": "完成", "partial": "部分完成", "failed": "失败", "prepared": "预览"}.get(case["status"], case["status"])
         rows.append(f'<tr><td><a href="#case-{index}">{label}</a></td><td>{html.escape(status)}</td><td>{number(result.get("initial_score"))}</td><td>{number(result.get("final_score"))}</td><td>{result.get("execution_statistics", {}).get("llm_calls", 0)}</td></tr>')
         sections = [("原始测试输入", case.get("input")),
-                    ("三种贪心规则、完整方案及实际基线", result.get("baseline_reference", case.get("baseline_source"))),
+                    ("初始决策、执行规则与依据", result.get("baseline_reference", case.get("baseline_source"))),
                     ("固定上界与质量比值（上界不保证可达）", {"certificate": result.get("upper_bound_certificate"), "baseline": result.get("initial_evaluation"), "final": result.get("final_evaluation")}),
                     ("初始方案来源", result.get("initial_decision")),
                     ("共享决策智能体的全部决策及作用记录", {"history": result.get("decision_history"), "audit": result.get("decision_audit")}),
-                    ("通用工具与任务专用工具", result.get("tool_catalog")), ("任务表示及修订", result.get("task_model_history")),
+                    ("基线可用工具", result.get("baseline_tool_catalog")),
+                    ("反思可用工具", result.get("tool_catalog")), ("任务表示及修订", result.get("task_model_history")),
                     ("每次 LLM 输入、原始输出和用量", result.get("model_calls")),
                     ("反思、工具验证与候选采纳", result.get("reflection_history")),
                     ("独立环境评价记录", result.get("evaluation_history")),
@@ -112,21 +112,26 @@ def render_report(report: dict, destination: Path) -> None:
     content = f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>通用反思智能体实验报告</title>
 <style>body{{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:1160px;margin:32px auto;padding:0 20px;color:#182333;background:#f5f7fb}}h1,h2{{color:#16345a}}section,header{{background:white;padding:22px;margin:20px 0;border-radius:12px}}table{{border-collapse:collapse;width:100%;background:white}}th,td{{text-align:left;padding:12px;border-bottom:1px solid #dce3ed}}summary{{cursor:pointer;padding:12px;font-weight:600}}details{{border:1px solid #dce3ed;margin:10px 0;border-radius:7px}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace;padding:16px;background:#f0f4f9;max-height:700px;overflow:auto}}a{{color:#1558a1}}p{{line-height:1.7}}</style>
 <style>.statistics{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}}.statistics div{{background:#edf3fa;border-radius:8px;padding:15px 20px}}.statistics strong{{display:block;font-size:28px;color:#16345a}}.statistics span{{color:#42566c;font-size:14px}}</style>
-<header><h1>通用反思智能体实验报告</h1><p>B05默认采用确定性强基线，模型可参考三种贪心规则及完整分配。v0.9起指标为固定数学上界的F/U，原始价值F另存；U不保证可达，官方计分仍按赛题规则。模型解构任务、核算指定选择的增量与减量、试验及合并候选后明确提交，程序验证与验收改善。未提交候选不会自动接管；缺失工具只登记。本报告不认证官方提交有效性。</p><div class="statistics">{statistics}</div><details><summary>运行配置与统计</summary>{block(configuration)}</details></header>
+<header><h1>通用反思智能体实验报告</h1><p>B05 默认由模型规划并提交初始解。导入的基线单独标注。指派指标为 F/U，U 是固定数学上界，未必可达。反思检验基线假设并明确提交修改，程序验证约束与实际收益。仅供本地复核。</p><div class="statistics">{statistics}</div><details><summary>运行配置与统计</summary>{block(configuration)}</details></header>
 {findings_html}
 <table><thead><tr><th>测试输入</th><th>状态</th><th>初始指标</th><th>最终指标</th><th>LLM 调用</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 {''.join(details)}<section><h2>独立复核</h2>{block(verification) if verification else '<p>尚未运行独立复核。</p>'}</section></html>'''
     destination.write_text(content, encoding="utf-8")
 
 
-def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_file=None, graph_db=None, no_graph=False,
+def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_file=None, graph_db=None, no_graph=False, answer_dir=None,
                  initial_solution_root=None, external_knowledge=None, numeric_control=False):
     batch_started = time.perf_counter()
+    answers = Path(answer_dir).resolve() if answer_dir else config.out_dir
+    if answer_dir and (answers.is_relative_to(config.out_dir) or config.out_dir.is_relative_to(answers)):
+        raise ValueError("Separate audit and answer directories must not overlap")
+    if any(d.is_relative_to(config.data_root) or config.data_root.is_relative_to(d) for d in (answers, config.out_dir)):
+        raise ValueError("Input and output directories must not overlap")
     if numeric_control and not reflection:
         raise ValueError("Numeric control requires a reflection comparison")
     if initial_solution_root is not None:
         initial_solution_root = Path(initial_solution_root).resolve()
-        if config.out_dir.is_relative_to(initial_solution_root) or initial_solution_root.is_relative_to(config.out_dir):
+        if any(d.is_relative_to(initial_solution_root) or initial_solution_root.is_relative_to(d) for d in (answers, config.out_dir)):
             raise ValueError("Imported initial solutions and output directory must not overlap")
     if not config.data_root.is_dir():
         raise ValueError("Input directory does not exist")
@@ -160,14 +165,14 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
         case_started = time.perf_counter()
         relative = path.relative_to(config.data_root)
         case = {"file": relative.as_posix(), "status": "failed"}
-        baseline_info = {}
         try:
             if not dry_run:
                 # Remove only owned result files for this exact case. A failed
                 # agent must not leave a previous run's answer looking current.
                 for folder in ("baseline", "reflection", "norethink", "rethink", "numeric_control", "capability_requests"):
-                    stale = config.out_dir / folder / relative
-                    if not stale.resolve().is_relative_to(config.out_dir):
+                    root = answers if folder in ("norethink", "rethink") else config.out_dir
+                    stale = root / folder / relative
+                    if not stale.resolve().is_relative_to(root):
                         raise ValueError("Result path resolves outside output directory")
                     stale.unlink(missing_ok=True)
             raw = path.read_bytes()
@@ -176,9 +181,8 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
             if initial_solution_root is not None and isinstance(adapter, SchedulingTaskAdapter):
                 initial = json.loads((Path(initial_solution_root) / relative).read_text(encoding="utf-8-sig"), object_pairs_hook=unique_object)
                 case["baseline_source"] = {"method": "frozen imported allocation"}
-            elif initial is None and isinstance(adapter, SchedulingTaskAdapter):
-                initial, baseline_info = build_baseline(task, constraints, deadline=case_started + settings.time_budget_seconds)
-                case["baseline_source"] = baseline_info
+            if initial is None and not dry_run and not reflection:
+                client.validate_configuration()
             if initial is not None:
                 violations = adapter.check_constraints(task, initial, constraints)
                 if violations:
@@ -188,14 +192,16 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
                 preview_request = ReflectionInput(task, constraints, initial, evaluation_config=evaluation_config,
                                                   graph=GraphSession(graph_db, adapter.namespace, task) if enabled else None)
                 preview_budget = Budget(settings)
-                catalog = Toolbox(adapter, TaskEvaluator(adapter, preview_request, preview_budget), preview_request, preview_budget).catalog
+                tools = Toolbox(adapter, TaskEvaluator(adapter, preview_request, preview_budget), preview_request, preview_budget)
+                catalog = tools.baseline_catalog if initial is None else tools.catalog
                 preview = {"task": adapter.describe(task), "baseline_solution": initial}
                 assignment_view(preview)
-                case.update({"status": "prepared", "preview": {"system": AGENT_SYSTEM, **preview,
+                case.update({"status": "prepared", "preview": {"system": BASELINE_SYSTEM if initial is None else AGENT_SYSTEM, **preview,
                                                                  "analysis_schema": MODEL_SCHEMA,
                                                                  "initial_source": "provided_initial" if initial is not None else "agent_commit_required",
-                                                                 "agent_tools": catalog,
-                                                                 "decision_schema": decision_schema(adapter.solution_schema(task), catalog, settings.max_verifications_per_round,
+                                                                 "agent_tools": catalog, "reflection_tools": tools.catalog,
+                                                                 "decision_schema": decision_schema(adapter.solution_schema(task), catalog,
+                                                                                                    min(settings.max_verifications_per_round, 1) if "dispatch_by_keys" in catalog else settings.max_verifications_per_round,
                                                                                                     allow_stop=initial is not None)}})
             else:
                 snapshot = config.out_dir / "inputs" / relative
@@ -203,40 +209,36 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
                 if not snapshot.resolve().is_relative_to(config.out_dir):
                     raise ValueError("Input snapshot resolves outside output directory")
                 snapshot.write_bytes(raw)
-                # Publish the validated fallback before upper-bound preparation
-                # or any model call. Interruption must not erase a usable pair.
-                if initial is not None:
-                    write_json(config.out_dir / "baseline" / relative, initial, config.out_dir)
-                    if isinstance(adapter, SchedulingTaskAdapter):
-                        write_json(config.out_dir / "norethink" / relative, initial, config.out_dir)
-                    if reflection:
-                        write_json(config.out_dir / "reflection" / relative, initial, config.out_dir)
-                        if isinstance(adapter, SchedulingTaskAdapter):
-                            write_json(config.out_dir / "rethink" / relative, initial, config.out_dir)
                 budget = Budget(settings, started=case_started, batch_tokens=batch_tokens,
                                 output_limit=config.baseline.max_tokens, send_schema=config.model.use_json_schema)
                 request = ReflectionInput(task, constraints, initial, evaluation_config=evaluation_config,
                                           graph=GraphSession(graph_db, adapter.namespace, task) if enabled else None,
-                                          external_knowledge=external_knowledge or [], budget=budget,
-                                          baseline_reference=baseline_info)
+                                          external_knowledge=external_knowledge or [], budget=budget)
 
                 def complete(stage, number, messages, schema, timeout):
                     return client.complete(messages, schema, timeout_seconds=timeout)
 
+                published = False
+
                 def on_best(solution):
-                    if reflection:
-                        write_json(config.out_dir / "reflection" / relative, solution, config.out_dir)
+                    nonlocal published
+                    # The controller publishes the validated initial solution first.
+                    # Subsequent callbacks can change only the reflection result.
+                    if not published:
                         if isinstance(adapter, SchedulingTaskAdapter):
-                            write_json(config.out_dir / "rethink" / relative, solution, config.out_dir)
+                            write_json(answers / "norethink" / relative, solution, answers)
+                        write_json(config.out_dir / "baseline" / relative, solution, config.out_dir)
+                        published = True
+                    if reflection:
+                        if isinstance(adapter, SchedulingTaskAdapter):
+                            write_json(answers / "rethink" / relative, solution, answers)
+                        write_json(config.out_dir / "reflection" / relative, solution, config.out_dir)
 
                 result = AdaptiveReflectionController(adapter, settings, memory=memory).run(request, complete, task_id=relative.as_posix(), on_best=on_best)
                 case.update({"status": result["status"], "result": result})
+                case.setdefault("baseline_source", {"method": result["initial_source"]})
                 if result["missing_tool_requests"]:
                     write_json(config.out_dir / "capability_requests" / relative, result["missing_tool_requests"], config.out_dir)
-                if result["initial_solution"] is not None:
-                    write_json(config.out_dir / "baseline" / relative, result["initial_solution"], config.out_dir)
-                    if isinstance(adapter, SchedulingTaskAdapter):
-                        write_json(config.out_dir / "norethink" / relative, result["initial_solution"], config.out_dir)
                 case["pipeline_elapsed_seconds"] = time.perf_counter() - case_started
                 if numeric_control and isinstance(adapter, SchedulingTaskAdapter) and result["initial_solution"] is not None:
                     current = result["initial_solution"]["results"]
@@ -255,7 +257,11 @@ def run_adaptive(config, *, reflection=True, dry_run=False, client=None, memory_
         cases.append(case)
         write_json(config.out_dir / "case_records" / relative, case, config.out_dir)
         result = case.get("result", {})
-        print(f"[{case['status']}] {relative.as_posix()}: {result.get('initial_score')} -> {result.get('final_score')}; {result.get('execution_statistics', {}).get('llm_calls', 0)} LLM calls", flush=True)
+        statistics = result.get("execution_statistics", {})
+        print(f"[{case['status']}] {relative.as_posix()} {result.get('initial_score')} -> {result.get('final_score')} "
+              f"source={result.get('initial_source')} baseline_calls={statistics.get('baseline_llm_calls', 0)} "
+              f"llm_calls={statistics.get('llm_calls', 0)} accepted_rounds={statistics.get('accepted_rounds', 0)} "
+              f"end={result.get('termination_reason', case['status'])}", flush=True)
     summary = {"cases": len(cases), "succeeded": sum(c["status"] == "succeeded" for c in cases),
                "tokens": batch_tokens.snapshot(),
                "graph_citations": sum(len(c.get("result", {}).get("knowledge_graph", {}).get("cited", [])) for c in cases),

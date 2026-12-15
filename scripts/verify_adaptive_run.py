@@ -15,6 +15,9 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from b05_reflection.adaptive_runner import render_report
+from b05_reflection.dispatch import dispatch
+from b05_reflection.io import unique_object
+from b05_reflection.matrix_input import MatrixInput
 from b05_reflection.scenarios import REMATCH_SCENARIO_SETS
 
 
@@ -152,7 +155,7 @@ def verify_acceptance_policy(document, before, after):
             raise ValueError("Accepted candidate violates max_probability_drop")
 
 
-def verify_agent_commits(result):
+def verify_agent_commits(result, document):
     registry = {item["id"]: item for item in result["candidate_registry"]}
     events = result["decision_history"]
     calls = result["model_calls"]
@@ -168,7 +171,14 @@ def verify_agent_commits(result):
                 raise ValueError("Candidate registry is not grounded in its declared tool result")
     for event in events:
         for step in event["steps"]:
-            raw = json.loads(calls[step["model_call_index"]]["response_text"])
+            index = step["model_call_index"]
+            if type(index) is not int or not 0 <= index < len(calls):
+                raise ValueError("Invalid decision call reference")
+            call = calls[index]
+            if (call["status"] != "succeeded" or "protocol_error" in call or call["round"] != event["round"]
+                    or not call["stage"].startswith(event["phase"])):
+                raise ValueError("Decision refers to an unsuccessful call or a different phase")
+            raw = json.loads(call["response_text"], object_pairs_hook=unique_object)
             if raw != step["plan"]:
                 if not calls[step["model_call_index"]].get("format_normalized"):
                     raise ValueError("Executed decision differs from raw model response")
@@ -178,6 +188,17 @@ def verify_agent_commits(result):
                             request[field] = request["arguments"].pop(field)
                 if raw != step["plan"]:
                     raise ValueError("Normalization changed a decision or action")
+            if [t["request"] for t in step["tools"]] != raw["verification_requests"]:
+                raise ValueError("Executed tools differ from the model's request")
+            for tool in step["tools"]:
+                if tool["request"]["name"] == "dispatch_by_keys":
+                    if event["phase"] != "baseline":
+                        raise ValueError("Initial construction entered reflection")
+                    if tool["status"] == "succeeded":
+                        task = MatrixInput.from_json(json.dumps(document.get("problem", document)))
+                        replay = dispatch(task, document.get("constraints", {}), tool["request"]["arguments"])
+                        if tool["result"]["candidates"] != [replay]:
+                            raise ValueError("Initial batch result differs from replaying the model's rule")
         if event["committed"]:
             if event["selected_by"] != "llm" or not event["steps"]:
                 raise ValueError("Commit lacks model decision provenance")
@@ -197,8 +218,26 @@ def verify_agent_commits(result):
                 raise ValueError("Runtime substituted a solution the model did not choose")
     if result["initial_source"] == "agent_commit":
         first = result["initial_decision"]
-        if not first["committed"] or first["solution"] != result["initial_solution"]:
+        if (not events or first != events[0] or first["phase"] != "baseline" or first["round"] != 0
+                or not first["committed"] or first["solution"] != result["initial_solution"]):
             raise ValueError("Initial solution has no matching model commitment")
+        if result["adapter"] == "pv_assignment.v1":
+            source = executed_tools.get(first["candidate_origin"])
+            if first["selected_candidate_id"] is not None and (source is None or not source["id"].startswith("tool:0:")
+                    or first["selected_candidate_id"] not in source["candidate_ids"]):
+                raise ValueError("Initial decision cites a candidate outside the baseline")
+            reference = result["baseline_reference"]
+            if reference.get("construction_request") != (source["request"] if source else None):
+                raise ValueError("Reflection received a different initial construction rule")
+            for call in calls:
+                payload = json.loads(call["messages"][-1]["content"])
+                if call["stage"].startswith("baseline"):
+                    if (payload["baseline_solution"] is not None or payload["graph_evidence"]
+                            or "query_knowledge" in payload["tools"] or payload["baseline_reference"]):
+                        raise ValueError("Baseline received a prior answer or reflection evidence")
+                elif (payload["baseline_solution"] != first["solution"] or payload["baseline_reference"] != reference
+                      or "dispatch_by_keys" in payload["tools"]):
+                    raise ValueError("Reflection does not use the frozen agent baseline")
     elif result["initial_source"] != "provided_initial":
         raise ValueError("Unknown initial solution provenance")
     for round_ in result["reflection_history"]:
@@ -295,14 +334,22 @@ def check_coverage(root, source, report, expected_cases):
     return plans[0]
 
 
-def verify(root: Path, source: Path | None = None, *, expected_cases=None):
+def verify(root: Path, source: Path | None = None, *, expected_cases=None, answers_root=None):
     root = Path(root).resolve()
+    answers = Path(answers_root).resolve() if answers_root is not None else root
     source = Path(source).resolve() if source is not None else None
     report = json.loads((root / "adaptive_report.json").read_text(encoding="utf-8"))
     records, errors = [], []
     planned = []
     try:
         planned = check_coverage(root, source, report, expected_cases)
+        if answers_root is not None:
+            folders = ["norethink", "rethink"] if report.get("reflection_enabled", True) else ["norethink"]
+            expected = {f"{folder}/{c['file']}" for folder in folders for c in report["cases"]
+                        if c.get("adapter") == "pv_assignment.v1"}
+            actual = {p.relative_to(answers).as_posix() for p in answers.rglob("*") if p.is_file()}
+            if expected != actual:
+                raise ValueError("Unexpected or missing files in the evaluation output")
     except (ValueError, KeyError, TypeError, OSError) as exc:
         errors.append({"file": None, "error": str(exc)})
     for case in report["cases"]:
@@ -314,14 +361,14 @@ def verify(root: Path, source: Path | None = None, *, expected_cases=None):
                     raise ValueError("Case path resolves outside its input/output directory")
             result = case["result"]
             verify_runtime_evidence(result)
-            if report.get("decision_agent") == "observe_query_commit.v1":
-                verify_agent_commits(result)
             raw = (root / "inputs" / case["file"]).read_bytes()
             if hashlib.sha256(raw).hexdigest() != case["input_sha256"]:
                 raise ValueError("Input snapshot hash mismatch")
             if source is not None and raw != (source / case["file"]).read_bytes():
                 raise ValueError("Input differs from original source")
-            document = json.loads(raw.decode("utf-8-sig"))
+            document = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object)
+            if report.get("decision_agent") == "observe_query_commit.v1":
+                verify_agent_commits(result, document)
             certificate = result.get("upper_bound_certificate")
             upper = independent_upper(document, certificate) if certificate else None
             scores = []
@@ -332,6 +379,15 @@ def verify(root: Path, source: Path | None = None, *, expected_cases=None):
                 solution = json.loads((root / directory / case["file"]).read_text(encoding="utf-8"))
                 if solution != result[key]:
                     raise ValueError("Saved solution differs from report")
+                if result["adapter"] == "pv_assignment.v1":
+                    folder = "norethink" if directory == "baseline" else "rethink"
+                    path = answers / folder / name
+                    if not path.resolve().is_relative_to(answers):
+                        raise ValueError("Answer escapes its output directory")
+                    answer = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+                    independent_score(document, answer)
+                    if answer != solution:
+                        raise ValueError("Published answer differs from the verified allocation")
                 actual = independent_score(document, solution)
                 if not math.isclose(actual, expected, rel_tol=1e-12, abs_tol=1e-7):
                     raise ValueError("Independent score differs from report")
@@ -407,8 +463,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--data-root", type=Path)
+    parser.add_argument("--answers-root", type=Path, help="Clean --test output when root is a separate --audit-dir")
     parser.add_argument("--cases", nargs="+", help="Expected relative JSON paths for an intentional subset")
     args = parser.parse_args()
-    result = verify(args.root, args.data_root, expected_cases=args.cases)
+    result = verify(args.root, args.data_root, expected_cases=args.cases, answers_root=args.answers_root)
     print(json.dumps({key: result[key] for key in ("passed", "checked_cases", "errors")}, ensure_ascii=False))
     raise SystemExit(not result["passed"])

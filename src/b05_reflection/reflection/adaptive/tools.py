@@ -117,6 +117,8 @@ class Toolbox:
             raise ValueError("Task tool names collide with built-in tools")
         for name, item in domain_tools.items():
             self.catalog[name] = {**copy.deepcopy(item), "scope": "task_specific", "namespace": adapter.namespace}
+        initial_tools = getattr(adapter, "baseline_tools", None)
+        self.baseline_catalog = initial_tools(request.task, self.catalog) if initial_tools else dict(self.catalog)
         if request.graph is not None:
             arguments = obj({"focus": {"type": "string", "enum": ["all", *COMPONENTS]}})
             description = "Retrieve past observations for this task family. Mixed outcomes require new tests. No automatic decisions."
@@ -134,10 +136,13 @@ class Toolbox:
         result = {"candidates": []}
         try:
             name, arguments = tool["name"], tool["arguments"]
-            if name not in self.catalog:
+            catalog = self.baseline_catalog if number == 0 else self.catalog
+            if name not in catalog:
                 raise ValueError("Unknown tool")
-            validate(arguments, self.catalog[name]["arguments"], "arguments")
-            if name == "query_knowledge":
+            validate(arguments, catalog[name]["arguments"], "arguments")
+            if name not in self.catalog:
+                result = self.adapter.invoke_baseline(self.request.task, self.request.constraints, name, arguments)
+            elif name == "query_knowledge":
                 result["observations"] = {"records": self.request.graph.query(**arguments)}
             elif name == "report_missing_tool":
                 result["observations"] = {"request": copy.deepcopy(arguments), "status": "implementation_pending",
